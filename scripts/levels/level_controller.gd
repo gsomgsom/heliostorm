@@ -17,13 +17,8 @@ var _paused: bool = false
 func _ready() -> void:
 	process_mode = Node.PROCESS_MODE_ALWAYS
 	GameState.prepare_level_start()
-	var cfg := ContentDB.get_config()
-	var pw := float(cfg.get("playfield_width", 360))
-	var ph := float(cfg.get("playfield_height", 640))
-	# Scale playfield to window
-	var scale_f := minf(get_viewport_rect().size.x / pw, get_viewport_rect().size.y / ph)
-	playfield.scale = Vector2(scale_f, scale_f)
-	playfield.position = (get_viewport_rect().size - Vector2(pw, ph) * scale_f) * 0.5
+	get_viewport().size_changed.connect(_fit_playfield)
+	_fit_playfield()
 
 	playfield.add_to_group("playfield")
 	_build_background()
@@ -51,6 +46,19 @@ func _ready() -> void:
 	end_layer.process_mode = Node.PROCESS_MODE_ALWAYS
 	playfield.process_mode = Node.PROCESS_MODE_PAUSABLE
 	hud.process_mode = Node.PROCESS_MODE_ALWAYS
+
+
+func _fit_playfield() -> void:
+	if playfield == null:
+		return
+	var cfg := ContentDB.get_config()
+	var pw := float(cfg.get("playfield_width", 360))
+	var ph := float(cfg.get("playfield_height", 640))
+	# Uniform fit into the viewport (letterbox / pillarbox via stretch aspect=keep).
+	var vs := get_viewport_rect().size
+	var scale_f := minf(vs.x / pw, vs.y / ph)
+	playfield.scale = Vector2(scale_f, scale_f)
+	playfield.position = (vs - Vector2(pw, ph) * scale_f) * 0.5
 
 
 func _build_background() -> void:

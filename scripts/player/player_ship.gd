@@ -13,6 +13,10 @@ var _weapon_codes: Array = []
 var _play_w: float = 360.0
 var _play_h: float = 640.0
 
+## Active screen pointers (touch index or -1 for mouse) → viewport position.
+var _pointers: Dictionary = {}
+var _mouse_held: bool = false
+
 
 func _ready() -> void:
 	add_to_group("player")
@@ -38,6 +42,33 @@ func _ready() -> void:
 	collision_mask = 0
 
 
+func _unhandled_input(event: InputEvent) -> void:
+	if event is InputEventScreenTouch:
+		var st := event as InputEventScreenTouch
+		if st.pressed:
+			_pointers[st.index] = st.position
+		else:
+			_pointers.erase(st.index)
+		get_viewport().set_input_as_handled()
+	elif event is InputEventScreenDrag:
+		var sd := event as InputEventScreenDrag
+		if _pointers.has(sd.index):
+			_pointers[sd.index] = sd.position
+			get_viewport().set_input_as_handled()
+	elif event is InputEventMouseButton and (event as InputEventMouseButton).button_index == MOUSE_BUTTON_LEFT:
+		# On touchscreens mouse is emulated from touch — ignore to avoid double-tracking.
+		if DisplayServer.is_touchscreen_available():
+			return
+		var mb := event as InputEventMouseButton
+		_mouse_held = mb.pressed
+		if _mouse_held:
+			_pointers[-1] = mb.position
+		else:
+			_pointers.erase(-1)
+	elif event is InputEventMouseMotion and _mouse_held and not DisplayServer.is_touchscreen_available():
+		_pointers[-1] = (event as InputEventMouseMotion).position
+
+
 func _physics_process(delta: float) -> void:
 	if GameState.multishot_timer > 0.0:
 		GameState.multishot_timer -= delta
@@ -51,14 +82,21 @@ func _physics_process(delta: float) -> void:
 
 	var cfg := ContentDB.get_config()
 	var speed := float(cfg.get("player_move_speed", 220))
-	var dir := Vector2(
-		Input.get_axis("move_left", "move_right"),
-		Input.get_axis("move_up", "move_down")
-	)
-	if dir.length() > 1.0:
-		dir = dir.normalized()
-	velocity = dir * speed
-	move_and_slide()
+	var pointer_held := not _pointers.is_empty()
+
+	if pointer_held:
+		var target := _clamp_playfield(_viewport_to_playfield(_primary_pointer_pos()))
+		position = position.move_toward(target, speed * delta)
+		velocity = Vector2.ZERO
+	else:
+		var dir := Vector2(
+			Input.get_axis("move_left", "move_right"),
+			Input.get_axis("move_up", "move_down")
+		)
+		if dir.length() > 1.0:
+			dir = dir.normalized()
+		velocity = dir * speed
+		move_and_slide()
 	position.x = clampf(position.x, 16.0, _play_w - 16.0)
 	position.y = clampf(position.y, 24.0, _play_h - 16.0)
 
@@ -70,8 +108,36 @@ func _physics_process(delta: float) -> void:
 				stats_changed.emit()
 
 	fire_cooldown = maxf(0.0, fire_cooldown - delta)
-	if Input.is_action_pressed("fire") and fire_cooldown <= 0.0:
+	var want_fire := Input.is_action_pressed("fire") or pointer_held
+	if want_fire and fire_cooldown <= 0.0:
 		_try_fire()
+
+
+func _primary_pointer_pos() -> Vector2:
+	# Prefer the lowest touch index (first finger); mouse uses -1.
+	var best_key := 999999
+	var best_pos := Vector2.ZERO
+	for k in _pointers.keys():
+		var ik := int(k)
+		if ik < best_key:
+			best_key = ik
+			best_pos = _pointers[k]
+	return best_pos
+
+
+func _viewport_to_playfield(viewport_pos: Vector2) -> Vector2:
+	var parent_n := get_parent() as Node2D
+	if parent_n == null:
+		return viewport_pos
+	var canvas_pos := get_viewport().get_canvas_transform().affine_inverse() * viewport_pos
+	return parent_n.to_local(canvas_pos)
+
+
+func _clamp_playfield(p: Vector2) -> Vector2:
+	return Vector2(
+		clampf(p.x, 16.0, _play_w - 16.0),
+		clampf(p.y, 24.0, _play_h - 16.0)
+	)
 
 
 func _try_fire() -> void:
