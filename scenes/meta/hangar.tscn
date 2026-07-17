@@ -1,0 +1,74 @@
+[gd_scene load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/meta/hangar.gd" id="1"]
+
+[node name="Hangar" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1")
+
+[node name="BG" type="ColorRect" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+color = Color(0.05, 0.06, 0.1, 1)
+
+[node name="Root" type="VBoxContainer" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 24.0
+offset_top = 24.0
+offset_right = -24.0
+offset_bottom = -24.0
+theme_override_constants/separation = 12
+
+[node name="Header" type="VBoxContainer" parent="Root"]
+layout_mode = 2
+
+[node name="Title" type="Label" parent="Root/Header"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 28
+text = "Hangar"
+
+[node name="ScoreLabel" type="Label" parent="Root/Header"]
+layout_mode = 2
+text = "Score: 0"
+
+[node name="LevelLabel" type="Label" parent="Root/Header"]
+layout_mode = 2
+text = "Level"
+
+[node name="Tabs" type="TabContainer" parent="Root"]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="Upgrades" type="ScrollContainer" parent="Root/Tabs"]
+layout_mode = 2
+
+[node name="List" type="VBoxContainer" parent="Root/Tabs/Upgrades"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/separation = 6
+
+[node name="Ammo" type="ScrollContainer" parent="Root/Tabs"]
+layout_mode = 2
+
+[node name="List" type="VBoxContainer" parent="Root/Tabs/Ammo"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/separation = 6
+
+[node name="LaunchButton" type="Button" parent="Root"]
+layout_mode = 2
+text = "Launch"
+
+[node name="BackButton" type="Button" parent="Root"]
+layout_mode = 2
+text = "Back"

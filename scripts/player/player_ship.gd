@@ -1,0 +1,180 @@
+extends CharacterBody2D
+class_name PlayerShip
+
+signal died
+signal stats_changed
+
+var max_hp: int = 5
+var hp: int = 5
+var armor: int = 0
+var invuln_timer: float = 0.0
+var fire_cooldown: float = 0.0
+var _weapon_codes: Array = []
+var _play_w: float = 360.0
+var _play_h: float = 640.0
+
+
+func _ready() -> void:
+	add_to_group("player")
+	var cfg := ContentDB.get_config()
+	_play_w = float(cfg.get("playfield_width", 360))
+	_play_h = float(cfg.get("playfield_height", 640))
+	max_hp = int(cfg.get("max_hp", 5))
+	hp = GameState.hp
+	armor = GameState.armor
+	var r := float(cfg.get("player_hitbox_radius", 10))
+	var cs := get_node_or_null("CollisionShape2D") as CollisionShape2D
+	if cs == null:
+		cs = CollisionShape2D.new()
+		cs.name = "CollisionShape2D"
+		add_child(cs)
+	var circle := CircleShape2D.new()
+	circle.radius = r
+	cs.shape = circle
+	AssetRegistry.attach_sprite_or_ship(self, "ships", "player_spark", Vector2(48, 48), Color.html("#7EC8FF"))
+	_weapon_codes = GameState.WEAPON_ORDER.duplicate()
+	position = Vector2(_play_w * 0.5, _play_h * 0.82)
+	collision_layer = 1
+	collision_mask = 0
+
+
+func _physics_process(delta: float) -> void:
+	if GameState.multishot_timer > 0.0:
+		GameState.multishot_timer -= delta
+		if GameState.multishot_timer <= 0.0:
+			GameState.multishot_bonus = 0
+	if invuln_timer > 0.0:
+		invuln_timer -= delta
+		modulate.a = 0.35 if fmod(invuln_timer * 10.0, 1.0) < 0.5 else 1.0
+	else:
+		modulate.a = 1.0
+
+	var cfg := ContentDB.get_config()
+	var speed := float(cfg.get("player_move_speed", 220))
+	var dir := Vector2(
+		Input.get_axis("move_left", "move_right"),
+		Input.get_axis("move_up", "move_down")
+	)
+	if dir.length() > 1.0:
+		dir = dir.normalized()
+	velocity = dir * speed
+	move_and_slide()
+	position.x = clampf(position.x, 16.0, _play_w - 16.0)
+	position.y = clampf(position.y, 24.0, _play_h - 16.0)
+
+	for i in range(6):
+		if Input.is_action_just_pressed("weapon_%d" % (i + 1)):
+			var code: String = _weapon_codes[i]
+			if GameState.unlocked_weapons.get(code, false):
+				GameState.current_weapon = code
+				stats_changed.emit()
+
+	fire_cooldown = maxf(0.0, fire_cooldown - delta)
+	if Input.is_action_pressed("fire") and fire_cooldown <= 0.0:
+		_try_fire()
+
+
+func _try_fire() -> void:
+	var wcode := GameState.current_weapon
+	var w := ContentDB.get_item("weapons", wcode)
+	if w.is_empty():
+		return
+	var cost := int(w.get("ammo_cost_per_shot", 0))
+	if not GameState.try_consume_ammo(wcode, cost):
+		# fallback to blaster
+		if wcode != "wpn_blaster":
+			GameState.current_weapon = "wpn_blaster"
+			stats_changed.emit()
+			_try_fire()
+		return
+
+	var cd := float(w.get("cooldown_sec", 0.25))
+	var fr := GameState.get_weapon_stat_bonus(wcode, "fire_rate")
+	cd *= maxf(0.25, 1.0 - fr)
+	fire_cooldown = cd
+
+	var dmg := float(w.get("base_damage", 1.0))
+	dmg *= 1.0 + GameState.get_weapon_stat_bonus(wcode, "damage")
+	var pcount := int(w.get("base_projectile_count", 1)) + int(GameState.get_weapon_stat_bonus(wcode, "projectile_count")) + GameState.multishot_bonus
+	var streams := int(w.get("base_stream_count", 1)) + int(GameState.get_weapon_stat_bonus(wcode, "stream_count"))
+	var spread := float(w.get("spread_deg", 0.0))
+	spread *= 1.0 + GameState.get_weapon_stat_bonus(wcode, "area") * 0.5
+	var area_bonus := GameState.get_weapon_stat_bonus(wcode, "area")
+	var prj := ContentDB.get_item("projectiles", str(w.get("projectile_code", "")))
+
+	var stream_angles: Array = []
+	if streams <= 1:
+		stream_angles = [0.0]
+	else:
+		var total := 20.0 + float(streams - 1) * 8.0
+		for s in range(streams):
+			stream_angles.append(lerp(-total * 0.5, total * 0.5, float(s) / float(streams - 1)))
+
+	for sa in stream_angles:
+		for i in range(pcount):
+			var ang := float(sa)
+			if pcount > 1:
+				ang += lerp(-spread * 0.5, spread * 0.5, float(i) / float(pcount - 1))
+			var dir := Vector2.UP.rotated(deg_to_rad(ang))
+			_spawn_projectile(prj, dir, dmg, area_bonus)
+	stats_changed.emit()
+
+
+func _spawn_projectile(data: Dictionary, dir: Vector2, dmg: float, area_bonus: float) -> void:
+	var p := Projectile.new() as Projectile
+	get_parent().add_child(p)
+	# Local playfield coords (avoids scale inflating speed/offsets).
+	p.position = position + Vector2(0, -28)
+	p.setup(data, dir, true, dmg, area_bonus)
+
+
+func apply_damage(amount: float) -> void:
+	if invuln_timer > 0.0:
+		return
+	var dmg := int(ceil(amount))
+	if armor > 0:
+		var absorb: int = mini(armor, dmg)
+		armor -= absorb
+		GameState.armor = armor
+		dmg -= absorb
+	if dmg > 0:
+		hp -= dmg
+		GameState.hp = hp
+	invuln_timer = 0.6
+	stats_changed.emit()
+	if hp <= 0:
+		_on_death()
+
+
+func heal(amount: int) -> void:
+	var cfg := ContentDB.get_config()
+	hp = mini(int(cfg.get("max_hp", 5)), hp + amount)
+	GameState.hp = hp
+	stats_changed.emit()
+
+
+func add_armor(amount: int) -> void:
+	var cfg := ContentDB.get_config()
+	armor = mini(int(cfg.get("max_armor", 5)), armor + amount)
+	GameState.armor = armor
+	stats_changed.emit()
+
+
+func grant_invuln(sec: float) -> void:
+	invuln_timer = maxf(invuln_timer, sec)
+	stats_changed.emit()
+
+
+func _on_death() -> void:
+	GameState.lives -= 1
+	if GameState.lives > 0:
+		var cfg := ContentDB.get_config()
+		hp = int(cfg.get("max_hp", 5))
+		GameState.hp = hp
+		armor = 0
+		GameState.armor = 0
+		invuln_timer = float(cfg.get("respawn_invuln_sec", 2.0))
+		position = Vector2(_play_w * 0.5, _play_h * 0.82)
+		stats_changed.emit()
+	else:
+		died.emit()

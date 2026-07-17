@@ -1,0 +1,5020 @@
+{
+  "format": "loreset/bundle-v1",
+  "project": "heliostorm",
+  "version": 1,
+  "generated_at": "2026-07-17T17:08:09+00:00",
+  "checksum": "sha256:d0ef56a563ef118cb71801032ef424f41f9d1ed9fc7cdc42255646ec9c30dd5c",
+  "schemas": {
+    "config": {
+      "version": 1,
+      "schema": {
+        "type": "object",
+        "properties": {
+          "code": {
+            "type": "string",
+            "title": "Stable code"
+          },
+          "title": {
+            "type": "i18n_string"
+          },
+          "starting_lives": {
+            "type": "integer"
+          },
+          "continue_cost": {
+            "type": "integer"
+          },
+          "max_continues": {
+            "type": "integer"
+          },
+          "max_hp": {
+            "type": "integer"
+          },
+          "max_armor": {
+            "type": "integer"
+          },
+          "player_move_speed": {
+            "type": "float"
+          },
+          "player_hitbox_radius": {
+            "type": "float"
+          },
+          "respawn_invuln_sec": {
+            "type": "float"
+          },
+          "pickup_magnet_radius": {
+            "type": "float"
+          },
+          "score_multiplier": {
+            "type": "float"
+          },
+          "locale_default": {
+            "type": "enum",
+            "options": [
+              "ru",
+              "en"
+            ]
+          },
+          "playfield_width": {
+            "type": "integer"
+          },
+          "playfield_height": {
+            "type": "integer"
+          },
+          "starting_weapon_code": {
+            "type": "string"
+          },
+          "starting_ammo": {
+            "type": "dictionary",
+            "values": {
+              "type": "integer"
+            }
+          }
+        },
+        "required": [
+          "code",
+          "starting_lives",
+          "continue_cost",
+          "max_hp",
+          "player_move_speed",
+          "starting_weapon_code"
+        ]
+      }
+    },
+    "ui_strings": {
+      "version": 1,
+      "schema": {
+        "type": "object",
+        "properties": {
+          "code": {
+            "type": "string",
+            "title": "Stable code"
+          },
+          "text": {
+            "type": "i18n_string"
+          }
+        },
+        "required": [
+          "code",
+          "text"
+        ]
+      }
+    },
+    "projectiles": {
+      "version": 1,
+      "schema": {
+        "type": "object",
+        "properties": {
+          "code": {
+            "type": "string",
+            "title": "Stable code"
+          },
+          "title": {
+            "type": "i18n_string"
+          },
+          "speed": {
+            "type": "float"
+          },
+          "hitbox_radius": {
+            "type": "float"
+          },
+          "damage": {
+            "type": "float"
+          },
+          "lifetime_sec": {
+            "type": "float"
+          },
+          "behavior": {
+            "type": "enum",
+            "options": [
+              "straight",
+              "homing_light",
+              "fall",
+              "spread_child"
+            ]
+          },
+          "color_hex": {
+            "type": "string"
+          },
+          "visual_w": {
+            "type": "integer"
+          },
+          "visual_h": {
+            "type": "integer"
+          },
+          "is_enemy": {
+            "type": "boolean"
+          },
+          "explode_radius": {
+            "type": "float"
+          }
+        },
+        "required": [
+          "code",
+          "speed",
+          "hitbox_radius",
+          "damage",
+          "behavior"
+        ]
+      }
+    },
+    "weapons": {
+      "version": 1,
+      "schema": {
+        "type": "object",
+        "properties": {
+          "code": {
+            "type": "string",
+            "title": "Stable code"
+          },
+          "title": {
+            "type": "i18n_string"
+          },
+          "description": {
+            "type": "i18n_text"
+          },
+          "projectile_code": {
+            "type": "string"
+          },
+          "cooldown_sec": {
+            "type": "float"
+          },
+          "base_damage": {
+            "type": "float"
+          },
+          "ammo_cost_per_shot": {
+            "type": "integer"
+          },
+          "infinite_ammo": {
+            "type": "boolean"
+          },
+          "allows_infinite_ammo": {
+            "type": "boolean"
+          },
+          "base_projectile_count": {
+            "type": "integer"
+          },
+          "base_stream_count": {
+            "type": "integer"
+          },
+          "spread_deg": {
+            "type": "float"
+          },
+          "area_radius": {
+            "type": "float"
+          },
+          "unlock_level": {
+            "type": "integer"
+          },
+          "color_hex": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "code",
+          "projectile_code",
+          "cooldown_sec",
+          "base_damage"
+        ]
+      }
+    },
+    "weapon_upgrades": {
+      "version": 1,
+      "schema": {
+        "type": "object",
+        "properties": {
+          "code": {
+            "type": "string",
+            "title": "Stable code"
+          },
+          "title": {
+            "type": "i18n_string"
+          },
+          "weapon_code": {
+            "type": "string"
+          },
+          "upgrade_type": {
+            "type": "enum",
+            "options": [
+              "fire_rate",
+              "damage",
+              "area",
+              "projectile_count",
+              "stream_count",
+              "infinite_ammo"
+            ]
+          },
+          "max_level": {
+            "type": "integer"
+          },
+          "value_per_level": {
+            "type": "float"
+          },
+          "costs": {
+            "type": "array",
+            "items": {
+              "type": "integer"
+            }
+          },
+          "description": {
+            "type": "i18n_text"
+          }
+        },
+        "required": [
+          "code",
+          "weapon_code",
+          "upgrade_type",
+          "max_level",
+          "costs"
+        ]
+      }
+    },
+    "pickups": {
+      "version": 1,
+      "schema": {
+        "type": "object",
+        "properties": {
+          "code": {
+            "type": "string",
+            "title": "Stable code"
+          },
+          "title": {
+            "type": "i18n_string"
+          },
+          "effect_type": {
+            "type": "enum",
+            "options": [
+              "heal",
+              "armor",
+              "invuln",
+              "score",
+              "weapon",
+              "multishot"
+            ]
+          },
+          "amount": {
+            "type": "float"
+          },
+          "duration_sec": {
+            "type": "float"
+          },
+          "weapon_code": {
+            "type": "string"
+          },
+          "ammo_grant": {
+            "type": "integer"
+          },
+          "color_hex": {
+            "type": "string"
+          },
+          "fall_speed": {
+            "type": "float"
+          }
+        },
+        "required": [
+          "code",
+          "effect_type",
+          "amount"
+        ]
+      }
+    },
+    "spawn_patterns": {
+      "version": 1,
+      "schema": {
+        "type": "object",
+        "properties": {
+          "code": {
+            "type": "string",
+            "title": "Stable code"
+          },
+          "title": {
+            "type": "i18n_string"
+          },
+          "pattern_type": {
+            "type": "enum",
+            "options": [
+              "line",
+              "wedge",
+              "circle",
+              "random_lane",
+              "v_form"
+            ]
+          },
+          "lanes": {
+            "type": "integer"
+          },
+          "spacing_px": {
+            "type": "float"
+          },
+          "spawn_interval_sec": {
+            "type": "float"
+          },
+          "entry_speed": {
+            "type": "float"
+          }
+        },
+        "required": [
+          "code",
+          "pattern_type"
+        ]
+      }
+    },
+    "enemies": {
+      "version": 1,
+      "schema": {
+        "type": "object",
+        "properties": {
+          "code": {
+            "type": "string",
+            "title": "Stable code"
+          },
+          "title": {
+            "type": "i18n_string"
+          },
+          "hp": {
+            "type": "integer"
+          },
+          "score_reward": {
+            "type": "integer"
+          },
+          "move_speed": {
+            "type": "float"
+          },
+          "hitbox_radius": {
+            "type": "float"
+          },
+          "attack_pattern": {
+            "type": "enum",
+            "options": [
+              "none",
+              "shoot_straight",
+              "shoot_aim",
+              "drop_bomb",
+              "ram",
+              "shoot_fan",
+              "shoot_sniper"
+            ]
+          },
+          "projectile_code": {
+            "type": "string"
+          },
+          "attack_cooldown_sec": {
+            "type": "float"
+          },
+          "armor_hp": {
+            "type": "integer"
+          },
+          "visual_w": {
+            "type": "integer"
+          },
+          "visual_h": {
+            "type": "integer"
+          },
+          "color_hex": {
+            "type": "string"
+          },
+          "drop_table": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "pickup_code": {
+                  "type": "string"
+                },
+                "weight": {
+                  "type": "integer"
+                }
+              },
+              "required": [
+                "pickup_code",
+                "weight"
+              ]
+            }
+          },
+          "drop_chance": {
+            "type": "float"
+          }
+        },
+        "required": [
+          "code",
+          "hp",
+          "score_reward",
+          "move_speed",
+          "attack_pattern"
+        ]
+      }
+    },
+    "boss_parts": {
+      "version": 1,
+      "schema": {
+        "type": "object",
+        "properties": {
+          "code": {
+            "type": "string",
+            "title": "Stable code"
+          },
+          "title": {
+            "type": "i18n_string"
+          },
+          "hp": {
+            "type": "integer"
+          },
+          "score_reward": {
+            "type": "integer"
+          },
+          "slot_x": {
+            "type": "float"
+          },
+          "slot_y": {
+            "type": "float"
+          },
+          "hitbox_radius": {
+            "type": "float"
+          },
+          "required_for_core": {
+            "type": "boolean"
+          },
+          "attack_pattern": {
+            "type": "enum",
+            "options": [
+              "none",
+              "shoot_straight",
+              "shoot_aim",
+              "shoot_fan",
+              "shoot_sniper"
+            ]
+          },
+          "projectile_code": {
+            "type": "string"
+          },
+          "attack_cooldown_sec": {
+            "type": "float"
+          },
+          "color_hex": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "code",
+          "hp",
+          "slot_x",
+          "slot_y"
+        ]
+      }
+    },
+    "bosses": {
+      "version": 1,
+      "schema": {
+        "type": "object",
+        "properties": {
+          "code": {
+            "type": "string",
+            "title": "Stable code"
+          },
+          "title": {
+            "type": "i18n_string"
+          },
+          "core_hp": {
+            "type": "integer"
+          },
+          "score_reward": {
+            "type": "integer"
+          },
+          "core_invulnerable_while_parts": {
+            "type": "boolean"
+          },
+          "move_speed": {
+            "type": "float"
+          },
+          "hitbox_radius": {
+            "type": "float"
+          },
+          "part_codes": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "core_attack_pattern": {
+            "type": "enum",
+            "options": [
+              "shoot_aim",
+              "shoot_fan",
+              "shoot_sniper",
+              "shoot_straight"
+            ]
+          },
+          "core_projectile_code": {
+            "type": "string"
+          },
+          "core_attack_cooldown_sec": {
+            "type": "float"
+          },
+          "color_hex": {
+            "type": "string"
+          },
+          "intro_duration_sec": {
+            "type": "float"
+          }
+        },
+        "required": [
+          "code",
+          "core_hp",
+          "score_reward",
+          "part_codes"
+        ]
+      }
+    },
+    "wave_pools": {
+      "version": 1,
+      "schema": {
+        "type": "object",
+        "properties": {
+          "code": {
+            "type": "string",
+            "title": "Stable code"
+          },
+          "title": {
+            "type": "i18n_string"
+          },
+          "duration_sec": {
+            "type": "float"
+          },
+          "entries": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "enemy_code": {
+                  "type": "string"
+                },
+                "weight": {
+                  "type": "integer"
+                },
+                "count_min": {
+                  "type": "integer"
+                },
+                "count_max": {
+                  "type": "integer"
+                },
+                "spawn_pattern_code": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "enemy_code",
+                "weight",
+                "count_min",
+                "count_max",
+                "spawn_pattern_code"
+              ]
+            }
+          }
+        },
+        "required": [
+          "code",
+          "entries"
+        ]
+      }
+    },
+    "levels": {
+      "version": 1,
+      "schema": {
+        "type": "object",
+        "properties": {
+          "code": {
+            "type": "string",
+            "title": "Stable code"
+          },
+          "title": {
+            "type": "i18n_string"
+          },
+          "order": {
+            "type": "integer"
+          },
+          "wave_pool_codes": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "boss_code": {
+            "type": "string"
+          },
+          "bg_tag": {
+            "type": "string"
+          },
+          "music_tag": {
+            "type": "string"
+          },
+          "difficulty_mult": {
+            "type": "float"
+          },
+          "clear_bonus_score": {
+            "type": "integer"
+          }
+        },
+        "required": [
+          "code",
+          "order",
+          "wave_pool_codes"
+        ]
+      }
+    },
+    "shop_ammo": {
+      "version": 1,
+      "schema": {
+        "type": "object",
+        "properties": {
+          "code": {
+            "type": "string",
+            "title": "Stable code"
+          },
+          "title": {
+            "type": "i18n_string"
+          },
+          "weapon_code": {
+            "type": "string"
+          },
+          "ammo_amount": {
+            "type": "integer"
+          },
+          "price": {
+            "type": "integer"
+          }
+        },
+        "required": [
+          "code",
+          "weapon_code",
+          "ammo_amount",
+          "price"
+        ]
+      }
+    }
+  },
+  "items": {
+    "config": [
+      {
+        "id": "4ea0d337-12f8-5fa0-85b0-655f20e9324a",
+        "data": {
+          "code": "main",
+          "title": {
+            "en": "Heliostorm Config",
+            "ru": "Конфиг Гелиошторм"
+          },
+          "starting_lives": 3,
+          "continue_cost": 5000,
+          "max_continues": 3,
+          "max_hp": 5,
+          "max_armor": 5,
+          "player_move_speed": 220.0,
+          "player_hitbox_radius": 10.0,
+          "respawn_invuln_sec": 2.0,
+          "pickup_magnet_radius": 40.0,
+          "score_multiplier": 1.0,
+          "locale_default": "ru",
+          "playfield_width": 360,
+          "playfield_height": 640,
+          "starting_weapon_code": "wpn_blaster",
+          "starting_ammo": {
+            "wpn_blaster": -1,
+            "wpn_spread": 80,
+            "wpn_laser": 40,
+            "wpn_missile": 20,
+            "wpn_plasma": 50,
+            "wpn_rail": 15
+          }
+        }
+      }
+    ],
+    "ui_strings": [
+      {
+        "id": "cc72c8dc-a556-5506-ae42-07f5c736e041",
+        "data": {
+          "code": "ui_new_game",
+          "text": {
+            "en": "New Game",
+            "ru": "Новая игра"
+          }
+        }
+      },
+      {
+        "id": "e4014c1f-2999-5ef3-86a9-d8d85dce288a",
+        "data": {
+          "code": "ui_continue",
+          "text": {
+            "en": "Continue",
+            "ru": "Продолжить"
+          }
+        }
+      },
+      {
+        "id": "6f8b2511-79f9-5cd7-ba36-1fe425af3ce7",
+        "data": {
+          "code": "ui_quit",
+          "text": {
+            "en": "Quit",
+            "ru": "Выход"
+          }
+        }
+      },
+      {
+        "id": "daca54d3-a201-56d0-9559-204fdd9c645c",
+        "data": {
+          "code": "ui_hangar",
+          "text": {
+            "en": "Hangar",
+            "ru": "Ангар"
+          }
+        }
+      },
+      {
+        "id": "952fddb1-95eb-5b3d-81e1-2ca827b6a0dd",
+        "data": {
+          "code": "ui_shop_upgrades",
+          "text": {
+            "en": "Upgrades",
+            "ru": "Улучшения"
+          }
+        }
+      },
+      {
+        "id": "4ef78291-9ab5-5c18-be81-cfe7081c6b08",
+        "data": {
+          "code": "ui_shop_ammo",
+          "text": {
+            "en": "Ammunition",
+            "ru": "Боеприпасы"
+          }
+        }
+      },
+      {
+        "id": "72bdc01e-6679-58e8-ace2-406d5d675ad4",
+        "data": {
+          "code": "ui_start_level",
+          "text": {
+            "en": "Launch",
+            "ru": "Взлёт"
+          }
+        }
+      },
+      {
+        "id": "9a29946f-e925-5499-af5c-814ce1a23b86",
+        "data": {
+          "code": "ui_score",
+          "text": {
+            "en": "Score",
+            "ru": "Очки"
+          }
+        }
+      },
+      {
+        "id": "05f9e919-7831-5693-b4ea-b97e406b76e3",
+        "data": {
+          "code": "ui_lives",
+          "text": {
+            "en": "Lives",
+            "ru": "Жизни"
+          }
+        }
+      },
+      {
+        "id": "559c2522-ca6b-54e2-8a36-a270e48b2aea",
+        "data": {
+          "code": "ui_hp",
+          "text": {
+            "en": "Hull",
+            "ru": "Корпус"
+          }
+        }
+      },
+      {
+        "id": "c0bb79c1-23a3-5afc-96c0-a040646802b4",
+        "data": {
+          "code": "ui_armor",
+          "text": {
+            "en": "Armor",
+            "ru": "Броня"
+          }
+        }
+      },
+      {
+        "id": "4547c907-b644-59bf-9322-2fbaa94a7508",
+        "data": {
+          "code": "ui_wave",
+          "text": {
+            "en": "Wave",
+            "ru": "Волна"
+          }
+        }
+      },
+      {
+        "id": "e56789ae-49e0-5a6d-94b5-3412ad89cffc",
+        "data": {
+          "code": "ui_pause",
+          "text": {
+            "en": "Paused",
+            "ru": "Пауза"
+          }
+        }
+      },
+      {
+        "id": "1d00a7d1-d64a-5b3b-a42e-1f292af98984",
+        "data": {
+          "code": "ui_resume",
+          "text": {
+            "en": "Resume",
+            "ru": "Продолжить"
+          }
+        }
+      },
+      {
+        "id": "273e8e25-14e7-5894-b1ee-8ed767bbd8e2",
+        "data": {
+          "code": "ui_game_over",
+          "text": {
+            "en": "Game Over",
+            "ru": "Игра окончена"
+          }
+        }
+      },
+      {
+        "id": "552bb43c-d102-5c3b-8ee0-e0aab231a98c",
+        "data": {
+          "code": "ui_continue_prompt",
+          "text": {
+            "en": "Continue?",
+            "ru": "Продолжить?"
+          }
+        }
+      },
+      {
+        "id": "8f8a0bb6-bb6f-5df4-91a0-93c8e765d32f",
+        "data": {
+          "code": "ui_victory",
+          "text": {
+            "en": "Solstice Gate Destroyed",
+            "ru": "Врата Solstice разрушены"
+          }
+        }
+      },
+      {
+        "id": "2a57883b-da2f-5dab-921e-47385954e67a",
+        "data": {
+          "code": "ui_level_clear",
+          "text": {
+            "en": "Sector Cleared",
+            "ru": "Сектор зачищен"
+          }
+        }
+      },
+      {
+        "id": "1a72842b-d6aa-5125-8d2d-52cd1ac54ae7",
+        "data": {
+          "code": "ui_buy",
+          "text": {
+            "en": "Buy",
+            "ru": "Купить"
+          }
+        }
+      },
+      {
+        "id": "fc32bd7b-5580-51b6-9e9f-ef5935f6db3d",
+        "data": {
+          "code": "ui_owned",
+          "text": {
+            "en": "Owned",
+            "ru": "Куплено"
+          }
+        }
+      },
+      {
+        "id": "8d579a52-db09-5081-8758-f771027bba3e",
+        "data": {
+          "code": "ui_ammo",
+          "text": {
+            "en": "Ammo",
+            "ru": "Патроны"
+          }
+        }
+      },
+      {
+        "id": "1301abc3-f322-5821-981d-7396e5cd5497",
+        "data": {
+          "code": "ui_weapon",
+          "text": {
+            "en": "Weapon",
+            "ru": "Оружие"
+          }
+        }
+      },
+      {
+        "id": "d409478a-7b65-5f50-82ad-33345c0a766d",
+        "data": {
+          "code": "ui_boss",
+          "text": {
+            "en": "Boss",
+            "ru": "Босс"
+          }
+        }
+      },
+      {
+        "id": "d8a5faaf-433e-5832-b976-1c3a080c5f77",
+        "data": {
+          "code": "ui_press_fire",
+          "text": {
+            "en": "Press Fire",
+            "ru": "Нажмите Огонь"
+          }
+        }
+      }
+    ],
+    "projectiles": [
+      {
+        "id": "c3c07f86-40c2-5e15-a812-4e580cf4f976",
+        "data": {
+          "code": "prj_blaster",
+          "title": {
+            "en": "Blaster Bolt",
+            "ru": "Болт бластера"
+          },
+          "speed": 260.0,
+          "hitbox_radius": 6.0,
+          "damage": 1.0,
+          "lifetime_sec": 2.8,
+          "behavior": "straight",
+          "color_hex": "#5CFFEF",
+          "visual_w": 14,
+          "visual_h": 28,
+          "is_enemy": false,
+          "explode_radius": 0.0
+        }
+      },
+      {
+        "id": "ff2eacc5-1fc2-55e6-b08c-49b29cf6511e",
+        "data": {
+          "code": "prj_spread",
+          "title": {
+            "en": "Spread Pellet",
+            "ru": "Дробь"
+          },
+          "speed": 240.0,
+          "hitbox_radius": 5.0,
+          "damage": 1.0,
+          "lifetime_sec": 2.4,
+          "behavior": "straight",
+          "color_hex": "#D27BFF",
+          "visual_w": 12,
+          "visual_h": 20,
+          "is_enemy": false,
+          "explode_radius": 0.0
+        }
+      },
+      {
+        "id": "d5e278e2-01ed-5c69-b0f7-495bdfe3f40f",
+        "data": {
+          "code": "prj_laser",
+          "title": {
+            "en": "Laser Beam",
+            "ru": "Лазер"
+          },
+          "speed": 320.0,
+          "hitbox_radius": 5.0,
+          "damage": 3.0,
+          "lifetime_sec": 2.2,
+          "behavior": "straight",
+          "color_hex": "#FF3D6E",
+          "visual_w": 10,
+          "visual_h": 36,
+          "is_enemy": false,
+          "explode_radius": 0.0
+        }
+      },
+      {
+        "id": "a1183fa8-450b-59cc-ba93-ddd0bb249678",
+        "data": {
+          "code": "prj_missile",
+          "title": {
+            "en": "Missile",
+            "ru": "Ракета"
+          },
+          "speed": 180.0,
+          "hitbox_radius": 8.0,
+          "damage": 4.0,
+          "lifetime_sec": 3.5,
+          "behavior": "homing_light",
+          "color_hex": "#FFB347",
+          "visual_w": 18,
+          "visual_h": 36,
+          "is_enemy": false,
+          "explode_radius": 28.0
+        }
+      },
+      {
+        "id": "0f4240bc-13f3-5059-9040-4bad5e689861",
+        "data": {
+          "code": "prj_plasma",
+          "title": {
+            "en": "Plasma Orb",
+            "ru": "Плазма"
+          },
+          "speed": 220.0,
+          "hitbox_radius": 9.0,
+          "damage": 2.0,
+          "lifetime_sec": 2.8,
+          "behavior": "straight",
+          "color_hex": "#5CFFB0",
+          "visual_w": 20,
+          "visual_h": 20,
+          "is_enemy": false,
+          "explode_radius": 18.0
+        }
+      },
+      {
+        "id": "81bfc886-d910-519e-983b-944e3b53fefa",
+        "data": {
+          "code": "prj_rail",
+          "title": {
+            "en": "Rail Spike",
+            "ru": "Рельса"
+          },
+          "speed": 380.0,
+          "hitbox_radius": 5.0,
+          "damage": 6.0,
+          "lifetime_sec": 2.0,
+          "behavior": "straight",
+          "color_hex": "#FFFFFF",
+          "visual_w": 10,
+          "visual_h": 40,
+          "is_enemy": false,
+          "explode_radius": 0.0
+        }
+      },
+      {
+        "id": "c8039872-6e7d-533a-ac58-a91cf8bbe7be",
+        "data": {
+          "code": "prj_enemy_bolt",
+          "title": {
+            "en": "Enemy Bolt",
+            "ru": "Вражеский болт"
+          },
+          "speed": 140.0,
+          "hitbox_radius": 6.0,
+          "damage": 1.0,
+          "lifetime_sec": 4.0,
+          "behavior": "straight",
+          "color_hex": "#FF4D4D",
+          "visual_w": 14,
+          "visual_h": 14,
+          "is_enemy": true,
+          "explode_radius": 0.0
+        }
+      },
+      {
+        "id": "65f61aac-755f-5b9a-8fb9-808e8bf3aaf5",
+        "data": {
+          "code": "prj_enemy_fan",
+          "title": {
+            "en": "Fan Bolt",
+            "ru": "Веерный болт"
+          },
+          "speed": 130.0,
+          "hitbox_radius": 6.0,
+          "damage": 1.0,
+          "lifetime_sec": 4.0,
+          "behavior": "straight",
+          "color_hex": "#FF8A3D",
+          "visual_w": 14,
+          "visual_h": 14,
+          "is_enemy": true,
+          "explode_radius": 0.0
+        }
+      },
+      {
+        "id": "87f7d89d-3f0f-5223-a41c-7910e5e560eb",
+        "data": {
+          "code": "prj_enemy_sniper",
+          "title": {
+            "en": "Sniper Bolt",
+            "ru": "Снайперский болт"
+          },
+          "speed": 200.0,
+          "hitbox_radius": 5.0,
+          "damage": 2.0,
+          "lifetime_sec": 3.5,
+          "behavior": "straight",
+          "color_hex": "#FFE14D",
+          "visual_w": 12,
+          "visual_h": 22,
+          "is_enemy": true,
+          "explode_radius": 0.0
+        }
+      },
+      {
+        "id": "5939fd7d-6854-55cb-a4a1-27d0b1ce897b",
+        "data": {
+          "code": "prj_bomb_drop",
+          "title": {
+            "en": "Bomb",
+            "ru": "Бомба"
+          },
+          "speed": 90.0,
+          "hitbox_radius": 8.0,
+          "damage": 2.0,
+          "lifetime_sec": 5.0,
+          "behavior": "fall",
+          "color_hex": "#F0F0F0",
+          "visual_w": 20,
+          "visual_h": 20,
+          "is_enemy": true,
+          "explode_radius": 32.0
+        }
+      }
+    ],
+    "weapons": [
+      {
+        "id": "c891d423-ed1c-5d3f-a7cf-0cc64dc22157",
+        "data": {
+          "code": "wpn_blaster",
+          "title": {
+            "en": "Blaster",
+            "ru": "Бластер"
+          },
+          "description": {
+            "en": "Reliable infinite starter weapon.",
+            "ru": "Надёжное стартовое оружие с бесконечными патронами."
+          },
+          "projectile_code": "prj_blaster",
+          "cooldown_sec": 0.22,
+          "base_damage": 1.0,
+          "ammo_cost_per_shot": 0,
+          "infinite_ammo": true,
+          "allows_infinite_ammo": false,
+          "base_projectile_count": 1,
+          "base_stream_count": 1,
+          "spread_deg": 0.0,
+          "area_radius": 0.0,
+          "unlock_level": 1,
+          "color_hex": "#7EC8FF"
+        }
+      },
+      {
+        "id": "d8e9a3e9-044e-576a-b2f0-0b08a0379843",
+        "data": {
+          "code": "wpn_spread",
+          "title": {
+            "en": "Spread Gun",
+            "ru": "Дробь"
+          },
+          "description": {
+            "en": "Wide cone of pellets.",
+            "ru": "Широкий конус дроби."
+          },
+          "projectile_code": "prj_spread",
+          "cooldown_sec": 0.35,
+          "base_damage": 1.0,
+          "ammo_cost_per_shot": 1,
+          "infinite_ammo": false,
+          "allows_infinite_ammo": true,
+          "base_projectile_count": 3,
+          "base_stream_count": 1,
+          "spread_deg": 28.0,
+          "area_radius": 0.0,
+          "unlock_level": 1,
+          "color_hex": "#B388FF"
+        }
+      },
+      {
+        "id": "eb1b3fc0-22f2-5a99-b8c7-ee08c1f6b518",
+        "data": {
+          "code": "wpn_laser",
+          "title": {
+            "en": "Pulse Laser",
+            "ru": "Луч"
+          },
+          "description": {
+            "en": "High damage piercing pulse.",
+            "ru": "Мощный импульсный луч."
+          },
+          "projectile_code": "prj_laser",
+          "cooldown_sec": 0.45,
+          "base_damage": 3.0,
+          "ammo_cost_per_shot": 1,
+          "infinite_ammo": false,
+          "allows_infinite_ammo": true,
+          "base_projectile_count": 1,
+          "base_stream_count": 1,
+          "spread_deg": 0.0,
+          "area_radius": 0.0,
+          "unlock_level": 2,
+          "color_hex": "#FF4D6D"
+        }
+      },
+      {
+        "id": "7c50d741-50e9-5bfe-a5f0-a93ffa66b1a3",
+        "data": {
+          "code": "wpn_missile",
+          "title": {
+            "en": "Missile Pod",
+            "ru": "Ракеты"
+          },
+          "description": {
+            "en": "Slow missiles with blast radius.",
+            "ru": "Медленные ракеты с радиусом взрыва."
+          },
+          "projectile_code": "prj_missile",
+          "cooldown_sec": 0.7,
+          "base_damage": 4.0,
+          "ammo_cost_per_shot": 1,
+          "infinite_ammo": false,
+          "allows_infinite_ammo": true,
+          "base_projectile_count": 1,
+          "base_stream_count": 1,
+          "spread_deg": 0.0,
+          "area_radius": 28.0,
+          "unlock_level": 3,
+          "color_hex": "#FFB347"
+        }
+      },
+      {
+        "id": "fa1bb70f-16a0-5eed-b79c-1eb7f0bb9f20",
+        "data": {
+          "code": "wpn_plasma",
+          "title": {
+            "en": "Plasma Cannon",
+            "ru": "Плазма"
+          },
+          "description": {
+            "en": "Medium area plasma orbs.",
+            "ru": "Плазменные сферы средней площади."
+          },
+          "projectile_code": "prj_plasma",
+          "cooldown_sec": 0.4,
+          "base_damage": 2.0,
+          "ammo_cost_per_shot": 1,
+          "infinite_ammo": false,
+          "allows_infinite_ammo": true,
+          "base_projectile_count": 1,
+          "base_stream_count": 1,
+          "spread_deg": 0.0,
+          "area_radius": 18.0,
+          "unlock_level": 4,
+          "color_hex": "#5CFFB0"
+        }
+      },
+      {
+        "id": "f6544c28-be5a-50d8-ac38-8decf4f2a538",
+        "data": {
+          "code": "wpn_rail",
+          "title": {
+            "en": "Railgun",
+            "ru": "Рельса"
+          },
+          "description": {
+            "en": "Devastating single spikes.",
+            "ru": "Разрушительные рельсовые шипы."
+          },
+          "projectile_code": "prj_rail",
+          "cooldown_sec": 0.9,
+          "base_damage": 6.0,
+          "ammo_cost_per_shot": 1,
+          "infinite_ammo": false,
+          "allows_infinite_ammo": false,
+          "base_projectile_count": 1,
+          "base_stream_count": 1,
+          "spread_deg": 0.0,
+          "area_radius": 0.0,
+          "unlock_level": 6,
+          "color_hex": "#E8F7FF"
+        }
+      }
+    ],
+    "weapon_upgrades": [
+      {
+        "id": "763fd19f-3904-56c1-9730-a08651a4c970",
+        "data": {
+          "code": "upg_wpn_blaster_fire_rate",
+          "title": {
+            "en": "Fire Rate",
+            "ru": "Скорострельность"
+          },
+          "weapon_code": "wpn_blaster",
+          "upgrade_type": "fire_rate",
+          "max_level": 5,
+          "value_per_level": 0.12,
+          "costs": [
+            400,
+            800,
+            1400,
+            2200,
+            3200
+          ],
+          "description": {
+            "en": "Reduce cooldown per level.",
+            "ru": "Снижает перезарядку за уровень."
+          }
+        }
+      },
+      {
+        "id": "9e684215-95ad-523a-a0b8-9877c56cadda",
+        "data": {
+          "code": "upg_wpn_blaster_damage",
+          "title": {
+            "en": "Damage",
+            "ru": "Урон"
+          },
+          "weapon_code": "wpn_blaster",
+          "upgrade_type": "damage",
+          "max_level": 5,
+          "value_per_level": 0.15,
+          "costs": [
+            500,
+            900,
+            1500,
+            2400,
+            3600
+          ],
+          "description": {
+            "en": "Increase damage per level.",
+            "ru": "Увеличивает урон за уровень."
+          }
+        }
+      },
+      {
+        "id": "1e714e3a-dab5-5578-9708-b668d3cd5caa",
+        "data": {
+          "code": "upg_wpn_blaster_projectile_count",
+          "title": {
+            "en": "Projectiles",
+            "ru": "Снаряды"
+          },
+          "weapon_code": "wpn_blaster",
+          "upgrade_type": "projectile_count",
+          "max_level": 3,
+          "value_per_level": 1.0,
+          "costs": [
+            800,
+            1600,
+            2800
+          ],
+          "description": {
+            "en": "Extra projectiles per shot.",
+            "ru": "Доп. снаряды за выстрел."
+          }
+        }
+      },
+      {
+        "id": "399c9b45-8d6c-521a-9215-5b28cd632261",
+        "data": {
+          "code": "upg_wpn_blaster_stream_count",
+          "title": {
+            "en": "Streams",
+            "ru": "Потоки"
+          },
+          "weapon_code": "wpn_blaster",
+          "upgrade_type": "stream_count",
+          "max_level": 3,
+          "value_per_level": 1.0,
+          "costs": [
+            1000,
+            2000,
+            3500
+          ],
+          "description": {
+            "en": "Extra parallel firing streams.",
+            "ru": "Доп. параллельные потоки."
+          }
+        }
+      },
+      {
+        "id": "b0664e41-cb36-504b-89f9-92795745db97",
+        "data": {
+          "code": "upg_wpn_spread_fire_rate",
+          "title": {
+            "en": "Fire Rate",
+            "ru": "Скорострельность"
+          },
+          "weapon_code": "wpn_spread",
+          "upgrade_type": "fire_rate",
+          "max_level": 5,
+          "value_per_level": 0.12,
+          "costs": [
+            400,
+            800,
+            1400,
+            2200,
+            3200
+          ],
+          "description": {
+            "en": "Reduce cooldown per level.",
+            "ru": "Снижает перезарядку за уровень."
+          }
+        }
+      },
+      {
+        "id": "ee7db520-d817-5110-8a23-e89c712697c0",
+        "data": {
+          "code": "upg_wpn_spread_damage",
+          "title": {
+            "en": "Damage",
+            "ru": "Урон"
+          },
+          "weapon_code": "wpn_spread",
+          "upgrade_type": "damage",
+          "max_level": 5,
+          "value_per_level": 0.15,
+          "costs": [
+            500,
+            900,
+            1500,
+            2400,
+            3600
+          ],
+          "description": {
+            "en": "Increase damage per level.",
+            "ru": "Увеличивает урон за уровень."
+          }
+        }
+      },
+      {
+        "id": "6731761e-d664-569b-9591-316b8da27a57",
+        "data": {
+          "code": "upg_wpn_spread_area",
+          "title": {
+            "en": "Blast Area",
+            "ru": "Площадь"
+          },
+          "weapon_code": "wpn_spread",
+          "upgrade_type": "area",
+          "max_level": 4,
+          "value_per_level": 0.2,
+          "costs": [
+            600,
+            1200,
+            2000,
+            3000
+          ],
+          "description": {
+            "en": "Increase explosion/area radius.",
+            "ru": "Увеличивает радиус поражения."
+          }
+        }
+      },
+      {
+        "id": "aa1a175b-8deb-530e-bb1e-69c34b6f5d09",
+        "data": {
+          "code": "upg_wpn_spread_projectile_count",
+          "title": {
+            "en": "Projectiles",
+            "ru": "Снаряды"
+          },
+          "weapon_code": "wpn_spread",
+          "upgrade_type": "projectile_count",
+          "max_level": 3,
+          "value_per_level": 1.0,
+          "costs": [
+            800,
+            1600,
+            2800
+          ],
+          "description": {
+            "en": "Extra projectiles per shot.",
+            "ru": "Доп. снаряды за выстрел."
+          }
+        }
+      },
+      {
+        "id": "f192a3b7-cf1b-5540-8043-55f93277787e",
+        "data": {
+          "code": "upg_wpn_spread_stream_count",
+          "title": {
+            "en": "Streams",
+            "ru": "Потоки"
+          },
+          "weapon_code": "wpn_spread",
+          "upgrade_type": "stream_count",
+          "max_level": 3,
+          "value_per_level": 1.0,
+          "costs": [
+            1000,
+            2000,
+            3500
+          ],
+          "description": {
+            "en": "Extra parallel firing streams.",
+            "ru": "Доп. параллельные потоки."
+          }
+        }
+      },
+      {
+        "id": "da71271f-b5f3-5f75-b414-b7fb4f8497fa",
+        "data": {
+          "code": "upg_wpn_spread_infinite_ammo",
+          "title": {
+            "en": "Infinite Ammo",
+            "ru": "Беск. патроны"
+          },
+          "weapon_code": "wpn_spread",
+          "upgrade_type": "infinite_ammo",
+          "max_level": 1,
+          "value_per_level": 1.0,
+          "costs": [
+            5000
+          ],
+          "description": {
+            "en": "Unlock infinite ammo for this weapon.",
+            "ru": "Бесконечные патроны для оружия."
+          }
+        }
+      },
+      {
+        "id": "dc47c027-7601-5aec-894c-91895be55b57",
+        "data": {
+          "code": "upg_wpn_laser_fire_rate",
+          "title": {
+            "en": "Fire Rate",
+            "ru": "Скорострельность"
+          },
+          "weapon_code": "wpn_laser",
+          "upgrade_type": "fire_rate",
+          "max_level": 5,
+          "value_per_level": 0.12,
+          "costs": [
+            400,
+            800,
+            1400,
+            2200,
+            3200
+          ],
+          "description": {
+            "en": "Reduce cooldown per level.",
+            "ru": "Снижает перезарядку за уровень."
+          }
+        }
+      },
+      {
+        "id": "7e2ab4b4-b930-5370-8a59-2f6bd8978987",
+        "data": {
+          "code": "upg_wpn_laser_damage",
+          "title": {
+            "en": "Damage",
+            "ru": "Урон"
+          },
+          "weapon_code": "wpn_laser",
+          "upgrade_type": "damage",
+          "max_level": 5,
+          "value_per_level": 0.15,
+          "costs": [
+            500,
+            900,
+            1500,
+            2400,
+            3600
+          ],
+          "description": {
+            "en": "Increase damage per level.",
+            "ru": "Увеличивает урон за уровень."
+          }
+        }
+      },
+      {
+        "id": "9b96e3f8-23b3-5621-87e3-5e9a4d50fec2",
+        "data": {
+          "code": "upg_wpn_laser_projectile_count",
+          "title": {
+            "en": "Projectiles",
+            "ru": "Снаряды"
+          },
+          "weapon_code": "wpn_laser",
+          "upgrade_type": "projectile_count",
+          "max_level": 3,
+          "value_per_level": 1.0,
+          "costs": [
+            800,
+            1600,
+            2800
+          ],
+          "description": {
+            "en": "Extra projectiles per shot.",
+            "ru": "Доп. снаряды за выстрел."
+          }
+        }
+      },
+      {
+        "id": "9f810bae-239b-55c8-b7ae-42963b0abb2a",
+        "data": {
+          "code": "upg_wpn_laser_stream_count",
+          "title": {
+            "en": "Streams",
+            "ru": "Потоки"
+          },
+          "weapon_code": "wpn_laser",
+          "upgrade_type": "stream_count",
+          "max_level": 3,
+          "value_per_level": 1.0,
+          "costs": [
+            1000,
+            2000,
+            3500
+          ],
+          "description": {
+            "en": "Extra parallel firing streams.",
+            "ru": "Доп. параллельные потоки."
+          }
+        }
+      },
+      {
+        "id": "e79924f7-589b-517c-8450-9a8c31ef17ac",
+        "data": {
+          "code": "upg_wpn_laser_infinite_ammo",
+          "title": {
+            "en": "Infinite Ammo",
+            "ru": "Беск. патроны"
+          },
+          "weapon_code": "wpn_laser",
+          "upgrade_type": "infinite_ammo",
+          "max_level": 1,
+          "value_per_level": 1.0,
+          "costs": [
+            5000
+          ],
+          "description": {
+            "en": "Unlock infinite ammo for this weapon.",
+            "ru": "Бесконечные патроны для оружия."
+          }
+        }
+      },
+      {
+        "id": "827077fc-6381-58c5-a468-be155a7d33f0",
+        "data": {
+          "code": "upg_wpn_missile_fire_rate",
+          "title": {
+            "en": "Fire Rate",
+            "ru": "Скорострельность"
+          },
+          "weapon_code": "wpn_missile",
+          "upgrade_type": "fire_rate",
+          "max_level": 5,
+          "value_per_level": 0.12,
+          "costs": [
+            400,
+            800,
+            1400,
+            2200,
+            3200
+          ],
+          "description": {
+            "en": "Reduce cooldown per level.",
+            "ru": "Снижает перезарядку за уровень."
+          }
+        }
+      },
+      {
+        "id": "eb1a6419-82cd-5250-81bf-3f966254f239",
+        "data": {
+          "code": "upg_wpn_missile_damage",
+          "title": {
+            "en": "Damage",
+            "ru": "Урон"
+          },
+          "weapon_code": "wpn_missile",
+          "upgrade_type": "damage",
+          "max_level": 5,
+          "value_per_level": 0.15,
+          "costs": [
+            500,
+            900,
+            1500,
+            2400,
+            3600
+          ],
+          "description": {
+            "en": "Increase damage per level.",
+            "ru": "Увеличивает урон за уровень."
+          }
+        }
+      },
+      {
+        "id": "8814149f-534a-5ab3-b618-5b36d0795177",
+        "data": {
+          "code": "upg_wpn_missile_area",
+          "title": {
+            "en": "Blast Area",
+            "ru": "Площадь"
+          },
+          "weapon_code": "wpn_missile",
+          "upgrade_type": "area",
+          "max_level": 4,
+          "value_per_level": 0.2,
+          "costs": [
+            600,
+            1200,
+            2000,
+            3000
+          ],
+          "description": {
+            "en": "Increase explosion/area radius.",
+            "ru": "Увеличивает радиус поражения."
+          }
+        }
+      },
+      {
+        "id": "8122f5cc-1d48-5663-8873-59e4e01ec4e8",
+        "data": {
+          "code": "upg_wpn_missile_projectile_count",
+          "title": {
+            "en": "Projectiles",
+            "ru": "Снаряды"
+          },
+          "weapon_code": "wpn_missile",
+          "upgrade_type": "projectile_count",
+          "max_level": 3,
+          "value_per_level": 1.0,
+          "costs": [
+            800,
+            1600,
+            2800
+          ],
+          "description": {
+            "en": "Extra projectiles per shot.",
+            "ru": "Доп. снаряды за выстрел."
+          }
+        }
+      },
+      {
+        "id": "27107a86-9008-5eb2-81ff-bffbc04d2283",
+        "data": {
+          "code": "upg_wpn_missile_stream_count",
+          "title": {
+            "en": "Streams",
+            "ru": "Потоки"
+          },
+          "weapon_code": "wpn_missile",
+          "upgrade_type": "stream_count",
+          "max_level": 3,
+          "value_per_level": 1.0,
+          "costs": [
+            1000,
+            2000,
+            3500
+          ],
+          "description": {
+            "en": "Extra parallel firing streams.",
+            "ru": "Доп. параллельные потоки."
+          }
+        }
+      },
+      {
+        "id": "5bf53e2c-7166-5651-b3ae-516237a01d51",
+        "data": {
+          "code": "upg_wpn_missile_infinite_ammo",
+          "title": {
+            "en": "Infinite Ammo",
+            "ru": "Беск. патроны"
+          },
+          "weapon_code": "wpn_missile",
+          "upgrade_type": "infinite_ammo",
+          "max_level": 1,
+          "value_per_level": 1.0,
+          "costs": [
+            5000
+          ],
+          "description": {
+            "en": "Unlock infinite ammo for this weapon.",
+            "ru": "Бесконечные патроны для оружия."
+          }
+        }
+      },
+      {
+        "id": "f6cba2b9-24a0-58a0-a482-4e9be5bfa475",
+        "data": {
+          "code": "upg_wpn_plasma_fire_rate",
+          "title": {
+            "en": "Fire Rate",
+            "ru": "Скорострельность"
+          },
+          "weapon_code": "wpn_plasma",
+          "upgrade_type": "fire_rate",
+          "max_level": 5,
+          "value_per_level": 0.12,
+          "costs": [
+            400,
+            800,
+            1400,
+            2200,
+            3200
+          ],
+          "description": {
+            "en": "Reduce cooldown per level.",
+            "ru": "Снижает перезарядку за уровень."
+          }
+        }
+      },
+      {
+        "id": "9c1bb1e2-0d13-5349-8707-bba393c2f0bc",
+        "data": {
+          "code": "upg_wpn_plasma_damage",
+          "title": {
+            "en": "Damage",
+            "ru": "Урон"
+          },
+          "weapon_code": "wpn_plasma",
+          "upgrade_type": "damage",
+          "max_level": 5,
+          "value_per_level": 0.15,
+          "costs": [
+            500,
+            900,
+            1500,
+            2400,
+            3600
+          ],
+          "description": {
+            "en": "Increase damage per level.",
+            "ru": "Увеличивает урон за уровень."
+          }
+        }
+      },
+      {
+        "id": "9644dd02-4358-57b0-afd9-d2645965c083",
+        "data": {
+          "code": "upg_wpn_plasma_area",
+          "title": {
+            "en": "Blast Area",
+            "ru": "Площадь"
+          },
+          "weapon_code": "wpn_plasma",
+          "upgrade_type": "area",
+          "max_level": 4,
+          "value_per_level": 0.2,
+          "costs": [
+            600,
+            1200,
+            2000,
+            3000
+          ],
+          "description": {
+            "en": "Increase explosion/area radius.",
+            "ru": "Увеличивает радиус поражения."
+          }
+        }
+      },
+      {
+        "id": "b30ee5bf-5929-5f1d-87fe-21e036c079fb",
+        "data": {
+          "code": "upg_wpn_plasma_projectile_count",
+          "title": {
+            "en": "Projectiles",
+            "ru": "Снаряды"
+          },
+          "weapon_code": "wpn_plasma",
+          "upgrade_type": "projectile_count",
+          "max_level": 3,
+          "value_per_level": 1.0,
+          "costs": [
+            800,
+            1600,
+            2800
+          ],
+          "description": {
+            "en": "Extra projectiles per shot.",
+            "ru": "Доп. снаряды за выстрел."
+          }
+        }
+      },
+      {
+        "id": "3591348c-898e-5a82-a4a9-5e74af6f08f8",
+        "data": {
+          "code": "upg_wpn_plasma_stream_count",
+          "title": {
+            "en": "Streams",
+            "ru": "Потоки"
+          },
+          "weapon_code": "wpn_plasma",
+          "upgrade_type": "stream_count",
+          "max_level": 3,
+          "value_per_level": 1.0,
+          "costs": [
+            1000,
+            2000,
+            3500
+          ],
+          "description": {
+            "en": "Extra parallel firing streams.",
+            "ru": "Доп. параллельные потоки."
+          }
+        }
+      },
+      {
+        "id": "44e56df1-36cb-5397-9957-4d87081ef2b1",
+        "data": {
+          "code": "upg_wpn_plasma_infinite_ammo",
+          "title": {
+            "en": "Infinite Ammo",
+            "ru": "Беск. патроны"
+          },
+          "weapon_code": "wpn_plasma",
+          "upgrade_type": "infinite_ammo",
+          "max_level": 1,
+          "value_per_level": 1.0,
+          "costs": [
+            5000
+          ],
+          "description": {
+            "en": "Unlock infinite ammo for this weapon.",
+            "ru": "Бесконечные патроны для оружия."
+          }
+        }
+      },
+      {
+        "id": "e871b327-79f5-539a-8f07-8da9379b107e",
+        "data": {
+          "code": "upg_wpn_rail_fire_rate",
+          "title": {
+            "en": "Fire Rate",
+            "ru": "Скорострельность"
+          },
+          "weapon_code": "wpn_rail",
+          "upgrade_type": "fire_rate",
+          "max_level": 5,
+          "value_per_level": 0.12,
+          "costs": [
+            400,
+            800,
+            1400,
+            2200,
+            3200
+          ],
+          "description": {
+            "en": "Reduce cooldown per level.",
+            "ru": "Снижает перезарядку за уровень."
+          }
+        }
+      },
+      {
+        "id": "d2a4f2c3-67ae-5484-bbe1-a61f71978f48",
+        "data": {
+          "code": "upg_wpn_rail_damage",
+          "title": {
+            "en": "Damage",
+            "ru": "Урон"
+          },
+          "weapon_code": "wpn_rail",
+          "upgrade_type": "damage",
+          "max_level": 5,
+          "value_per_level": 0.15,
+          "costs": [
+            500,
+            900,
+            1500,
+            2400,
+            3600
+          ],
+          "description": {
+            "en": "Increase damage per level.",
+            "ru": "Увеличивает урон за уровень."
+          }
+        }
+      },
+      {
+        "id": "06cb8372-e3a7-53bd-bf0a-066baf80e29b",
+        "data": {
+          "code": "upg_wpn_rail_projectile_count",
+          "title": {
+            "en": "Projectiles",
+            "ru": "Снаряды"
+          },
+          "weapon_code": "wpn_rail",
+          "upgrade_type": "projectile_count",
+          "max_level": 3,
+          "value_per_level": 1.0,
+          "costs": [
+            800,
+            1600,
+            2800
+          ],
+          "description": {
+            "en": "Extra projectiles per shot.",
+            "ru": "Доп. снаряды за выстрел."
+          }
+        }
+      },
+      {
+        "id": "c166bfcf-058d-58b3-abde-e16de4f0fc08",
+        "data": {
+          "code": "upg_wpn_rail_stream_count",
+          "title": {
+            "en": "Streams",
+            "ru": "Потоки"
+          },
+          "weapon_code": "wpn_rail",
+          "upgrade_type": "stream_count",
+          "max_level": 3,
+          "value_per_level": 1.0,
+          "costs": [
+            1000,
+            2000,
+            3500
+          ],
+          "description": {
+            "en": "Extra parallel firing streams.",
+            "ru": "Доп. параллельные потоки."
+          }
+        }
+      }
+    ],
+    "pickups": [
+      {
+        "id": "04ff199a-b1f1-5e39-936f-2a267ae6a948",
+        "data": {
+          "code": "pck_heal",
+          "title": {
+            "en": "Repair Kit",
+            "ru": "Ремкомплект"
+          },
+          "effect_type": "heal",
+          "amount": 2.0,
+          "duration_sec": 0.0,
+          "weapon_code": "",
+          "ammo_grant": 0,
+          "color_hex": "#3DFF7A",
+          "fall_speed": 60.0
+        }
+      },
+      {
+        "id": "662f113a-2e36-586b-b7b0-4fdf197d40cc",
+        "data": {
+          "code": "pck_armor",
+          "title": {
+            "en": "Armor Plate",
+            "ru": "Бронепластина"
+          },
+          "effect_type": "armor",
+          "amount": 2.0,
+          "duration_sec": 0.0,
+          "weapon_code": "",
+          "ammo_grant": 0,
+          "color_hex": "#4DC4FF",
+          "fall_speed": 60.0
+        }
+      },
+      {
+        "id": "cb0ea6b1-2399-5a7b-95f5-ab2948e08e91",
+        "data": {
+          "code": "pck_invuln",
+          "title": {
+            "en": "Phase Shield",
+            "ru": "Фазовый щит"
+          },
+          "effect_type": "invuln",
+          "amount": 1.0,
+          "duration_sec": 4.0,
+          "weapon_code": "",
+          "ammo_grant": 0,
+          "color_hex": "#FFD700",
+          "fall_speed": 55.0
+        }
+      },
+      {
+        "id": "8b6c1d80-36ea-52fc-83a5-5d3fda9c297e",
+        "data": {
+          "code": "pck_score",
+          "title": {
+            "en": "Data Cache",
+            "ru": "Кэш данных"
+          },
+          "effect_type": "score",
+          "amount": 500.0,
+          "duration_sec": 0.0,
+          "weapon_code": "",
+          "ammo_grant": 0,
+          "color_hex": "#FFE566",
+          "fall_speed": 50.0
+        }
+      },
+      {
+        "id": "34711f61-e2ca-5bac-a92d-b2049cb126a5",
+        "data": {
+          "code": "pck_multishot",
+          "title": {
+            "en": "Overclock",
+            "ru": "Разгон"
+          },
+          "effect_type": "multishot",
+          "amount": 2.0,
+          "duration_sec": 8.0,
+          "weapon_code": "",
+          "ammo_grant": 0,
+          "color_hex": "#FF8C42",
+          "fall_speed": 55.0
+        }
+      },
+      {
+        "id": "cea7c42c-ed90-5b60-aa50-af7c39f040ea",
+        "data": {
+          "code": "pck_weapon_spread",
+          "title": {
+            "en": "Spread Pickup",
+            "ru": "Дробь (пикап)"
+          },
+          "effect_type": "weapon",
+          "amount": 1.0,
+          "duration_sec": 0.0,
+          "weapon_code": "wpn_spread",
+          "ammo_grant": 40,
+          "color_hex": "#B388FF",
+          "fall_speed": 50.0
+        }
+      },
+      {
+        "id": "21643dd6-a1a5-5369-8cbb-b319765d4603",
+        "data": {
+          "code": "pck_weapon_laser",
+          "title": {
+            "en": "Laser Pickup",
+            "ru": "Луч (пикап)"
+          },
+          "effect_type": "weapon",
+          "amount": 1.0,
+          "duration_sec": 0.0,
+          "weapon_code": "wpn_laser",
+          "ammo_grant": 25,
+          "color_hex": "#FF4D6D",
+          "fall_speed": 50.0
+        }
+      },
+      {
+        "id": "9dc4c13d-86ea-56ab-8e8a-6038d213f663",
+        "data": {
+          "code": "pck_weapon_missile",
+          "title": {
+            "en": "Missile Pickup",
+            "ru": "Ракеты (пикап)"
+          },
+          "effect_type": "weapon",
+          "amount": 1.0,
+          "duration_sec": 0.0,
+          "weapon_code": "wpn_missile",
+          "ammo_grant": 10,
+          "color_hex": "#FFB347",
+          "fall_speed": 50.0
+        }
+      }
+    ],
+    "spawn_patterns": [
+      {
+        "id": "03d2c848-1322-5e4f-b73d-23b9b5424447",
+        "data": {
+          "code": "pat_line",
+          "title": {
+            "en": "Line",
+            "ru": "Линия"
+          },
+          "pattern_type": "line",
+          "lanes": 5,
+          "spacing_px": 48.0,
+          "spawn_interval_sec": 0.35,
+          "entry_speed": 80.0
+        }
+      },
+      {
+        "id": "c06c1d6e-a283-50fa-8b22-5521607b972b",
+        "data": {
+          "code": "pat_wedge",
+          "title": {
+            "en": "Wedge",
+            "ru": "Клин"
+          },
+          "pattern_type": "wedge",
+          "lanes": 5,
+          "spacing_px": 40.0,
+          "spawn_interval_sec": 0.3,
+          "entry_speed": 90.0
+        }
+      },
+      {
+        "id": "60b07cef-0891-5c45-ad2e-beeb3422a583",
+        "data": {
+          "code": "pat_circle",
+          "title": {
+            "en": "Circle",
+            "ru": "Круг"
+          },
+          "pattern_type": "circle",
+          "lanes": 6,
+          "spacing_px": 36.0,
+          "spawn_interval_sec": 0.25,
+          "entry_speed": 70.0
+        }
+      },
+      {
+        "id": "f29eabb5-ef27-5f70-b1c6-68ea10125711",
+        "data": {
+          "code": "pat_random",
+          "title": {
+            "en": "Random Lanes",
+            "ru": "Случайные полосы"
+          },
+          "pattern_type": "random_lane",
+          "lanes": 6,
+          "spacing_px": 0.0,
+          "spawn_interval_sec": 0.4,
+          "entry_speed": 100.0
+        }
+      },
+      {
+        "id": "c40cf76b-689d-5ef4-8978-c44d0dec86b1",
+        "data": {
+          "code": "pat_vform",
+          "title": {
+            "en": "V Formation",
+            "ru": "V-строй"
+          },
+          "pattern_type": "v_form",
+          "lanes": 5,
+          "spacing_px": 44.0,
+          "spawn_interval_sec": 0.32,
+          "entry_speed": 85.0
+        }
+      }
+    ],
+    "enemies": [
+      {
+        "id": "16a910a6-f19f-58f1-b22c-fbb0fe1d83d2",
+        "data": {
+          "code": "enm_drone",
+          "title": {
+            "en": "Drone",
+            "ru": "Дрон"
+          },
+          "hp": 1,
+          "score_reward": 100,
+          "move_speed": 70.0,
+          "hitbox_radius": 12.0,
+          "attack_pattern": "shoot_straight",
+          "projectile_code": "prj_enemy_bolt",
+          "attack_cooldown_sec": 1.8,
+          "armor_hp": 0,
+          "visual_w": 32,
+          "visual_h": 32,
+          "color_hex": "#8AB4F8",
+          "drop_table": [
+            {
+              "pickup_code": "pck_heal",
+              "weight": 30
+            },
+            {
+              "pickup_code": "pck_armor",
+              "weight": 20
+            },
+            {
+              "pickup_code": "pck_score",
+              "weight": 25
+            },
+            {
+              "pickup_code": "pck_invuln",
+              "weight": 5
+            },
+            {
+              "pickup_code": "pck_multishot",
+              "weight": 8
+            },
+            {
+              "pickup_code": "pck_weapon_spread",
+              "weight": 6
+            },
+            {
+              "pickup_code": "pck_weapon_laser",
+              "weight": 4
+            },
+            {
+              "pickup_code": "pck_weapon_missile",
+              "weight": 2
+            }
+          ],
+          "drop_chance": 0.18
+        }
+      },
+      {
+        "id": "4d269ad5-838a-5c00-b84b-de749f6b464b",
+        "data": {
+          "code": "enm_scout",
+          "title": {
+            "en": "Scout",
+            "ru": "Разведчик"
+          },
+          "hp": 2,
+          "score_reward": 150,
+          "move_speed": 110.0,
+          "hitbox_radius": 12.0,
+          "attack_pattern": "shoot_aim",
+          "projectile_code": "prj_enemy_bolt",
+          "attack_cooldown_sec": 1.6,
+          "armor_hp": 0,
+          "visual_w": 32,
+          "visual_h": 32,
+          "color_hex": "#80CBC4",
+          "drop_table": [
+            {
+              "pickup_code": "pck_heal",
+              "weight": 30
+            },
+            {
+              "pickup_code": "pck_armor",
+              "weight": 20
+            },
+            {
+              "pickup_code": "pck_score",
+              "weight": 25
+            },
+            {
+              "pickup_code": "pck_invuln",
+              "weight": 5
+            },
+            {
+              "pickup_code": "pck_multishot",
+              "weight": 8
+            },
+            {
+              "pickup_code": "pck_weapon_spread",
+              "weight": 6
+            },
+            {
+              "pickup_code": "pck_weapon_laser",
+              "weight": 4
+            },
+            {
+              "pickup_code": "pck_weapon_missile",
+              "weight": 2
+            }
+          ],
+          "drop_chance": 0.18
+        }
+      },
+      {
+        "id": "bf75c3ac-34f0-5c62-8583-469a8b7dd9e1",
+        "data": {
+          "code": "enm_bomber",
+          "title": {
+            "en": "Bomber",
+            "ru": "Бомбер"
+          },
+          "hp": 3,
+          "score_reward": 200,
+          "move_speed": 55.0,
+          "hitbox_radius": 16.0,
+          "attack_pattern": "drop_bomb",
+          "projectile_code": "prj_bomb_drop",
+          "attack_cooldown_sec": 2.2,
+          "armor_hp": 0,
+          "visual_w": 40,
+          "visual_h": 40,
+          "color_hex": "#B0BEC5",
+          "drop_table": [
+            {
+              "pickup_code": "pck_heal",
+              "weight": 30
+            },
+            {
+              "pickup_code": "pck_armor",
+              "weight": 20
+            },
+            {
+              "pickup_code": "pck_score",
+              "weight": 25
+            },
+            {
+              "pickup_code": "pck_invuln",
+              "weight": 5
+            },
+            {
+              "pickup_code": "pck_multishot",
+              "weight": 8
+            },
+            {
+              "pickup_code": "pck_weapon_spread",
+              "weight": 6
+            },
+            {
+              "pickup_code": "pck_weapon_laser",
+              "weight": 4
+            },
+            {
+              "pickup_code": "pck_weapon_missile",
+              "weight": 2
+            }
+          ],
+          "drop_chance": 0.18
+        }
+      },
+      {
+        "id": "85e2c432-0bac-5237-b251-3e647e39e71f",
+        "data": {
+          "code": "enm_bomb",
+          "title": {
+            "en": "Bomb",
+            "ru": "Бомба"
+          },
+          "hp": 1,
+          "score_reward": 50,
+          "move_speed": 120.0,
+          "hitbox_radius": 10.0,
+          "attack_pattern": "none",
+          "projectile_code": "",
+          "attack_cooldown_sec": 0.0,
+          "armor_hp": 0,
+          "visual_w": 24,
+          "visual_h": 24,
+          "color_hex": "#CFD8DC",
+          "drop_table": [],
+          "drop_chance": 0.0
+        }
+      },
+      {
+        "id": "f16b6b10-f45c-54a6-a20f-cd57ce0a99d2",
+        "data": {
+          "code": "enm_rammer",
+          "title": {
+            "en": "Rammer",
+            "ru": "Таран"
+          },
+          "hp": 4,
+          "score_reward": 250,
+          "move_speed": 160.0,
+          "hitbox_radius": 14.0,
+          "attack_pattern": "ram",
+          "projectile_code": "",
+          "attack_cooldown_sec": 0.0,
+          "armor_hp": 0,
+          "visual_w": 40,
+          "visual_h": 48,
+          "color_hex": "#EF9A9A",
+          "drop_table": [
+            {
+              "pickup_code": "pck_heal",
+              "weight": 30
+            },
+            {
+              "pickup_code": "pck_armor",
+              "weight": 20
+            },
+            {
+              "pickup_code": "pck_score",
+              "weight": 25
+            },
+            {
+              "pickup_code": "pck_invuln",
+              "weight": 5
+            },
+            {
+              "pickup_code": "pck_multishot",
+              "weight": 8
+            },
+            {
+              "pickup_code": "pck_weapon_spread",
+              "weight": 6
+            },
+            {
+              "pickup_code": "pck_weapon_laser",
+              "weight": 4
+            },
+            {
+              "pickup_code": "pck_weapon_missile",
+              "weight": 2
+            }
+          ],
+          "drop_chance": 0.18
+        }
+      },
+      {
+        "id": "47d4a782-8b3f-58b4-b64c-069a6621930c",
+        "data": {
+          "code": "enm_turret",
+          "title": {
+            "en": "Turret",
+            "ru": "Турель"
+          },
+          "hp": 5,
+          "score_reward": 300,
+          "move_speed": 40.0,
+          "hitbox_radius": 18.0,
+          "attack_pattern": "shoot_fan",
+          "projectile_code": "prj_enemy_fan",
+          "attack_cooldown_sec": 1.4,
+          "armor_hp": 0,
+          "visual_w": 48,
+          "visual_h": 48,
+          "color_hex": "#CE93D8",
+          "drop_table": [
+            {
+              "pickup_code": "pck_heal",
+              "weight": 30
+            },
+            {
+              "pickup_code": "pck_armor",
+              "weight": 20
+            },
+            {
+              "pickup_code": "pck_score",
+              "weight": 25
+            },
+            {
+              "pickup_code": "pck_invuln",
+              "weight": 5
+            },
+            {
+              "pickup_code": "pck_multishot",
+              "weight": 8
+            },
+            {
+              "pickup_code": "pck_weapon_spread",
+              "weight": 6
+            },
+            {
+              "pickup_code": "pck_weapon_laser",
+              "weight": 4
+            },
+            {
+              "pickup_code": "pck_weapon_missile",
+              "weight": 2
+            }
+          ],
+          "drop_chance": 0.18
+        }
+      },
+      {
+        "id": "c565d323-dab1-55e7-99c6-1283be14be93",
+        "data": {
+          "code": "enm_sniper",
+          "title": {
+            "en": "Sniper",
+            "ru": "Снайпер"
+          },
+          "hp": 3,
+          "score_reward": 350,
+          "move_speed": 50.0,
+          "hitbox_radius": 14.0,
+          "attack_pattern": "shoot_sniper",
+          "projectile_code": "prj_enemy_sniper",
+          "attack_cooldown_sec": 2.5,
+          "armor_hp": 0,
+          "visual_w": 36,
+          "visual_h": 36,
+          "color_hex": "#FFF59D",
+          "drop_table": [
+            {
+              "pickup_code": "pck_heal",
+              "weight": 30
+            },
+            {
+              "pickup_code": "pck_armor",
+              "weight": 20
+            },
+            {
+              "pickup_code": "pck_score",
+              "weight": 25
+            },
+            {
+              "pickup_code": "pck_invuln",
+              "weight": 5
+            },
+            {
+              "pickup_code": "pck_multishot",
+              "weight": 8
+            },
+            {
+              "pickup_code": "pck_weapon_spread",
+              "weight": 6
+            },
+            {
+              "pickup_code": "pck_weapon_laser",
+              "weight": 4
+            },
+            {
+              "pickup_code": "pck_weapon_missile",
+              "weight": 2
+            }
+          ],
+          "drop_chance": 0.18
+        }
+      },
+      {
+        "id": "3d48068c-9199-59ee-8c90-ca30e900cba2",
+        "data": {
+          "code": "enm_shielded",
+          "title": {
+            "en": "Shielded",
+            "ru": "Щитовой"
+          },
+          "hp": 6,
+          "score_reward": 400,
+          "move_speed": 60.0,
+          "hitbox_radius": 18.0,
+          "attack_pattern": "shoot_straight",
+          "projectile_code": "prj_enemy_bolt",
+          "attack_cooldown_sec": 1.7,
+          "armor_hp": 3,
+          "visual_w": 48,
+          "visual_h": 48,
+          "color_hex": "#90CAF9",
+          "drop_table": [
+            {
+              "pickup_code": "pck_heal",
+              "weight": 30
+            },
+            {
+              "pickup_code": "pck_armor",
+              "weight": 20
+            },
+            {
+              "pickup_code": "pck_score",
+              "weight": 25
+            },
+            {
+              "pickup_code": "pck_invuln",
+              "weight": 5
+            },
+            {
+              "pickup_code": "pck_multishot",
+              "weight": 8
+            },
+            {
+              "pickup_code": "pck_weapon_spread",
+              "weight": 6
+            },
+            {
+              "pickup_code": "pck_weapon_laser",
+              "weight": 4
+            },
+            {
+              "pickup_code": "pck_weapon_missile",
+              "weight": 2
+            }
+          ],
+          "drop_chance": 0.18
+        }
+      },
+      {
+        "id": "9cf72f70-d074-5d9d-b326-3e23727bfe16",
+        "data": {
+          "code": "enm_swarmling",
+          "title": {
+            "en": "Swarmling",
+            "ru": "Роевик"
+          },
+          "hp": 1,
+          "score_reward": 80,
+          "move_speed": 130.0,
+          "hitbox_radius": 8.0,
+          "attack_pattern": "none",
+          "projectile_code": "",
+          "attack_cooldown_sec": 0.0,
+          "armor_hp": 0,
+          "visual_w": 20,
+          "visual_h": 20,
+          "color_hex": "#A5D6A7",
+          "drop_table": [
+            {
+              "pickup_code": "pck_heal",
+              "weight": 30
+            },
+            {
+              "pickup_code": "pck_armor",
+              "weight": 20
+            },
+            {
+              "pickup_code": "pck_score",
+              "weight": 25
+            },
+            {
+              "pickup_code": "pck_invuln",
+              "weight": 5
+            },
+            {
+              "pickup_code": "pck_multishot",
+              "weight": 8
+            },
+            {
+              "pickup_code": "pck_weapon_spread",
+              "weight": 6
+            },
+            {
+              "pickup_code": "pck_weapon_laser",
+              "weight": 4
+            },
+            {
+              "pickup_code": "pck_weapon_missile",
+              "weight": 2
+            }
+          ],
+          "drop_chance": 0.18
+        }
+      },
+      {
+        "id": "3a8597ee-da1a-5147-b466-5eafaade8631",
+        "data": {
+          "code": "enm_elite",
+          "title": {
+            "en": "Elite",
+            "ru": "Элита"
+          },
+          "hp": 10,
+          "score_reward": 600,
+          "move_speed": 75.0,
+          "hitbox_radius": 20.0,
+          "attack_pattern": "shoot_fan",
+          "projectile_code": "prj_enemy_fan",
+          "attack_cooldown_sec": 1.1,
+          "armor_hp": 2,
+          "visual_w": 56,
+          "visual_h": 56,
+          "color_hex": "#F48FB1",
+          "drop_table": [
+            {
+              "pickup_code": "pck_heal",
+              "weight": 30
+            },
+            {
+              "pickup_code": "pck_armor",
+              "weight": 20
+            },
+            {
+              "pickup_code": "pck_score",
+              "weight": 25
+            },
+            {
+              "pickup_code": "pck_invuln",
+              "weight": 5
+            },
+            {
+              "pickup_code": "pck_multishot",
+              "weight": 8
+            },
+            {
+              "pickup_code": "pck_weapon_spread",
+              "weight": 6
+            },
+            {
+              "pickup_code": "pck_weapon_laser",
+              "weight": 4
+            },
+            {
+              "pickup_code": "pck_weapon_missile",
+              "weight": 2
+            }
+          ],
+          "drop_chance": 0.18
+        }
+      }
+    ],
+    "boss_parts": [
+      {
+        "id": "1770b6da-85f9-52c9-a810-d3e6bc6c9d9d",
+        "data": {
+          "code": "part_sentry_gun_l",
+          "title": {
+            "en": "Sentry Gun L",
+            "ru": "Пушка Стража Л"
+          },
+          "hp": 20,
+          "score_reward": 800,
+          "slot_x": -40.0,
+          "slot_y": 10.0,
+          "hitbox_radius": 14.0,
+          "required_for_core": true,
+          "attack_pattern": "shoot_aim",
+          "projectile_code": "prj_enemy_bolt",
+          "attack_cooldown_sec": 1.2,
+          "color_hex": "#FF8A80"
+        }
+      },
+      {
+        "id": "7299e874-14cb-5ca7-b55a-e837d9ca9f14",
+        "data": {
+          "code": "part_sentry_gun_r",
+          "title": {
+            "en": "Sentry Gun R",
+            "ru": "Пушка Стража П"
+          },
+          "hp": 20,
+          "score_reward": 800,
+          "slot_x": 40.0,
+          "slot_y": 10.0,
+          "hitbox_radius": 14.0,
+          "required_for_core": true,
+          "attack_pattern": "shoot_aim",
+          "projectile_code": "prj_enemy_bolt",
+          "attack_cooldown_sec": 1.2,
+          "color_hex": "#FF8A80"
+        }
+      },
+      {
+        "id": "6e1fb884-0d19-5c02-948e-7a5c2576c1e1",
+        "data": {
+          "code": "part_forge_vent_a",
+          "title": {
+            "en": "Forge Vent A",
+            "ru": "Вентиль А"
+          },
+          "hp": 25,
+          "score_reward": 900,
+          "slot_x": -36.0,
+          "slot_y": 20.0,
+          "hitbox_radius": 12.0,
+          "required_for_core": true,
+          "attack_pattern": "shoot_fan",
+          "projectile_code": "prj_enemy_fan",
+          "attack_cooldown_sec": 1.5,
+          "color_hex": "#FFAB91"
+        }
+      },
+      {
+        "id": "9613c829-6fb6-5c08-a882-64c31a59018d",
+        "data": {
+          "code": "part_forge_vent_b",
+          "title": {
+            "en": "Forge Vent B",
+            "ru": "Вентиль B"
+          },
+          "hp": 25,
+          "score_reward": 900,
+          "slot_x": 0.0,
+          "slot_y": -30.0,
+          "hitbox_radius": 12.0,
+          "required_for_core": true,
+          "attack_pattern": "shoot_straight",
+          "projectile_code": "prj_enemy_bolt",
+          "attack_cooldown_sec": 1.3,
+          "color_hex": "#FFAB91"
+        }
+      },
+      {
+        "id": "e81df4d3-d5de-521c-bbcb-2a9f7e71e167",
+        "data": {
+          "code": "part_forge_vent_c",
+          "title": {
+            "en": "Forge Vent C",
+            "ru": "Вентиль C"
+          },
+          "hp": 25,
+          "score_reward": 900,
+          "slot_x": 36.0,
+          "slot_y": 20.0,
+          "hitbox_radius": 12.0,
+          "required_for_core": true,
+          "attack_pattern": "shoot_fan",
+          "projectile_code": "prj_enemy_fan",
+          "attack_cooldown_sec": 1.5,
+          "color_hex": "#FFAB91"
+        }
+      },
+      {
+        "id": "1dff19b2-3c3c-510d-a474-2a30bc1b60f3",
+        "data": {
+          "code": "part_mirror_panel_l",
+          "title": {
+            "en": "Mirror Panel L",
+            "ru": "Панель Л"
+          },
+          "hp": 30,
+          "score_reward": 1000,
+          "slot_x": -48.0,
+          "slot_y": 0.0,
+          "hitbox_radius": 16.0,
+          "required_for_core": true,
+          "attack_pattern": "shoot_sniper",
+          "projectile_code": "prj_enemy_sniper",
+          "attack_cooldown_sec": 2.0,
+          "color_hex": "#80DEEA"
+        }
+      },
+      {
+        "id": "790b6912-5c1f-5dba-ab25-b290b074ac5f",
+        "data": {
+          "code": "part_mirror_panel_r",
+          "title": {
+            "en": "Mirror Panel R",
+            "ru": "Панель П"
+          },
+          "hp": 30,
+          "score_reward": 1000,
+          "slot_x": 48.0,
+          "slot_y": 0.0,
+          "hitbox_radius": 16.0,
+          "required_for_core": true,
+          "attack_pattern": "shoot_sniper",
+          "projectile_code": "prj_enemy_sniper",
+          "attack_cooldown_sec": 2.0,
+          "color_hex": "#80DEEA"
+        }
+      },
+      {
+        "id": "c77c3ef1-1be1-5b44-822c-dc4dd1eb7e6e",
+        "data": {
+          "code": "part_harvest_arm_l",
+          "title": {
+            "en": "Harvester Arm L",
+            "ru": "Рука Жнеца Л"
+          },
+          "hp": 35,
+          "score_reward": 1200,
+          "slot_x": -56.0,
+          "slot_y": 24.0,
+          "hitbox_radius": 16.0,
+          "required_for_core": true,
+          "attack_pattern": "shoot_aim",
+          "projectile_code": "prj_enemy_bolt",
+          "attack_cooldown_sec": 1.0,
+          "color_hex": "#C5E1A5"
+        }
+      },
+      {
+        "id": "f5866dad-6c1b-5cae-afe8-96dc9eb6605f",
+        "data": {
+          "code": "part_harvest_arm_r",
+          "title": {
+            "en": "Harvester Arm R",
+            "ru": "Рука Жнеца П"
+          },
+          "hp": 35,
+          "score_reward": 1200,
+          "slot_x": 56.0,
+          "slot_y": 24.0,
+          "hitbox_radius": 16.0,
+          "required_for_core": true,
+          "attack_pattern": "shoot_aim",
+          "projectile_code": "prj_enemy_bolt",
+          "attack_cooldown_sec": 1.0,
+          "color_hex": "#C5E1A5"
+        }
+      },
+      {
+        "id": "7cb04dec-48d4-5979-a831-fbb2d4abd0fc",
+        "data": {
+          "code": "part_harvest_claw",
+          "title": {
+            "en": "Harvester Claw",
+            "ru": "Клешня Жнеца"
+          },
+          "hp": 40,
+          "score_reward": 1500,
+          "slot_x": 0.0,
+          "slot_y": 48.0,
+          "hitbox_radius": 18.0,
+          "required_for_core": true,
+          "attack_pattern": "shoot_fan",
+          "projectile_code": "prj_enemy_fan",
+          "attack_cooldown_sec": 1.1,
+          "color_hex": "#AED581"
+        }
+      },
+      {
+        "id": "eec4fb01-f2a9-5823-a623-f398f079bdc8",
+        "data": {
+          "code": "part_bastion_shield_a",
+          "title": {
+            "en": "Bastion Shield A",
+            "ru": "Щит Бастиона A"
+          },
+          "hp": 45,
+          "score_reward": 1400,
+          "slot_x": -40.0,
+          "slot_y": -20.0,
+          "hitbox_radius": 18.0,
+          "required_for_core": true,
+          "attack_pattern": "none",
+          "projectile_code": "",
+          "attack_cooldown_sec": 0.0,
+          "color_hex": "#90CAF9"
+        }
+      },
+      {
+        "id": "65482735-a759-5613-b8cf-d1121210e3f2",
+        "data": {
+          "code": "part_bastion_shield_b",
+          "title": {
+            "en": "Bastion Shield B",
+            "ru": "Щит Бастиона B"
+          },
+          "hp": 45,
+          "score_reward": 1400,
+          "slot_x": 40.0,
+          "slot_y": -20.0,
+          "hitbox_radius": 18.0,
+          "required_for_core": true,
+          "attack_pattern": "none",
+          "projectile_code": "",
+          "attack_cooldown_sec": 0.0,
+          "color_hex": "#90CAF9"
+        }
+      },
+      {
+        "id": "ae7cceba-3be3-5025-986c-0b2c5185f657",
+        "data": {
+          "code": "part_prime_wing_l",
+          "title": {
+            "en": "Prime Wing L",
+            "ru": "Крыло Прайм Л"
+          },
+          "hp": 50,
+          "score_reward": 2000,
+          "slot_x": -60.0,
+          "slot_y": 10.0,
+          "hitbox_radius": 18.0,
+          "required_for_core": true,
+          "attack_pattern": "shoot_fan",
+          "projectile_code": "prj_enemy_fan",
+          "attack_cooldown_sec": 0.9,
+          "color_hex": "#F48FB1"
+        }
+      },
+      {
+        "id": "691301b6-9f77-5a3b-9d3f-5b5c643c5610",
+        "data": {
+          "code": "part_prime_wing_r",
+          "title": {
+            "en": "Prime Wing R",
+            "ru": "Крыло Прайм П"
+          },
+          "hp": 50,
+          "score_reward": 2000,
+          "slot_x": 60.0,
+          "slot_y": 10.0,
+          "hitbox_radius": 18.0,
+          "required_for_core": true,
+          "attack_pattern": "shoot_fan",
+          "projectile_code": "prj_enemy_fan",
+          "attack_cooldown_sec": 0.9,
+          "color_hex": "#F48FB1"
+        }
+      },
+      {
+        "id": "99e51527-505c-59cf-8260-ee0b83f0579e",
+        "data": {
+          "code": "part_prime_cannon",
+          "title": {
+            "en": "Prime Cannon",
+            "ru": "Пушка Прайм"
+          },
+          "hp": 60,
+          "score_reward": 2500,
+          "slot_x": 0.0,
+          "slot_y": -40.0,
+          "hitbox_radius": 20.0,
+          "required_for_core": true,
+          "attack_pattern": "shoot_sniper",
+          "projectile_code": "prj_enemy_sniper",
+          "attack_cooldown_sec": 1.4,
+          "color_hex": "#FF5252"
+        }
+      },
+      {
+        "id": "26e8e8ee-c04f-5cd6-8dc6-68a63aeae16c",
+        "data": {
+          "code": "part_prime_core_shell",
+          "title": {
+            "en": "Core Shell",
+            "ru": "Оболочка ядра"
+          },
+          "hp": 70,
+          "score_reward": 3000,
+          "slot_x": 0.0,
+          "slot_y": 0.0,
+          "hitbox_radius": 22.0,
+          "required_for_core": true,
+          "attack_pattern": "shoot_aim",
+          "projectile_code": "prj_enemy_bolt",
+          "attack_cooldown_sec": 0.8,
+          "color_hex": "#FFD740"
+        }
+      }
+    ],
+    "bosses": [
+      {
+        "id": "c18c7478-ce48-5785-8d1c-14bf92e6bcbe",
+        "data": {
+          "code": "boss_sentry",
+          "title": {
+            "en": "Sentry Platform",
+            "ru": "Страж-платформа"
+          },
+          "core_hp": 40,
+          "score_reward": 5000,
+          "core_invulnerable_while_parts": true,
+          "move_speed": 30.0,
+          "hitbox_radius": 28.0,
+          "part_codes": [
+            "part_sentry_gun_l",
+            "part_sentry_gun_r"
+          ],
+          "core_attack_pattern": "shoot_fan",
+          "core_projectile_code": "prj_enemy_fan",
+          "core_attack_cooldown_sec": 1.0,
+          "color_hex": "#EF5350",
+          "intro_duration_sec": 2.0
+        }
+      },
+      {
+        "id": "13f0ec5e-a693-50b8-ad0e-e971ca59580a",
+        "data": {
+          "code": "boss_forge",
+          "title": {
+            "en": "Asteroid Forge",
+            "ru": "Кузня астероидов"
+          },
+          "core_hp": 60,
+          "score_reward": 8000,
+          "core_invulnerable_while_parts": true,
+          "move_speed": 25.0,
+          "hitbox_radius": 32.0,
+          "part_codes": [
+            "part_forge_vent_a",
+            "part_forge_vent_b",
+            "part_forge_vent_c"
+          ],
+          "core_attack_pattern": "shoot_aim",
+          "core_projectile_code": "prj_enemy_bolt",
+          "core_attack_cooldown_sec": 0.9,
+          "color_hex": "#FF7043",
+          "intro_duration_sec": 2.2
+        }
+      },
+      {
+        "id": "9e3434ac-c9f2-5bc1-9c59-c387369541ed",
+        "data": {
+          "code": "boss_mirror",
+          "title": {
+            "en": "Mirror Dock",
+            "ru": "Зеркальный док"
+          },
+          "core_hp": 70,
+          "score_reward": 10000,
+          "core_invulnerable_while_parts": true,
+          "move_speed": 28.0,
+          "hitbox_radius": 30.0,
+          "part_codes": [
+            "part_mirror_panel_l",
+            "part_mirror_panel_r"
+          ],
+          "core_attack_pattern": "shoot_sniper",
+          "core_projectile_code": "prj_enemy_sniper",
+          "core_attack_cooldown_sec": 1.2,
+          "color_hex": "#26C6DA",
+          "intro_duration_sec": 2.0
+        }
+      },
+      {
+        "id": "323cf597-fb4e-50b9-a05c-cdd0e10e7073",
+        "data": {
+          "code": "boss_harvester",
+          "title": {
+            "en": "The Harvester",
+            "ru": "Жнец"
+          },
+          "core_hp": 90,
+          "score_reward": 14000,
+          "core_invulnerable_while_parts": true,
+          "move_speed": 22.0,
+          "hitbox_radius": 34.0,
+          "part_codes": [
+            "part_harvest_arm_l",
+            "part_harvest_arm_r",
+            "part_harvest_claw"
+          ],
+          "core_attack_pattern": "shoot_fan",
+          "core_projectile_code": "prj_enemy_fan",
+          "core_attack_cooldown_sec": 0.85,
+          "color_hex": "#9CCC65",
+          "intro_duration_sec": 2.5
+        }
+      },
+      {
+        "id": "edfe6a97-7ac0-58d3-ab57-b26dc8ec93d4",
+        "data": {
+          "code": "boss_bastion",
+          "title": {
+            "en": "Orbital Bastion",
+            "ru": "Орбитальный бастион"
+          },
+          "core_hp": 100,
+          "score_reward": 18000,
+          "core_invulnerable_while_parts": true,
+          "move_speed": 20.0,
+          "hitbox_radius": 36.0,
+          "part_codes": [
+            "part_bastion_shield_a",
+            "part_bastion_shield_b"
+          ],
+          "core_attack_pattern": "shoot_aim",
+          "core_projectile_code": "prj_enemy_bolt",
+          "core_attack_cooldown_sec": 0.8,
+          "color_hex": "#42A5F5",
+          "intro_duration_sec": 2.5
+        }
+      },
+      {
+        "id": "0f6d4a75-51de-5f11-a584-6a5c7ce41fa6",
+        "data": {
+          "code": "boss_helioprime",
+          "title": {
+            "en": "Helios Primus",
+            "ru": "Гелиос Прайм"
+          },
+          "core_hp": 160,
+          "score_reward": 30000,
+          "core_invulnerable_while_parts": true,
+          "move_speed": 18.0,
+          "hitbox_radius": 40.0,
+          "part_codes": [
+            "part_prime_wing_l",
+            "part_prime_wing_r",
+            "part_prime_cannon",
+            "part_prime_core_shell"
+          ],
+          "core_attack_pattern": "shoot_fan",
+          "core_projectile_code": "prj_enemy_fan",
+          "core_attack_cooldown_sec": 0.7,
+          "color_hex": "#FFCA28",
+          "intro_duration_sec": 3.0
+        }
+      }
+    ],
+    "wave_pools": [
+      {
+        "id": "864287f1-9907-5fcb-be2c-cd298323e44e",
+        "data": {
+          "code": "wave_intro_drones",
+          "title": {
+            "en": "Intro Drones",
+            "ru": "Вводные дроны"
+          },
+          "duration_sec": 18,
+          "entries": [
+            {
+              "enemy_code": "enm_drone",
+              "weight": 100,
+              "count_min": 4,
+              "count_max": 6,
+              "spawn_pattern_code": "pat_line"
+            }
+          ]
+        }
+      },
+      {
+        "id": "e8fd7c99-396b-5b26-8183-1f161fb5cf18",
+        "data": {
+          "code": "wave_scouts",
+          "title": {
+            "en": "Scout Screen",
+            "ru": "Разведка"
+          },
+          "duration_sec": 20,
+          "entries": [
+            {
+              "enemy_code": "enm_drone",
+              "weight": 60,
+              "count_min": 3,
+              "count_max": 5,
+              "spawn_pattern_code": "pat_line"
+            },
+            {
+              "enemy_code": "enm_scout",
+              "weight": 40,
+              "count_min": 2,
+              "count_max": 4,
+              "spawn_pattern_code": "pat_wedge"
+            }
+          ]
+        }
+      },
+      {
+        "id": "aeadfd45-2c48-57bd-8d28-55d1b83ea806",
+        "data": {
+          "code": "wave_bombers",
+          "title": {
+            "en": "Bomber Pass",
+            "ru": "Проход бомберов"
+          },
+          "duration_sec": 22,
+          "entries": [
+            {
+              "enemy_code": "enm_bomber",
+              "weight": 70,
+              "count_min": 2,
+              "count_max": 3,
+              "spawn_pattern_code": "pat_line"
+            },
+            {
+              "enemy_code": "enm_drone",
+              "weight": 30,
+              "count_min": 2,
+              "count_max": 4,
+              "spawn_pattern_code": "pat_random"
+            }
+          ]
+        }
+      },
+      {
+        "id": "6d80bcfb-0a7c-53f8-aa9a-b5fa46ae4a88",
+        "data": {
+          "code": "wave_rams",
+          "title": {
+            "en": "Rammer Charge",
+            "ru": "Таранная атака"
+          },
+          "duration_sec": 20,
+          "entries": [
+            {
+              "enemy_code": "enm_rammer",
+              "weight": 80,
+              "count_min": 2,
+              "count_max": 4,
+              "spawn_pattern_code": "pat_vform"
+            },
+            {
+              "enemy_code": "enm_scout",
+              "weight": 20,
+              "count_min": 1,
+              "count_max": 3,
+              "spawn_pattern_code": "pat_random"
+            }
+          ]
+        }
+      },
+      {
+        "id": "c45d972d-f2cd-58e2-b6d9-a1da7934e3e8",
+        "data": {
+          "code": "wave_turrets",
+          "title": {
+            "en": "Turret Grid",
+            "ru": "Сеть турелей"
+          },
+          "duration_sec": 24,
+          "entries": [
+            {
+              "enemy_code": "enm_turret",
+              "weight": 70,
+              "count_min": 2,
+              "count_max": 3,
+              "spawn_pattern_code": "pat_line"
+            },
+            {
+              "enemy_code": "enm_drone",
+              "weight": 30,
+              "count_min": 3,
+              "count_max": 5,
+              "spawn_pattern_code": "pat_wedge"
+            }
+          ]
+        }
+      },
+      {
+        "id": "f09de534-16bf-5a1a-a258-a4d64a909ed6",
+        "data": {
+          "code": "wave_swarm",
+          "title": {
+            "en": "Swarm Burst",
+            "ru": "Вспышка роя"
+          },
+          "duration_sec": 18,
+          "entries": [
+            {
+              "enemy_code": "enm_swarmling",
+              "weight": 100,
+              "count_min": 8,
+              "count_max": 14,
+              "spawn_pattern_code": "pat_circle"
+            }
+          ]
+        }
+      },
+      {
+        "id": "847cc264-3df2-5b8b-a72f-6a7f8e4c61f2",
+        "data": {
+          "code": "wave_snipers",
+          "title": {
+            "en": "Sniper Nest",
+            "ru": "Снайперское гнездо"
+          },
+          "duration_sec": 22,
+          "entries": [
+            {
+              "enemy_code": "enm_sniper",
+              "weight": 60,
+              "count_min": 2,
+              "count_max": 3,
+              "spawn_pattern_code": "pat_line"
+            },
+            {
+              "enemy_code": "enm_scout",
+              "weight": 40,
+              "count_min": 2,
+              "count_max": 4,
+              "spawn_pattern_code": "pat_random"
+            }
+          ]
+        }
+      },
+      {
+        "id": "1766a1a4-0edf-5e17-b606-4891060e82e6",
+        "data": {
+          "code": "wave_shielded",
+          "title": {
+            "en": "Shield Wall",
+            "ru": "Стена щитов"
+          },
+          "duration_sec": 24,
+          "entries": [
+            {
+              "enemy_code": "enm_shielded",
+              "weight": 70,
+              "count_min": 2,
+              "count_max": 3,
+              "spawn_pattern_code": "pat_line"
+            },
+            {
+              "enemy_code": "enm_drone",
+              "weight": 30,
+              "count_min": 2,
+              "count_max": 4,
+              "spawn_pattern_code": "pat_wedge"
+            }
+          ]
+        }
+      },
+      {
+        "id": "efb776f5-b481-5e6d-9488-b542adc5c307",
+        "data": {
+          "code": "wave_elite_mix",
+          "title": {
+            "en": "Elite Escort",
+            "ru": "Эскорт элиты"
+          },
+          "duration_sec": 26,
+          "entries": [
+            {
+              "enemy_code": "enm_elite",
+              "weight": 40,
+              "count_min": 1,
+              "count_max": 2,
+              "spawn_pattern_code": "pat_vform"
+            },
+            {
+              "enemy_code": "enm_turret",
+              "weight": 30,
+              "count_min": 1,
+              "count_max": 2,
+              "spawn_pattern_code": "pat_line"
+            },
+            {
+              "enemy_code": "enm_scout",
+              "weight": 30,
+              "count_min": 2,
+              "count_max": 4,
+              "spawn_pattern_code": "pat_random"
+            }
+          ]
+        }
+      },
+      {
+        "id": "785cb9a9-90f5-58b9-ab9c-ffa58d9cceee",
+        "data": {
+          "code": "wave_mines",
+          "title": {
+            "en": "Minefield",
+            "ru": "Минное поле"
+          },
+          "duration_sec": 22,
+          "entries": [
+            {
+              "enemy_code": "enm_bomber",
+              "weight": 50,
+              "count_min": 2,
+              "count_max": 4,
+              "spawn_pattern_code": "pat_random"
+            },
+            {
+              "enemy_code": "enm_bomb",
+              "weight": 50,
+              "count_min": 4,
+              "count_max": 8,
+              "spawn_pattern_code": "pat_line"
+            }
+          ]
+        }
+      },
+      {
+        "id": "fdc5bdd1-4c4f-577d-b94c-0900ef3893ab",
+        "data": {
+          "code": "wave_gauntlet_a",
+          "title": {
+            "en": "Gauntlet A",
+            "ru": "Перчатка A"
+          },
+          "duration_sec": 24,
+          "entries": [
+            {
+              "enemy_code": "enm_rammer",
+              "weight": 25,
+              "count_min": 1,
+              "count_max": 3,
+              "spawn_pattern_code": "pat_vform"
+            },
+            {
+              "enemy_code": "enm_sniper",
+              "weight": 25,
+              "count_min": 1,
+              "count_max": 2,
+              "spawn_pattern_code": "pat_line"
+            },
+            {
+              "enemy_code": "enm_swarmling",
+              "weight": 25,
+              "count_min": 6,
+              "count_max": 10,
+              "spawn_pattern_code": "pat_circle"
+            },
+            {
+              "enemy_code": "enm_drone",
+              "weight": 25,
+              "count_min": 3,
+              "count_max": 5,
+              "spawn_pattern_code": "pat_wedge"
+            }
+          ]
+        }
+      },
+      {
+        "id": "1d0a8285-cf77-5cca-a604-0cf760124b1b",
+        "data": {
+          "code": "wave_gauntlet_b",
+          "title": {
+            "en": "Gauntlet B",
+            "ru": "Перчатка B"
+          },
+          "duration_sec": 26,
+          "entries": [
+            {
+              "enemy_code": "enm_elite",
+              "weight": 30,
+              "count_min": 1,
+              "count_max": 2,
+              "spawn_pattern_code": "pat_line"
+            },
+            {
+              "enemy_code": "enm_shielded",
+              "weight": 30,
+              "count_min": 1,
+              "count_max": 2,
+              "spawn_pattern_code": "pat_wedge"
+            },
+            {
+              "enemy_code": "enm_bomber",
+              "weight": 20,
+              "count_min": 1,
+              "count_max": 2,
+              "spawn_pattern_code": "pat_random"
+            },
+            {
+              "enemy_code": "enm_turret",
+              "weight": 20,
+              "count_min": 1,
+              "count_max": 2,
+              "spawn_pattern_code": "pat_line"
+            }
+          ]
+        }
+      },
+      {
+        "id": "612d3a01-dd04-5e24-84ec-071950eb250f",
+        "data": {
+          "code": "wave_pressure",
+          "title": {
+            "en": "Pressure Cooker",
+            "ru": "Скороварка"
+          },
+          "duration_sec": 28,
+          "entries": [
+            {
+              "enemy_code": "enm_swarmling",
+              "weight": 35,
+              "count_min": 8,
+              "count_max": 12,
+              "spawn_pattern_code": "pat_circle"
+            },
+            {
+              "enemy_code": "enm_scout",
+              "weight": 25,
+              "count_min": 3,
+              "count_max": 5,
+              "spawn_pattern_code": "pat_wedge"
+            },
+            {
+              "enemy_code": "enm_sniper",
+              "weight": 20,
+              "count_min": 2,
+              "count_max": 3,
+              "spawn_pattern_code": "pat_line"
+            },
+            {
+              "enemy_code": "enm_rammer",
+              "weight": 20,
+              "count_min": 2,
+              "count_max": 3,
+              "spawn_pattern_code": "pat_vform"
+            }
+          ]
+        }
+      },
+      {
+        "id": "2fbdfc76-3b01-58ad-a56f-67de6c34eb47",
+        "data": {
+          "code": "wave_finale_mix",
+          "title": {
+            "en": "Finale Mix",
+            "ru": "Финальный микс"
+          },
+          "duration_sec": 30,
+          "entries": [
+            {
+              "enemy_code": "enm_elite",
+              "weight": 25,
+              "count_min": 1,
+              "count_max": 2,
+              "spawn_pattern_code": "pat_vform"
+            },
+            {
+              "enemy_code": "enm_shielded",
+              "weight": 25,
+              "count_min": 2,
+              "count_max": 3,
+              "spawn_pattern_code": "pat_line"
+            },
+            {
+              "enemy_code": "enm_turret",
+              "weight": 20,
+              "count_min": 1,
+              "count_max": 2,
+              "spawn_pattern_code": "pat_wedge"
+            },
+            {
+              "enemy_code": "enm_swarmling",
+              "weight": 30,
+              "count_min": 8,
+              "count_max": 14,
+              "spawn_pattern_code": "pat_circle"
+            }
+          ]
+        }
+      },
+      {
+        "id": "61f312da-3a4f-5cd4-913f-403dd63fc0a5",
+        "data": {
+          "code": "wave_mixed_light",
+          "title": {
+            "en": "Mixed Light",
+            "ru": "Лёгкий микс"
+          },
+          "duration_sec": 20,
+          "entries": [
+            {
+              "enemy_code": "enm_drone",
+              "weight": 50,
+              "count_min": 3,
+              "count_max": 5,
+              "spawn_pattern_code": "pat_line"
+            },
+            {
+              "enemy_code": "enm_swarmling",
+              "weight": 50,
+              "count_min": 4,
+              "count_max": 8,
+              "spawn_pattern_code": "pat_circle"
+            }
+          ]
+        }
+      },
+      {
+        "id": "221c3440-c6c0-5582-8db4-36a1a938a5e9",
+        "data": {
+          "code": "wave_mixed_mid",
+          "title": {
+            "en": "Mixed Mid",
+            "ru": "Средний микс"
+          },
+          "duration_sec": 22,
+          "entries": [
+            {
+              "enemy_code": "enm_scout",
+              "weight": 40,
+              "count_min": 2,
+              "count_max": 4,
+              "spawn_pattern_code": "pat_wedge"
+            },
+            {
+              "enemy_code": "enm_bomber",
+              "weight": 30,
+              "count_min": 1,
+              "count_max": 2,
+              "spawn_pattern_code": "pat_line"
+            },
+            {
+              "enemy_code": "enm_drone",
+              "weight": 30,
+              "count_min": 2,
+              "count_max": 4,
+              "spawn_pattern_code": "pat_random"
+            }
+          ]
+        }
+      },
+      {
+        "id": "ed6105c8-d1e6-5e8e-a38e-cf37e44d543e",
+        "data": {
+          "code": "wave_mixed_heavy",
+          "title": {
+            "en": "Mixed Heavy",
+            "ru": "Тяжёлый микс"
+          },
+          "duration_sec": 26,
+          "entries": [
+            {
+              "enemy_code": "enm_turret",
+              "weight": 30,
+              "count_min": 1,
+              "count_max": 2,
+              "spawn_pattern_code": "pat_line"
+            },
+            {
+              "enemy_code": "enm_shielded",
+              "weight": 30,
+              "count_min": 1,
+              "count_max": 2,
+              "spawn_pattern_code": "pat_wedge"
+            },
+            {
+              "enemy_code": "enm_rammer",
+              "weight": 20,
+              "count_min": 1,
+              "count_max": 2,
+              "spawn_pattern_code": "pat_vform"
+            },
+            {
+              "enemy_code": "enm_sniper",
+              "weight": 20,
+              "count_min": 1,
+              "count_max": 2,
+              "spawn_pattern_code": "pat_random"
+            }
+          ]
+        }
+      }
+    ],
+    "levels": [
+      {
+        "id": "bdcf9ac0-ab88-5377-8b0f-7904117ed8ad",
+        "data": {
+          "code": "lvl_01_debris",
+          "title": {
+            "en": "Kuiper Debris",
+            "ru": "Обломки Кайпера"
+          },
+          "order": 1,
+          "wave_pool_codes": [
+            "wave_intro_drones",
+            "wave_scouts",
+            "wave_mixed_light",
+            "wave_rams",
+            "wave_scouts"
+          ],
+          "boss_code": "",
+          "bg_tag": "bg_debris",
+          "music_tag": "stage_a",
+          "difficulty_mult": 1.0,
+          "clear_bonus_score": 1000
+        }
+      },
+      {
+        "id": "547637a9-79ab-5927-9294-0d6dca409155",
+        "data": {
+          "code": "lvl_02_patrol",
+          "title": {
+            "en": "Eclipse Patrol",
+            "ru": "Патруль Eclipse"
+          },
+          "order": 2,
+          "wave_pool_codes": [
+            "wave_scouts",
+            "wave_mixed_light",
+            "wave_bombers",
+            "wave_rams",
+            "wave_turrets"
+          ],
+          "boss_code": "boss_sentry",
+          "bg_tag": "bg_patrol",
+          "music_tag": "stage_a",
+          "difficulty_mult": 1.1,
+          "clear_bonus_score": 2000
+        }
+      },
+      {
+        "id": "a0e593bc-3f1e-5e11-a51d-5a7ebba217a5",
+        "data": {
+          "code": "lvl_03_mines",
+          "title": {
+            "en": "Mine Fields",
+            "ru": "Минные поля"
+          },
+          "order": 3,
+          "wave_pool_codes": [
+            "wave_mines",
+            "wave_bombers",
+            "wave_scouts",
+            "wave_mixed_mid",
+            "wave_mines",
+            "wave_rams"
+          ],
+          "boss_code": "",
+          "bg_tag": "bg_mines",
+          "music_tag": "stage_a",
+          "difficulty_mult": 1.15,
+          "clear_bonus_score": 2500
+        }
+      },
+      {
+        "id": "b528d9dd-31e7-53ae-982a-f41149476289",
+        "data": {
+          "code": "lvl_04_forge",
+          "title": {
+            "en": "Asteroid Forge",
+            "ru": "Кузня астероидов"
+          },
+          "order": 4,
+          "wave_pool_codes": [
+            "wave_turrets",
+            "wave_shielded",
+            "wave_mixed_mid",
+            "wave_bombers",
+            "wave_elite_mix",
+            "wave_turrets"
+          ],
+          "boss_code": "boss_forge",
+          "bg_tag": "bg_forge",
+          "music_tag": "stage_a",
+          "difficulty_mult": 1.25,
+          "clear_bonus_score": 3500
+        }
+      },
+      {
+        "id": "bc9a2be4-ff17-546f-bf05-7b8fe9658c5c",
+        "data": {
+          "code": "lvl_05_swarm",
+          "title": {
+            "en": "The Swarm",
+            "ru": "Рой"
+          },
+          "order": 5,
+          "wave_pool_codes": [
+            "wave_swarm",
+            "wave_scouts",
+            "wave_swarm",
+            "wave_mixed_mid",
+            "wave_rams",
+            "wave_swarm",
+            "wave_elite_mix"
+          ],
+          "boss_code": "",
+          "bg_tag": "bg_swarm",
+          "music_tag": "stage_b",
+          "difficulty_mult": 1.3,
+          "clear_bonus_score": 4000
+        }
+      },
+      {
+        "id": "aa25e91e-ffc2-583b-95ea-5d54dac061f6",
+        "data": {
+          "code": "lvl_06_mirror",
+          "title": {
+            "en": "Mirror Dock",
+            "ru": "Зеркальный док"
+          },
+          "order": 6,
+          "wave_pool_codes": [
+            "wave_snipers",
+            "wave_shielded",
+            "wave_mixed_mid",
+            "wave_turrets",
+            "wave_snipers",
+            "wave_elite_mix",
+            "wave_pressure"
+          ],
+          "boss_code": "boss_mirror",
+          "bg_tag": "bg_mirror",
+          "music_tag": "stage_b",
+          "difficulty_mult": 1.4,
+          "clear_bonus_score": 5000
+        }
+      },
+      {
+        "id": "ef9bee31-a958-5d63-8ecc-2cbcd152c365",
+        "data": {
+          "code": "lvl_07_silence",
+          "title": {
+            "en": "Silent Corridor",
+            "ru": "Тихий коридор"
+          },
+          "order": 7,
+          "wave_pool_codes": [
+            "wave_snipers",
+            "wave_scouts",
+            "wave_snipers",
+            "wave_rams",
+            "wave_mixed_heavy",
+            "wave_snipers",
+            "wave_elite_mix"
+          ],
+          "boss_code": "",
+          "bg_tag": "bg_silence",
+          "music_tag": "stage_b",
+          "difficulty_mult": 1.45,
+          "clear_bonus_score": 5500
+        }
+      },
+      {
+        "id": "e6d4e9b0-46e3-5c3d-89fb-2523a6f0f988",
+        "data": {
+          "code": "lvl_08_harvester",
+          "title": {
+            "en": "Harvester",
+            "ru": "Жнец"
+          },
+          "order": 8,
+          "wave_pool_codes": [
+            "wave_gauntlet_a",
+            "wave_mines",
+            "wave_shielded",
+            "wave_swarm",
+            "wave_mixed_heavy",
+            "wave_elite_mix",
+            "wave_pressure",
+            "wave_gauntlet_b"
+          ],
+          "boss_code": "boss_harvester",
+          "bg_tag": "bg_harvester",
+          "music_tag": "stage_b",
+          "difficulty_mult": 1.55,
+          "clear_bonus_score": 7000
+        }
+      },
+      {
+        "id": "5d32f92a-3e1b-5142-aa09-132bd49e5b8e",
+        "data": {
+          "code": "lvl_09_gauntlet",
+          "title": {
+            "en": "The Gauntlet",
+            "ru": "Перчатка"
+          },
+          "order": 9,
+          "wave_pool_codes": [
+            "wave_gauntlet_a",
+            "wave_gauntlet_b",
+            "wave_pressure",
+            "wave_snipers",
+            "wave_swarm",
+            "wave_elite_mix",
+            "wave_mixed_heavy",
+            "wave_gauntlet_a"
+          ],
+          "boss_code": "",
+          "bg_tag": "bg_gauntlet",
+          "music_tag": "stage_c",
+          "difficulty_mult": 1.6,
+          "clear_bonus_score": 7500
+        }
+      },
+      {
+        "id": "687516f7-027f-5434-bcdd-d326740038fd",
+        "data": {
+          "code": "lvl_10_bastion",
+          "title": {
+            "en": "Bastion",
+            "ru": "Бастион"
+          },
+          "order": 10,
+          "wave_pool_codes": [
+            "wave_shielded",
+            "wave_turrets",
+            "wave_mixed_heavy",
+            "wave_elite_mix",
+            "wave_pressure",
+            "wave_gauntlet_b",
+            "wave_snipers",
+            "wave_finale_mix"
+          ],
+          "boss_code": "boss_bastion",
+          "bg_tag": "bg_bastion",
+          "music_tag": "stage_c",
+          "difficulty_mult": 1.7,
+          "clear_bonus_score": 9000
+        }
+      },
+      {
+        "id": "6e9d63fb-69a5-5195-9e44-3f2b6f8176ad",
+        "data": {
+          "code": "lvl_11_descent",
+          "title": {
+            "en": "Descent",
+            "ru": "Спуск к вратам"
+          },
+          "order": 11,
+          "wave_pool_codes": [
+            "wave_pressure",
+            "wave_finale_mix",
+            "wave_gauntlet_a",
+            "wave_gauntlet_b",
+            "wave_swarm",
+            "wave_elite_mix",
+            "wave_mixed_heavy",
+            "wave_pressure"
+          ],
+          "boss_code": "",
+          "bg_tag": "bg_descent",
+          "music_tag": "stage_c",
+          "difficulty_mult": 1.8,
+          "clear_bonus_score": 10000
+        }
+      },
+      {
+        "id": "f23f441b-73a5-54d6-b90e-d9623e1ee45b",
+        "data": {
+          "code": "lvl_12_heliostorm",
+          "title": {
+            "en": "Heliostorm",
+            "ru": "Гелиошторм"
+          },
+          "order": 12,
+          "wave_pool_codes": [
+            "wave_finale_mix",
+            "wave_pressure",
+            "wave_gauntlet_b",
+            "wave_elite_mix",
+            "wave_snipers",
+            "wave_shielded",
+            "wave_swarm",
+            "wave_finale_mix"
+          ],
+          "boss_code": "boss_helioprime",
+          "bg_tag": "bg_heliostorm",
+          "music_tag": "stage_c",
+          "difficulty_mult": 2.0,
+          "clear_bonus_score": 15000
+        }
+      }
+    ],
+    "shop_ammo": [
+      {
+        "id": "4d3a959b-ea70-59cc-8d7b-30290255013c",
+        "data": {
+          "code": "ammo_spread_s",
+          "title": {
+            "en": "Spread Pack S",
+            "ru": "Дробь S"
+          },
+          "weapon_code": "wpn_spread",
+          "ammo_amount": 40,
+          "price": 300
+        }
+      },
+      {
+        "id": "01c4fbe2-5b11-5daf-ac15-d17fd6eddaca",
+        "data": {
+          "code": "ammo_spread_l",
+          "title": {
+            "en": "Spread Pack L",
+            "ru": "Дробь L"
+          },
+          "weapon_code": "wpn_spread",
+          "ammo_amount": 120,
+          "price": 750
+        }
+      },
+      {
+        "id": "7cab2d26-f77a-5278-9689-5e8a8c0f5854",
+        "data": {
+          "code": "ammo_laser_s",
+          "title": {
+            "en": "Laser Pack S",
+            "ru": "Луч S"
+          },
+          "weapon_code": "wpn_laser",
+          "ammo_amount": 25,
+          "price": 400
+        }
+      },
+      {
+        "id": "5028286f-84b1-5666-b49f-0a1c40cb854f",
+        "data": {
+          "code": "ammo_laser_l",
+          "title": {
+            "en": "Laser Pack L",
+            "ru": "Луч L"
+          },
+          "weapon_code": "wpn_laser",
+          "ammo_amount": 80,
+          "price": 1000
+        }
+      },
+      {
+        "id": "429ad2cd-4cda-5f51-98e1-239dc68bba4d",
+        "data": {
+          "code": "ammo_missile_s",
+          "title": {
+            "en": "Missile Pack S",
+            "ru": "Ракеты S"
+          },
+          "weapon_code": "wpn_missile",
+          "ammo_amount": 10,
+          "price": 500
+        }
+      },
+      {
+        "id": "9ca70650-ecae-5b85-93e7-b4db9ac23719",
+        "data": {
+          "code": "ammo_missile_l",
+          "title": {
+            "en": "Missile Pack L",
+            "ru": "Ракеты L"
+          },
+          "weapon_code": "wpn_missile",
+          "ammo_amount": 30,
+          "price": 1200
+        }
+      },
+      {
+        "id": "e48ad352-7932-5ab1-85cc-1002f24b71ce",
+        "data": {
+          "code": "ammo_plasma_s",
+          "title": {
+            "en": "Plasma Pack S",
+            "ru": "Плазма S"
+          },
+          "weapon_code": "wpn_plasma",
+          "ammo_amount": 30,
+          "price": 350
+        }
+      },
+      {
+        "id": "34ed1bda-0860-5fe5-9ee0-ee1dabb8f53b",
+        "data": {
+          "code": "ammo_plasma_l",
+          "title": {
+            "en": "Plasma Pack L",
+            "ru": "Плазма L"
+          },
+          "weapon_code": "wpn_plasma",
+          "ammo_amount": 90,
+          "price": 900
+        }
+      },
+      {
+        "id": "8564bab2-f783-5698-8d0a-3460556d3c62",
+        "data": {
+          "code": "ammo_rail_s",
+          "title": {
+            "en": "Rail Pack S",
+            "ru": "Рельса S"
+          },
+          "weapon_code": "wpn_rail",
+          "ammo_amount": 10,
+          "price": 600
+        }
+      },
+      {
+        "id": "26fb87ff-d86e-584c-8ac9-cdfd43a7681f",
+        "data": {
+          "code": "ammo_rail_l",
+          "title": {
+            "en": "Rail Pack L",
+            "ru": "Рельса L"
+          },
+          "weapon_code": "wpn_rail",
+          "ammo_amount": 30,
+          "price": 1500
+        }
+      }
+    ]
+  },
+  "i18n": {
+    "config.4ea0d337-12f8-5fa0-85b0-655f20e9324a.title": {
+      "en": "Heliostorm Config",
+      "ru": "Конфиг Гелиошторм"
+    },
+    "ui_strings.cc72c8dc-a556-5506-ae42-07f5c736e041.text": {
+      "en": "New Game",
+      "ru": "Новая игра"
+    },
+    "ui_strings.e4014c1f-2999-5ef3-86a9-d8d85dce288a.text": {
+      "en": "Continue",
+      "ru": "Продолжить"
+    },
+    "ui_strings.6f8b2511-79f9-5cd7-ba36-1fe425af3ce7.text": {
+      "en": "Quit",
+      "ru": "Выход"
+    },
+    "ui_strings.daca54d3-a201-56d0-9559-204fdd9c645c.text": {
+      "en": "Hangar",
+      "ru": "Ангар"
+    },
+    "ui_strings.952fddb1-95eb-5b3d-81e1-2ca827b6a0dd.text": {
+      "en": "Upgrades",
+      "ru": "Улучшения"
+    },
+    "ui_strings.4ef78291-9ab5-5c18-be81-cfe7081c6b08.text": {
+      "en": "Ammunition",
+      "ru": "Боеприпасы"
+    },
+    "ui_strings.72bdc01e-6679-58e8-ace2-406d5d675ad4.text": {
+      "en": "Launch",
+      "ru": "Взлёт"
+    },
+    "ui_strings.9a29946f-e925-5499-af5c-814ce1a23b86.text": {
+      "en": "Score",
+      "ru": "Очки"
+    },
+    "ui_strings.05f9e919-7831-5693-b4ea-b97e406b76e3.text": {
+      "en": "Lives",
+      "ru": "Жизни"
+    },
+    "ui_strings.559c2522-ca6b-54e2-8a36-a270e48b2aea.text": {
+      "en": "Hull",
+      "ru": "Корпус"
+    },
+    "ui_strings.c0bb79c1-23a3-5afc-96c0-a040646802b4.text": {
+      "en": "Armor",
+      "ru": "Броня"
+    },
+    "ui_strings.4547c907-b644-59bf-9322-2fbaa94a7508.text": {
+      "en": "Wave",
+      "ru": "Волна"
+    },
+    "ui_strings.e56789ae-49e0-5a6d-94b5-3412ad89cffc.text": {
+      "en": "Paused",
+      "ru": "Пауза"
+    },
+    "ui_strings.1d00a7d1-d64a-5b3b-a42e-1f292af98984.text": {
+      "en": "Resume",
+      "ru": "Продолжить"
+    },
+    "ui_strings.273e8e25-14e7-5894-b1ee-8ed767bbd8e2.text": {
+      "en": "Game Over",
+      "ru": "Игра окончена"
+    },
+    "ui_strings.552bb43c-d102-5c3b-8ee0-e0aab231a98c.text": {
+      "en": "Continue?",
+      "ru": "Продолжить?"
+    },
+    "ui_strings.8f8a0bb6-bb6f-5df4-91a0-93c8e765d32f.text": {
+      "en": "Solstice Gate Destroyed",
+      "ru": "Врата Solstice разрушены"
+    },
+    "ui_strings.2a57883b-da2f-5dab-921e-47385954e67a.text": {
+      "en": "Sector Cleared",
+      "ru": "Сектор зачищен"
+    },
+    "ui_strings.1a72842b-d6aa-5125-8d2d-52cd1ac54ae7.text": {
+      "en": "Buy",
+      "ru": "Купить"
+    },
+    "ui_strings.fc32bd7b-5580-51b6-9e9f-ef5935f6db3d.text": {
+      "en": "Owned",
+      "ru": "Куплено"
+    },
+    "ui_strings.8d579a52-db09-5081-8758-f771027bba3e.text": {
+      "en": "Ammo",
+      "ru": "Патроны"
+    },
+    "ui_strings.1301abc3-f322-5821-981d-7396e5cd5497.text": {
+      "en": "Weapon",
+      "ru": "Оружие"
+    },
+    "ui_strings.d409478a-7b65-5f50-82ad-33345c0a766d.text": {
+      "en": "Boss",
+      "ru": "Босс"
+    },
+    "ui_strings.d8a5faaf-433e-5832-b976-1c3a080c5f77.text": {
+      "en": "Press Fire",
+      "ru": "Нажмите Огонь"
+    },
+    "projectiles.c3c07f86-40c2-5e15-a812-4e580cf4f976.title": {
+      "en": "Blaster Bolt",
+      "ru": "Болт бластера"
+    },
+    "projectiles.ff2eacc5-1fc2-55e6-b08c-49b29cf6511e.title": {
+      "en": "Spread Pellet",
+      "ru": "Дробь"
+    },
+    "projectiles.d5e278e2-01ed-5c69-b0f7-495bdfe3f40f.title": {
+      "en": "Laser Beam",
+      "ru": "Лазер"
+    },
+    "projectiles.a1183fa8-450b-59cc-ba93-ddd0bb249678.title": {
+      "en": "Missile",
+      "ru": "Ракета"
+    },
+    "projectiles.0f4240bc-13f3-5059-9040-4bad5e689861.title": {
+      "en": "Plasma Orb",
+      "ru": "Плазма"
+    },
+    "projectiles.81bfc886-d910-519e-983b-944e3b53fefa.title": {
+      "en": "Rail Spike",
+      "ru": "Рельса"
+    },
+    "projectiles.c8039872-6e7d-533a-ac58-a91cf8bbe7be.title": {
+      "en": "Enemy Bolt",
+      "ru": "Вражеский болт"
+    },
+    "projectiles.65f61aac-755f-5b9a-8fb9-808e8bf3aaf5.title": {
+      "en": "Fan Bolt",
+      "ru": "Веерный болт"
+    },
+    "projectiles.87f7d89d-3f0f-5223-a41c-7910e5e560eb.title": {
+      "en": "Sniper Bolt",
+      "ru": "Снайперский болт"
+    },
+    "projectiles.5939fd7d-6854-55cb-a4a1-27d0b1ce897b.title": {
+      "en": "Bomb",
+      "ru": "Бомба"
+    },
+    "weapons.c891d423-ed1c-5d3f-a7cf-0cc64dc22157.title": {
+      "en": "Blaster",
+      "ru": "Бластер"
+    },
+    "weapons.c891d423-ed1c-5d3f-a7cf-0cc64dc22157.description": {
+      "en": "Reliable infinite starter weapon.",
+      "ru": "Надёжное стартовое оружие с бесконечными патронами."
+    },
+    "weapons.d8e9a3e9-044e-576a-b2f0-0b08a0379843.title": {
+      "en": "Spread Gun",
+      "ru": "Дробь"
+    },
+    "weapons.d8e9a3e9-044e-576a-b2f0-0b08a0379843.description": {
+      "en": "Wide cone of pellets.",
+      "ru": "Широкий конус дроби."
+    },
+    "weapons.eb1b3fc0-22f2-5a99-b8c7-ee08c1f6b518.title": {
+      "en": "Pulse Laser",
+      "ru": "Луч"
+    },
+    "weapons.eb1b3fc0-22f2-5a99-b8c7-ee08c1f6b518.description": {
+      "en": "High damage piercing pulse.",
+      "ru": "Мощный импульсный луч."
+    },
+    "weapons.7c50d741-50e9-5bfe-a5f0-a93ffa66b1a3.title": {
+      "en": "Missile Pod",
+      "ru": "Ракеты"
+    },
+    "weapons.7c50d741-50e9-5bfe-a5f0-a93ffa66b1a3.description": {
+      "en": "Slow missiles with blast radius.",
+      "ru": "Медленные ракеты с радиусом взрыва."
+    },
+    "weapons.fa1bb70f-16a0-5eed-b79c-1eb7f0bb9f20.title": {
+      "en": "Plasma Cannon",
+      "ru": "Плазма"
+    },
+    "weapons.fa1bb70f-16a0-5eed-b79c-1eb7f0bb9f20.description": {
+      "en": "Medium area plasma orbs.",
+      "ru": "Плазменные сферы средней площади."
+    },
+    "weapons.f6544c28-be5a-50d8-ac38-8decf4f2a538.title": {
+      "en": "Railgun",
+      "ru": "Рельса"
+    },
+    "weapons.f6544c28-be5a-50d8-ac38-8decf4f2a538.description": {
+      "en": "Devastating single spikes.",
+      "ru": "Разрушительные рельсовые шипы."
+    },
+    "weapon_upgrades.763fd19f-3904-56c1-9730-a08651a4c970.title": {
+      "en": "Fire Rate",
+      "ru": "Скорострельность"
+    },
+    "weapon_upgrades.763fd19f-3904-56c1-9730-a08651a4c970.description": {
+      "en": "Reduce cooldown per level.",
+      "ru": "Снижает перезарядку за уровень."
+    },
+    "weapon_upgrades.9e684215-95ad-523a-a0b8-9877c56cadda.title": {
+      "en": "Damage",
+      "ru": "Урон"
+    },
+    "weapon_upgrades.9e684215-95ad-523a-a0b8-9877c56cadda.description": {
+      "en": "Increase damage per level.",
+      "ru": "Увеличивает урон за уровень."
+    },
+    "weapon_upgrades.1e714e3a-dab5-5578-9708-b668d3cd5caa.title": {
+      "en": "Projectiles",
+      "ru": "Снаряды"
+    },
+    "weapon_upgrades.1e714e3a-dab5-5578-9708-b668d3cd5caa.description": {
+      "en": "Extra projectiles per shot.",
+      "ru": "Доп. снаряды за выстрел."
+    },
+    "weapon_upgrades.399c9b45-8d6c-521a-9215-5b28cd632261.title": {
+      "en": "Streams",
+      "ru": "Потоки"
+    },
+    "weapon_upgrades.399c9b45-8d6c-521a-9215-5b28cd632261.description": {
+      "en": "Extra parallel firing streams.",
+      "ru": "Доп. параллельные потоки."
+    },
+    "weapon_upgrades.b0664e41-cb36-504b-89f9-92795745db97.title": {
+      "en": "Fire Rate",
+      "ru": "Скорострельность"
+    },
+    "weapon_upgrades.b0664e41-cb36-504b-89f9-92795745db97.description": {
+      "en": "Reduce cooldown per level.",
+      "ru": "Снижает перезарядку за уровень."
+    },
+    "weapon_upgrades.ee7db520-d817-5110-8a23-e89c712697c0.title": {
+      "en": "Damage",
+      "ru": "Урон"
+    },
+    "weapon_upgrades.ee7db520-d817-5110-8a23-e89c712697c0.description": {
+      "en": "Increase damage per level.",
+      "ru": "Увеличивает урон за уровень."
+    },
+    "weapon_upgrades.6731761e-d664-569b-9591-316b8da27a57.title": {
+      "en": "Blast Area",
+      "ru": "Площадь"
+    },
+    "weapon_upgrades.6731761e-d664-569b-9591-316b8da27a57.description": {
+      "en": "Increase explosion/area radius.",
+      "ru": "Увеличивает радиус поражения."
+    },
+    "weapon_upgrades.aa1a175b-8deb-530e-bb1e-69c34b6f5d09.title": {
+      "en": "Projectiles",
+      "ru": "Снаряды"
+    },
+    "weapon_upgrades.aa1a175b-8deb-530e-bb1e-69c34b6f5d09.description": {
+      "en": "Extra projectiles per shot.",
+      "ru": "Доп. снаряды за выстрел."
+    },
+    "weapon_upgrades.f192a3b7-cf1b-5540-8043-55f93277787e.title": {
+      "en": "Streams",
+      "ru": "Потоки"
+    },
+    "weapon_upgrades.f192a3b7-cf1b-5540-8043-55f93277787e.description": {
+      "en": "Extra parallel firing streams.",
+      "ru": "Доп. параллельные потоки."
+    },
+    "weapon_upgrades.da71271f-b5f3-5f75-b414-b7fb4f8497fa.title": {
+      "en": "Infinite Ammo",
+      "ru": "Беск. патроны"
+    },
+    "weapon_upgrades.da71271f-b5f3-5f75-b414-b7fb4f8497fa.description": {
+      "en": "Unlock infinite ammo for this weapon.",
+      "ru": "Бесконечные патроны для оружия."
+    },
+    "weapon_upgrades.dc47c027-7601-5aec-894c-91895be55b57.title": {
+      "en": "Fire Rate",
+      "ru": "Скорострельность"
+    },
+    "weapon_upgrades.dc47c027-7601-5aec-894c-91895be55b57.description": {
+      "en": "Reduce cooldown per level.",
+      "ru": "Снижает перезарядку за уровень."
+    },
+    "weapon_upgrades.7e2ab4b4-b930-5370-8a59-2f6bd8978987.title": {
+      "en": "Damage",
+      "ru": "Урон"
+    },
+    "weapon_upgrades.7e2ab4b4-b930-5370-8a59-2f6bd8978987.description": {
+      "en": "Increase damage per level.",
+      "ru": "Увеличивает урон за уровень."
+    },
+    "weapon_upgrades.9b96e3f8-23b3-5621-87e3-5e9a4d50fec2.title": {
+      "en": "Projectiles",
+      "ru": "Снаряды"
+    },
+    "weapon_upgrades.9b96e3f8-23b3-5621-87e3-5e9a4d50fec2.description": {
+      "en": "Extra projectiles per shot.",
+      "ru": "Доп. снаряды за выстрел."
+    },
+    "weapon_upgrades.9f810bae-239b-55c8-b7ae-42963b0abb2a.title": {
+      "en": "Streams",
+      "ru": "Потоки"
+    },
+    "weapon_upgrades.9f810bae-239b-55c8-b7ae-42963b0abb2a.description": {
+      "en": "Extra parallel firing streams.",
+      "ru": "Доп. параллельные потоки."
+    },
+    "weapon_upgrades.e79924f7-589b-517c-8450-9a8c31ef17ac.title": {
+      "en": "Infinite Ammo",
+      "ru": "Беск. патроны"
+    },
+    "weapon_upgrades.e79924f7-589b-517c-8450-9a8c31ef17ac.description": {
+      "en": "Unlock infinite ammo for this weapon.",
+      "ru": "Бесконечные патроны для оружия."
+    },
+    "weapon_upgrades.827077fc-6381-58c5-a468-be155a7d33f0.title": {
+      "en": "Fire Rate",
+      "ru": "Скорострельность"
+    },
+    "weapon_upgrades.827077fc-6381-58c5-a468-be155a7d33f0.description": {
+      "en": "Reduce cooldown per level.",
+      "ru": "Снижает перезарядку за уровень."
+    },
+    "weapon_upgrades.eb1a6419-82cd-5250-81bf-3f966254f239.title": {
+      "en": "Damage",
+      "ru": "Урон"
+    },
+    "weapon_upgrades.eb1a6419-82cd-5250-81bf-3f966254f239.description": {
+      "en": "Increase damage per level.",
+      "ru": "Увеличивает урон за уровень."
+    },
+    "weapon_upgrades.8814149f-534a-5ab3-b618-5b36d0795177.title": {
+      "en": "Blast Area",
+      "ru": "Площадь"
+    },
+    "weapon_upgrades.8814149f-534a-5ab3-b618-5b36d0795177.description": {
+      "en": "Increase explosion/area radius.",
+      "ru": "Увеличивает радиус поражения."
+    },
+    "weapon_upgrades.8122f5cc-1d48-5663-8873-59e4e01ec4e8.title": {
+      "en": "Projectiles",
+      "ru": "Снаряды"
+    },
+    "weapon_upgrades.8122f5cc-1d48-5663-8873-59e4e01ec4e8.description": {
+      "en": "Extra projectiles per shot.",
+      "ru": "Доп. снаряды за выстрел."
+    },
+    "weapon_upgrades.27107a86-9008-5eb2-81ff-bffbc04d2283.title": {
+      "en": "Streams",
+      "ru": "Потоки"
+    },
+    "weapon_upgrades.27107a86-9008-5eb2-81ff-bffbc04d2283.description": {
+      "en": "Extra parallel firing streams.",
+      "ru": "Доп. параллельные потоки."
+    },
+    "weapon_upgrades.5bf53e2c-7166-5651-b3ae-516237a01d51.title": {
+      "en": "Infinite Ammo",
+      "ru": "Беск. патроны"
+    },
+    "weapon_upgrades.5bf53e2c-7166-5651-b3ae-516237a01d51.description": {
+      "en": "Unlock infinite ammo for this weapon.",
+      "ru": "Бесконечные патроны для оружия."
+    },
+    "weapon_upgrades.f6cba2b9-24a0-58a0-a482-4e9be5bfa475.title": {
+      "en": "Fire Rate",
+      "ru": "Скорострельность"
+    },
+    "weapon_upgrades.f6cba2b9-24a0-58a0-a482-4e9be5bfa475.description": {
+      "en": "Reduce cooldown per level.",
+      "ru": "Снижает перезарядку за уровень."
+    },
+    "weapon_upgrades.9c1bb1e2-0d13-5349-8707-bba393c2f0bc.title": {
+      "en": "Damage",
+      "ru": "Урон"
+    },
+    "weapon_upgrades.9c1bb1e2-0d13-5349-8707-bba393c2f0bc.description": {
+      "en": "Increase damage per level.",
+      "ru": "Увеличивает урон за уровень."
+    },
+    "weapon_upgrades.9644dd02-4358-57b0-afd9-d2645965c083.title": {
+      "en": "Blast Area",
+      "ru": "Площадь"
+    },
+    "weapon_upgrades.9644dd02-4358-57b0-afd9-d2645965c083.description": {
+      "en": "Increase explosion/area radius.",
+      "ru": "Увеличивает радиус поражения."
+    },
+    "weapon_upgrades.b30ee5bf-5929-5f1d-87fe-21e036c079fb.title": {
+      "en": "Projectiles",
+      "ru": "Снаряды"
+    },
+    "weapon_upgrades.b30ee5bf-5929-5f1d-87fe-21e036c079fb.description": {
+      "en": "Extra projectiles per shot.",
+      "ru": "Доп. снаряды за выстрел."
+    },
+    "weapon_upgrades.3591348c-898e-5a82-a4a9-5e74af6f08f8.title": {
+      "en": "Streams",
+      "ru": "Потоки"
+    },
+    "weapon_upgrades.3591348c-898e-5a82-a4a9-5e74af6f08f8.description": {
+      "en": "Extra parallel firing streams.",
+      "ru": "Доп. параллельные потоки."
+    },
+    "weapon_upgrades.44e56df1-36cb-5397-9957-4d87081ef2b1.title": {
+      "en": "Infinite Ammo",
+      "ru": "Беск. патроны"
+    },
+    "weapon_upgrades.44e56df1-36cb-5397-9957-4d87081ef2b1.description": {
+      "en": "Unlock infinite ammo for this weapon.",
+      "ru": "Бесконечные патроны для оружия."
+    },
+    "weapon_upgrades.e871b327-79f5-539a-8f07-8da9379b107e.title": {
+      "en": "Fire Rate",
+      "ru": "Скорострельность"
+    },
+    "weapon_upgrades.e871b327-79f5-539a-8f07-8da9379b107e.description": {
+      "en": "Reduce cooldown per level.",
+      "ru": "Снижает перезарядку за уровень."
+    },
+    "weapon_upgrades.d2a4f2c3-67ae-5484-bbe1-a61f71978f48.title": {
+      "en": "Damage",
+      "ru": "Урон"
+    },
+    "weapon_upgrades.d2a4f2c3-67ae-5484-bbe1-a61f71978f48.description": {
+      "en": "Increase damage per level.",
+      "ru": "Увеличивает урон за уровень."
+    },
+    "weapon_upgrades.06cb8372-e3a7-53bd-bf0a-066baf80e29b.title": {
+      "en": "Projectiles",
+      "ru": "Снаряды"
+    },
+    "weapon_upgrades.06cb8372-e3a7-53bd-bf0a-066baf80e29b.description": {
+      "en": "Extra projectiles per shot.",
+      "ru": "Доп. снаряды за выстрел."
+    },
+    "weapon_upgrades.c166bfcf-058d-58b3-abde-e16de4f0fc08.title": {
+      "en": "Streams",
+      "ru": "Потоки"
+    },
+    "weapon_upgrades.c166bfcf-058d-58b3-abde-e16de4f0fc08.description": {
+      "en": "Extra parallel firing streams.",
+      "ru": "Доп. параллельные потоки."
+    },
+    "pickups.04ff199a-b1f1-5e39-936f-2a267ae6a948.title": {
+      "en": "Repair Kit",
+      "ru": "Ремкомплект"
+    },
+    "pickups.662f113a-2e36-586b-b7b0-4fdf197d40cc.title": {
+      "en": "Armor Plate",
+      "ru": "Бронепластина"
+    },
+    "pickups.cb0ea6b1-2399-5a7b-95f5-ab2948e08e91.title": {
+      "en": "Phase Shield",
+      "ru": "Фазовый щит"
+    },
+    "pickups.8b6c1d80-36ea-52fc-83a5-5d3fda9c297e.title": {
+      "en": "Data Cache",
+      "ru": "Кэш данных"
+    },
+    "pickups.34711f61-e2ca-5bac-a92d-b2049cb126a5.title": {
+      "en": "Overclock",
+      "ru": "Разгон"
+    },
+    "pickups.cea7c42c-ed90-5b60-aa50-af7c39f040ea.title": {
+      "en": "Spread Pickup",
+      "ru": "Дробь (пикап)"
+    },
+    "pickups.21643dd6-a1a5-5369-8cbb-b319765d4603.title": {
+      "en": "Laser Pickup",
+      "ru": "Луч (пикап)"
+    },
+    "pickups.9dc4c13d-86ea-56ab-8e8a-6038d213f663.title": {
+      "en": "Missile Pickup",
+      "ru": "Ракеты (пикап)"
+    },
+    "spawn_patterns.03d2c848-1322-5e4f-b73d-23b9b5424447.title": {
+      "en": "Line",
+      "ru": "Линия"
+    },
+    "spawn_patterns.c06c1d6e-a283-50fa-8b22-5521607b972b.title": {
+      "en": "Wedge",
+      "ru": "Клин"
+    },
+    "spawn_patterns.60b07cef-0891-5c45-ad2e-beeb3422a583.title": {
+      "en": "Circle",
+      "ru": "Круг"
+    },
+    "spawn_patterns.f29eabb5-ef27-5f70-b1c6-68ea10125711.title": {
+      "en": "Random Lanes",
+      "ru": "Случайные полосы"
+    },
+    "spawn_patterns.c40cf76b-689d-5ef4-8978-c44d0dec86b1.title": {
+      "en": "V Formation",
+      "ru": "V-строй"
+    },
+    "enemies.16a910a6-f19f-58f1-b22c-fbb0fe1d83d2.title": {
+      "en": "Drone",
+      "ru": "Дрон"
+    },
+    "enemies.4d269ad5-838a-5c00-b84b-de749f6b464b.title": {
+      "en": "Scout",
+      "ru": "Разведчик"
+    },
+    "enemies.bf75c3ac-34f0-5c62-8583-469a8b7dd9e1.title": {
+      "en": "Bomber",
+      "ru": "Бомбер"
+    },
+    "enemies.85e2c432-0bac-5237-b251-3e647e39e71f.title": {
+      "en": "Bomb",
+      "ru": "Бомба"
+    },
+    "enemies.f16b6b10-f45c-54a6-a20f-cd57ce0a99d2.title": {
+      "en": "Rammer",
+      "ru": "Таран"
+    },
+    "enemies.47d4a782-8b3f-58b4-b64c-069a6621930c.title": {
+      "en": "Turret",
+      "ru": "Турель"
+    },
+    "enemies.c565d323-dab1-55e7-99c6-1283be14be93.title": {
+      "en": "Sniper",
+      "ru": "Снайпер"
+    },
+    "enemies.3d48068c-9199-59ee-8c90-ca30e900cba2.title": {
+      "en": "Shielded",
+      "ru": "Щитовой"
+    },
+    "enemies.9cf72f70-d074-5d9d-b326-3e23727bfe16.title": {
+      "en": "Swarmling",
+      "ru": "Роевик"
+    },
+    "enemies.3a8597ee-da1a-5147-b466-5eafaade8631.title": {
+      "en": "Elite",
+      "ru": "Элита"
+    },
+    "boss_parts.1770b6da-85f9-52c9-a810-d3e6bc6c9d9d.title": {
+      "en": "Sentry Gun L",
+      "ru": "Пушка Стража Л"
+    },
+    "boss_parts.7299e874-14cb-5ca7-b55a-e837d9ca9f14.title": {
+      "en": "Sentry Gun R",
+      "ru": "Пушка Стража П"
+    },
+    "boss_parts.6e1fb884-0d19-5c02-948e-7a5c2576c1e1.title": {
+      "en": "Forge Vent A",
+      "ru": "Вентиль А"
+    },
+    "boss_parts.9613c829-6fb6-5c08-a882-64c31a59018d.title": {
+      "en": "Forge Vent B",
+      "ru": "Вентиль B"
+    },
+    "boss_parts.e81df4d3-d5de-521c-bbcb-2a9f7e71e167.title": {
+      "en": "Forge Vent C",
+      "ru": "Вентиль C"
+    },
+    "boss_parts.1dff19b2-3c3c-510d-a474-2a30bc1b60f3.title": {
+      "en": "Mirror Panel L",
+      "ru": "Панель Л"
+    },
+    "boss_parts.790b6912-5c1f-5dba-ab25-b290b074ac5f.title": {
+      "en": "Mirror Panel R",
+      "ru": "Панель П"
+    },
+    "boss_parts.c77c3ef1-1be1-5b44-822c-dc4dd1eb7e6e.title": {
+      "en": "Harvester Arm L",
+      "ru": "Рука Жнеца Л"
+    },
+    "boss_parts.f5866dad-6c1b-5cae-afe8-96dc9eb6605f.title": {
+      "en": "Harvester Arm R",
+      "ru": "Рука Жнеца П"
+    },
+    "boss_parts.7cb04dec-48d4-5979-a831-fbb2d4abd0fc.title": {
+      "en": "Harvester Claw",
+      "ru": "Клешня Жнеца"
+    },
+    "boss_parts.eec4fb01-f2a9-5823-a623-f398f079bdc8.title": {
+      "en": "Bastion Shield A",
+      "ru": "Щит Бастиона A"
+    },
+    "boss_parts.65482735-a759-5613-b8cf-d1121210e3f2.title": {
+      "en": "Bastion Shield B",
+      "ru": "Щит Бастиона B"
+    },
+    "boss_parts.ae7cceba-3be3-5025-986c-0b2c5185f657.title": {
+      "en": "Prime Wing L",
+      "ru": "Крыло Прайм Л"
+    },
+    "boss_parts.691301b6-9f77-5a3b-9d3f-5b5c643c5610.title": {
+      "en": "Prime Wing R",
+      "ru": "Крыло Прайм П"
+    },
+    "boss_parts.99e51527-505c-59cf-8260-ee0b83f0579e.title": {
+      "en": "Prime Cannon",
+      "ru": "Пушка Прайм"
+    },
+    "boss_parts.26e8e8ee-c04f-5cd6-8dc6-68a63aeae16c.title": {
+      "en": "Core Shell",
+      "ru": "Оболочка ядра"
+    },
+    "bosses.c18c7478-ce48-5785-8d1c-14bf92e6bcbe.title": {
+      "en": "Sentry Platform",
+      "ru": "Страж-платформа"
+    },
+    "bosses.13f0ec5e-a693-50b8-ad0e-e971ca59580a.title": {
+      "en": "Asteroid Forge",
+      "ru": "Кузня астероидов"
+    },
+    "bosses.9e3434ac-c9f2-5bc1-9c59-c387369541ed.title": {
+      "en": "Mirror Dock",
+      "ru": "Зеркальный док"
+    },
+    "bosses.323cf597-fb4e-50b9-a05c-cdd0e10e7073.title": {
+      "en": "The Harvester",
+      "ru": "Жнец"
+    },
+    "bosses.edfe6a97-7ac0-58d3-ab57-b26dc8ec93d4.title": {
+      "en": "Orbital Bastion",
+      "ru": "Орбитальный бастион"
+    },
+    "bosses.0f6d4a75-51de-5f11-a584-6a5c7ce41fa6.title": {
+      "en": "Helios Primus",
+      "ru": "Гелиос Прайм"
+    },
+    "wave_pools.864287f1-9907-5fcb-be2c-cd298323e44e.title": {
+      "en": "Intro Drones",
+      "ru": "Вводные дроны"
+    },
+    "wave_pools.e8fd7c99-396b-5b26-8183-1f161fb5cf18.title": {
+      "en": "Scout Screen",
+      "ru": "Разведка"
+    },
+    "wave_pools.aeadfd45-2c48-57bd-8d28-55d1b83ea806.title": {
+      "en": "Bomber Pass",
+      "ru": "Проход бомберов"
+    },
+    "wave_pools.6d80bcfb-0a7c-53f8-aa9a-b5fa46ae4a88.title": {
+      "en": "Rammer Charge",
+      "ru": "Таранная атака"
+    },
+    "wave_pools.c45d972d-f2cd-58e2-b6d9-a1da7934e3e8.title": {
+      "en": "Turret Grid",
+      "ru": "Сеть турелей"
+    },
+    "wave_pools.f09de534-16bf-5a1a-a258-a4d64a909ed6.title": {
+      "en": "Swarm Burst",
+      "ru": "Вспышка роя"
+    },
+    "wave_pools.847cc264-3df2-5b8b-a72f-6a7f8e4c61f2.title": {
+      "en": "Sniper Nest",
+      "ru": "Снайперское гнездо"
+    },
+    "wave_pools.1766a1a4-0edf-5e17-b606-4891060e82e6.title": {
+      "en": "Shield Wall",
+      "ru": "Стена щитов"
+    },
+    "wave_pools.efb776f5-b481-5e6d-9488-b542adc5c307.title": {
+      "en": "Elite Escort",
+      "ru": "Эскорт элиты"
+    },
+    "wave_pools.785cb9a9-90f5-58b9-ab9c-ffa58d9cceee.title": {
+      "en": "Minefield",
+      "ru": "Минное поле"
+    },
+    "wave_pools.fdc5bdd1-4c4f-577d-b94c-0900ef3893ab.title": {
+      "en": "Gauntlet A",
+      "ru": "Перчатка A"
+    },
+    "wave_pools.1d0a8285-cf77-5cca-a604-0cf760124b1b.title": {
+      "en": "Gauntlet B",
+      "ru": "Перчатка B"
+    },
+    "wave_pools.612d3a01-dd04-5e24-84ec-071950eb250f.title": {
+      "en": "Pressure Cooker",
+      "ru": "Скороварка"
+    },
+    "wave_pools.2fbdfc76-3b01-58ad-a56f-67de6c34eb47.title": {
+      "en": "Finale Mix",
+      "ru": "Финальный микс"
+    },
+    "wave_pools.61f312da-3a4f-5cd4-913f-403dd63fc0a5.title": {
+      "en": "Mixed Light",
+      "ru": "Лёгкий микс"
+    },
+    "wave_pools.221c3440-c6c0-5582-8db4-36a1a938a5e9.title": {
+      "en": "Mixed Mid",
+      "ru": "Средний микс"
+    },
+    "wave_pools.ed6105c8-d1e6-5e8e-a38e-cf37e44d543e.title": {
+      "en": "Mixed Heavy",
+      "ru": "Тяжёлый микс"
+    },
+    "levels.bdcf9ac0-ab88-5377-8b0f-7904117ed8ad.title": {
+      "en": "Kuiper Debris",
+      "ru": "Обломки Кайпера"
+    },
+    "levels.547637a9-79ab-5927-9294-0d6dca409155.title": {
+      "en": "Eclipse Patrol",
+      "ru": "Патруль Eclipse"
+    },
+    "levels.a0e593bc-3f1e-5e11-a51d-5a7ebba217a5.title": {
+      "en": "Mine Fields",
+      "ru": "Минные поля"
+    },
+    "levels.b528d9dd-31e7-53ae-982a-f41149476289.title": {
+      "en": "Asteroid Forge",
+      "ru": "Кузня астероидов"
+    },
+    "levels.bc9a2be4-ff17-546f-bf05-7b8fe9658c5c.title": {
+      "en": "The Swarm",
+      "ru": "Рой"
+    },
+    "levels.aa25e91e-ffc2-583b-95ea-5d54dac061f6.title": {
+      "en": "Mirror Dock",
+      "ru": "Зеркальный док"
+    },
+    "levels.ef9bee31-a958-5d63-8ecc-2cbcd152c365.title": {
+      "en": "Silent Corridor",
+      "ru": "Тихий коридор"
+    },
+    "levels.e6d4e9b0-46e3-5c3d-89fb-2523a6f0f988.title": {
+      "en": "Harvester",
+      "ru": "Жнец"
+    },
+    "levels.5d32f92a-3e1b-5142-aa09-132bd49e5b8e.title": {
+      "en": "The Gauntlet",
+      "ru": "Перчатка"
+    },
+    "levels.687516f7-027f-5434-bcdd-d326740038fd.title": {
+      "en": "Bastion",
+      "ru": "Бастион"
+    },
+    "levels.6e9d63fb-69a5-5195-9e44-3f2b6f8176ad.title": {
+      "en": "Descent",
+      "ru": "Спуск к вратам"
+    },
+    "levels.f23f441b-73a5-54d6-b90e-d9623e1ee45b.title": {
+      "en": "Heliostorm",
+      "ru": "Гелиошторм"
+    },
+    "shop_ammo.4d3a959b-ea70-59cc-8d7b-30290255013c.title": {
+      "en": "Spread Pack S",
+      "ru": "Дробь S"
+    },
+    "shop_ammo.01c4fbe2-5b11-5daf-ac15-d17fd6eddaca.title": {
+      "en": "Spread Pack L",
+      "ru": "Дробь L"
+    },
+    "shop_ammo.7cab2d26-f77a-5278-9689-5e8a8c0f5854.title": {
+      "en": "Laser Pack S",
+      "ru": "Луч S"
+    },
+    "shop_ammo.5028286f-84b1-5666-b49f-0a1c40cb854f.title": {
+      "en": "Laser Pack L",
+      "ru": "Луч L"
+    },
+    "shop_ammo.429ad2cd-4cda-5f51-98e1-239dc68bba4d.title": {
+      "en": "Missile Pack S",
+      "ru": "Ракеты S"
+    },
+    "shop_ammo.9ca70650-ecae-5b85-93e7-b4db9ac23719.title": {
+      "en": "Missile Pack L",
+      "ru": "Ракеты L"
+    },
+    "shop_ammo.e48ad352-7932-5ab1-85cc-1002f24b71ce.title": {
+      "en": "Plasma Pack S",
+      "ru": "Плазма S"
+    },
+    "shop_ammo.34ed1bda-0860-5fe5-9ee0-ee1dabb8f53b.title": {
+      "en": "Plasma Pack L",
+      "ru": "Плазма L"
+    },
+    "shop_ammo.8564bab2-f783-5698-8d0a-3460556d3c62.title": {
+      "en": "Rail Pack S",
+      "ru": "Рельса S"
+    },
+    "shop_ammo.26fb87ff-d86e-584c-8ac9-cdfd43a7681f.title": {
+      "en": "Rail Pack L",
+      "ru": "Рельса L"
+    }
+  }
+}
