@@ -2479,7 +2479,7 @@
           },
           "hp": 4,
           "score_reward": 250,
-          "move_speed": 160.0,
+          "move_speed": 120.0,
           "hitbox_radius": 14.0,
           "attack_pattern": "ram",
           "projectile_code": "",

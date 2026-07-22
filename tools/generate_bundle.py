@@ -586,7 +586,7 @@ ENEMIES = [
     ("enm_scout", "Scout", "Разведчик", 2, 150, 110, 12, "shoot_aim", "prj_enemy_bolt", 1.6, 0, 32, 32, "#80CBC4"),
     ("enm_bomber", "Bomber", "Бомбер", 3, 200, 55, 16, "drop_bomb", "prj_bomb_drop", 2.2, 0, 40, 40, "#B0BEC5"),
     ("enm_bomb", "Bomb", "Бомба", 1, 50, 120, 10, "none", "", 0, 0, 24, 24, "#CFD8DC"),
-    ("enm_rammer", "Rammer", "Таран", 4, 250, 160, 14, "ram", "", 0, 0, 40, 48, "#EF9A9A"),
+    ("enm_rammer", "Rammer", "Таран", 4, 250, 120, 14, "ram", "", 0, 0, 40, 48, "#EF9A9A"),
     ("enm_turret", "Turret", "Турель", 5, 300, 40, 18, "shoot_fan", "prj_enemy_fan", 1.4, 0, 48, 48, "#CE93D8"),
     ("enm_sniper", "Sniper", "Снайпер", 3, 350, 50, 14, "shoot_sniper", "prj_enemy_sniper", 2.5, 0, 36, 36, "#FFF59D"),
     ("enm_shielded", "Shielded", "Щитовой", 6, 400, 60, 18, "shoot_straight", "prj_enemy_bolt", 1.7, 3, 48, 48, "#90CAF9"),

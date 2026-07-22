@@ -61,9 +61,19 @@ func _physics_process(delta: float) -> void:
 		"ram":
 			var ram_target := get_tree().get_first_node_in_group("player") as Node2D
 			if ram_target:
-				var to_p: Vector2 = (ram_target.global_position - global_position).normalized()
-				_ram_boost = minf(2.2, _ram_boost + delta * 0.4)
-				vel = to_p * move_speed * _ram_boost
+				# Playfield-local delta (enemy has no rotation/scale of its own).
+				var to_p: Vector2 = to_local(ram_target.global_position)
+				var dist := to_p.length()
+				_ram_boost = minf(1.8, _ram_boost + delta * 0.4)
+				# Stop at the player's hitbox edge: the rammer stays in front
+				# (still hittable by bullets) instead of sinking into the ship.
+				var player_r := float(ContentDB.get_config().get("player_hitbox_radius", 10))
+				var min_gap := float(data.get("hitbox_radius", 12)) + player_r
+				var max_step := maxf(0.0, dist - min_gap)
+				var ram_speed := minf(move_speed * _ram_boost, max_step / maxf(delta, 0.0001))
+				vel = Vector2.ZERO
+				if dist > 0.001:
+					vel = to_p / dist * ram_speed
 		_:
 			if str(data.get("code", "")) == "enm_scout":
 				vel.x = sin(_zigzag_t * 4.0) * 80.0
@@ -80,11 +90,14 @@ func _physics_process(delta: float) -> void:
 	if position.y > h + 50 or position.x < -50 or position.x > w + 50:
 		queue_free()
 
-	# contact damage
+	# contact damage (playfield-local distance so window scale does not shift the threshold)
 	var contact_player := get_tree().get_first_node_in_group("player") as Node2D
-	if contact_player and global_position.distance_to(contact_player.global_position) < float(data.get("hitbox_radius", 12)) + 10.0:
-		if contact_player.has_method("apply_damage"):
-			contact_player.apply_damage(1)
+	if contact_player:
+		var contact_r := float(ContentDB.get_config().get("player_hitbox_radius", 10))
+		var contact_dist := to_local(contact_player.global_position).length()
+		if contact_dist < float(data.get("hitbox_radius", 12)) + contact_r + 2.0:
+			if contact_player.has_method("apply_damage"):
+				contact_player.apply_damage(1)
 
 
 func _attack() -> void:
