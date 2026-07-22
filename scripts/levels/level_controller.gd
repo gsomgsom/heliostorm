@@ -23,6 +23,11 @@ func _ready() -> void:
 	get_viewport().size_changed.connect(_fit_playfield)
 	_fit_playfield()
 
+	# Window theme does not propagate into CanvasLayer children — apply
+	# the game UI theme (font + 9-slice) to every Control root explicitly.
+	for root_path in ["HUD/Root", "PauseLayer/Root", "EndLayer/Root"]:
+		AssetRegistry.apply_theme(get_node(root_path) as Control)
+
 	playfield.add_to_group("playfield")
 	_build_background()
 
@@ -262,16 +267,16 @@ func _build_hud_extras() -> void:
 		_hp_bar = TextureProgressBar.new()
 		_hp_bar.texture_under = bg_tex
 		_hp_bar.texture_progress = hp_tex
-		_hp_bar.position = Vector2(120, 63)
+		_hp_bar.position = Vector2(160, 93)
 		root.add_child(_hp_bar)
 	if bg_tex and armor_tex:
 		_armor_bar = TextureProgressBar.new()
 		_armor_bar.texture_under = bg_tex
 		_armor_bar.texture_progress = armor_tex
-		_armor_bar.position = Vector2(120, 87)
+		_armor_bar.position = Vector2(160, 129)
 		root.add_child(_armor_bar)
 	_weapon_icon = TextureRect.new()
-	_weapon_icon.position = Vector2(12, 130)
+	_weapon_icon.position = Vector2(12, 192)
 	_weapon_icon.custom_minimum_size = Vector2(32, 32)
 	_weapon_icon.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
 	root.add_child(_weapon_icon)
@@ -307,3 +312,20 @@ func _setup_ui_labels() -> void:
 		get_tree().paused = false
 		pause_layer.visible = false
 	)
+	pause_layer.get_node("Root/SettingsButton").text = ContentDB.ui("ui_settings")
+	pause_layer.get_node("Root/SettingsButton").pressed.connect(_open_settings)
+
+
+func _open_settings() -> void:
+	var dlg := (load("res://scenes/ui/settings_dialog.tscn") as PackedScene).instantiate()
+	pause_layer.get_node("Root").add_child(dlg)
+	dlg.locale_changed.connect(func():
+		_setup_pause_texts()
+		_refresh_hud()
+	)
+
+
+func _setup_pause_texts() -> void:
+	pause_layer.get_node("Root/Title").text = ContentDB.ui("ui_pause")
+	pause_layer.get_node("Root/ResumeButton").text = ContentDB.ui("ui_resume")
+	pause_layer.get_node("Root/SettingsButton").text = ContentDB.ui("ui_settings")

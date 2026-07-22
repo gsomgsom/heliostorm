@@ -22,6 +22,7 @@ ContentDB="*res://scripts/content/content_db.gd"
 GameState="*res://scripts/meta/game_state.gd"
 AssetRegistry="*res://scripts/content/asset_registry.gd"
 AudioManager="*res://scripts/meta/audio_manager.gd"
+Settings="*res://scripts/meta/settings.gd"
 
 [display]
 

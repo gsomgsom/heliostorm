@@ -11,6 +11,7 @@ extends Control
 
 func _ready() -> void:
 	AudioManager.play_music("menu")
+	AssetRegistry.apply_theme(self)
 	tab_container.set_tab_title(0, ContentDB.ui("ui_shop_upgrades"))
 	tab_container.set_tab_title(1, ContentDB.ui("ui_shop_ammo"))
 	launch_btn.text = ContentDB.ui("ui_start_level")
@@ -55,6 +56,9 @@ func _rebuild_upgrades() -> void:
 		var row := HBoxContainer.new()
 		var label := Label.new()
 		label.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		# Long labels must shrink (clip), not push the Buy button off-panel.
+		label.clip_text = true
+		label.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
 		var wname := ContentDB.t("weapons", wcode)
 		var uname := ContentDB.tr_field(upg.get("title", {}))
 		if lvl >= max_lvl:
@@ -78,6 +82,8 @@ func _rebuild_ammo() -> void:
 		var row := HBoxContainer.new()
 		var label := Label.new()
 		label.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		label.clip_text = true
+		label.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
 		var am := GameState.get_ammo(wcode)
 		var ammo_s := "∞" if am < 0 else str(am)
 		label.text = "%s (+%d) · %s: %s · %d" % [

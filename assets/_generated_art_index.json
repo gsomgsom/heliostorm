@@ -1,0 +1,1357 @@
+{
+  "files": [
+    {
+      "path": "assets/ships/player_spark.png",
+      "size": [
+        48,
+        48
+      ],
+      "mode": "RGBA",
+      "mode_ok": true,
+      "size_ok": true,
+      "alpha_min": 0,
+      "alpha_max": 255,
+      "has_transparency": true
+    },
+    {
+      "path": "assets/ships/player_spark_thrust.png",
+      "size": [
+        96,
+        64
+      ],
+      "mode": "RGBA",
+      "mode_ok": true,
+      "size_ok": true,
+      "alpha_min": 0,
+      "alpha_max": 255,
+      "has_transparency": true
+    },
+    {
+      "path": "assets/fx/player_shield.png",
+      "size": [
+        64,
+        64
+      ],
+      "mode": "RGBA",
+      "mode_ok": true,
+      "size_ok": true,
+      "alpha_min": 0,
+      "alpha_max": 140,
+      "has_transparency": true
+    },
+    {
+      "path": "assets/enemies/enm_drone.png",
+      "size": [
+        32,
+        32
+      ],
+      "mode": "RGBA",
+      "mode_ok": true,
+      "size_ok": true,
+      "alpha_min": 0,
+      "alpha_max": 255,
+      "has_transparency": true
+    },
+    {
+      "path": "assets/enemies/enm_scout.png",
+      "size": [
+        32,
+        32
+      ],
+      "mode": "RGBA",
+      "mode_ok": true,
+      "size_ok": true,
+      "alpha_min": 0,
+      "alpha_max": 255,
+      "has_transparency": true
+    },
+    {
+      "path": "assets/enemies/enm_bomber.png",
+      "size": [
+        40,
+        40
+      ],
+      "mode": "RGBA",
+      "mode_ok": true,
+      "size_ok": true,
+      "alpha_min": 0,
+      "alpha_max": 255,
+      "has_transparency": true
+    },
+    {
+      "path": "assets/enemies/enm_bomb.png",
+      "size": [
+        24,
+        24
+      ],
+      "mode": "RGBA",
+      "mode_ok": true,
+      "size_ok": true,
+      "alpha_min": 0,
+      "alpha_max": 255,
+      "has_transparency": true
+    },
+    {
+      "path": "assets/enemies/enm_rammer.png",
+      "size": [
+        40,
+        48
+      ],
+      "mode": "RGBA",
+      "mode_ok": true,
+      "size_ok": true,
+      "alpha_min": 0,
+      "alpha_max": 255,
+      "has_transparency": true
+    },
+    {
+      "path": "assets/enemies/enm_turret.png",
+      "size": [
+        48,
+        48
+      ],
+      "mode": "RGBA",
+      "mode_ok": true,
+      "size_ok": true,
+      "alpha_min": 0,
+      "alpha_max": 255,
+      "has_transparency": true
+    },
+    {
+      "path": "assets/enemies/enm_sniper.png",
+      "size": [
+        36,
+        36
+      ],
+      "mode": "RGBA",
+      "mode_ok": true,
+      "size_ok": true,
+      "alpha_min": 0,
+      "alpha_max": 255,
+      "has_transparency": true
+    },
+    {
+      "path": "assets/enemies/enm_shielded.png",
+      "size": [
+        48,
+        48
+      ],
+      "mode": "RGBA",
+      "mode_ok": true,
+      "size_ok": true,
+      "alpha_min": 0,
+      "alpha_max": 255,
+      "has_transparency": true
+    },
+    {
+      "path": "assets/enemies/enm_swarmling.png",
+      "size": [
+        20,
+        20
+      ],
+      "mode": "RGBA",
+      "mode_ok": true,
+      "size_ok": true,
+      "alpha_min": 0,
+      "alpha_max": 255,
+      "has_transparency": true
+    },
+    {
+      "path": "assets/enemies/enm_elite.png",
+      "size": [
+        56,
+        56
+      ],
+      "mode": "RGBA",
+      "mode_ok": true,
+      "size_ok": true,
+      "alpha_min": 0,
+      "alpha_max": 255,
+      "has_transparency": true
+    },
+    {
+      "path": "assets/bosses/boss_sentry.png",
+      "size": [
+        128,
+        128
+      ],
+      "mode": "RGBA",
+      "mode_ok": true,
+      "size_ok": true,
+      "alpha_min": 0,
+      "alpha_max": 255,
+      "has_transparency": true
+    },
+    {
+      "path": "assets/bosses/boss_forge.png",
+      "size": [
+        128,
+        128
+      ],
+      "mode": "RGBA",
+      "mode_ok": true,
+      "size_ok": true,
+      "alpha_min": 0,
+      "alpha_max": 255,
+      "has_transparency": true
+    },
+    {
+      "path": "assets/bosses/boss_mirror.png",
+      "size": [
+        128,
+        128
+      ],
+      "mode": "RGBA",
+      "mode_ok": true,
+      "size_ok": true,
+      "alpha_min": 0,
+      "alpha_max": 255,
+      "has_transparency": true
+    },
+    {
+      "path": "assets/bosses/boss_harvester.png",
+      "size": [
+        128,
+        128
+      ],
+      "mode": "RGBA",
+      "mode_ok": true,
+      "size_ok": true,
+      "alpha_min": 0,
+      "alpha_max": 255,
+      "has_transparency": true
+    },
+    {
+      "path": "assets/bosses/boss_bastion.png",
+      "size": [
+        128,
+        128
+      ],
+      "mode": "RGBA",
+      "mode_ok": true,
+      "size_ok": true,
+      "alpha_min": 0,
+      "alpha_max": 255,
+      "has_transparency": true
+    },
+    {
+      "path": "assets/bosses/boss_helioprime.png",
+      "size": [
+        128,
+        128
+      ],
+      "mode": "RGBA",
+      "mode_ok": true,
+      "size_ok": true,
+      "alpha_min": 0,
+      "alpha_max": 255,
+      "has_transparency": true
+    },
+    {
+      "path": "assets/bosses/part_sentry_gun_l.png",
+      "size": [
+        48,
+        48
+      ],
+      "mode": "RGBA",
+      "mode_ok": true,
+      "size_ok": true,
+      "alpha_min": 0,
+      "alpha_max": 255,
+      "has_transparency": true
+    },
+    {
+      "path": "assets/bosses/part_sentry_gun_r.png",
+      "size": [
+        48,
+        48
+      ],
+      "mode": "RGBA",
+      "mode_ok": true,
+      "size_ok": true,
+      "alpha_min": 0,
+      "alpha_max": 255,
+      "has_transparency": true
+    },
+    {
+      "path": "assets/bosses/part_forge_vent_a.png",
+      "size": [
+        48,
+        48
+      ],
+      "mode": "RGBA",
+      "mode_ok": true,
+      "size_ok": true,
+      "alpha_min": 0,
+      "alpha_max": 255,
+      "has_transparency": true
+    },
+    {
+      "path": "assets/bosses/part_forge_vent_b.png",
+      "size": [
+        48,
+        48
+      ],
+      "mode": "RGBA",
+      "mode_ok": true,
+      "size_ok": true,
+      "alpha_min": 0,
+      "alpha_max": 255,
+      "has_transparency": true
+    },
+    {
+      "path": "assets/bosses/part_forge_vent_c.png",
+      "size": [
+        48,
+        48
+      ],
+      "mode": "RGBA",
+      "mode_ok": true,
+      "size_ok": true,
+      "alpha_min": 0,
+      "alpha_max": 255,
+      "has_transparency": true
+    },
+    {
+      "path": "assets/bosses/part_mirror_panel_l.png",
+      "size": [
+        48,
+        48
+      ],
+      "mode": "RGBA",
+      "mode_ok": true,
+      "size_ok": true,
+      "alpha_min": 0,
+      "alpha_max": 255,
+      "has_transparency": true
+    },
+    {
+      "path": "assets/bosses/part_mirror_panel_r.png",
+      "size": [
+        48,
+        48
+      ],
+      "mode": "RGBA",
+      "mode_ok": true,
+      "size_ok": true,
+      "alpha_min": 0,
+      "alpha_max": 255,
+      "has_transparency": true
+    },
+    {
+      "path": "assets/bosses/part_harvest_arm_l.png",
+      "size": [
+        48,
+        48
+      ],
+      "mode": "RGBA",
+      "mode_ok": true,
+      "size_ok": true,
+      "alpha_min": 0,
+      "alpha_max": 255,
+      "has_transparency": true
+    },
+    {
+      "path": "assets/bosses/part_harvest_arm_r.png",
+      "size": [
+        48,
+        48
+      ],
+      "mode": "RGBA",
+      "mode_ok": true,
+      "size_ok": true,
+      "alpha_min": 0,
+      "alpha_max": 255,
+      "has_transparency": true
+    },
+    {
+      "path": "assets/bosses/part_harvest_claw.png",
+      "size": [
+        48,
+        48
+      ],
+      "mode": "RGBA",
+      "mode_ok": true,
+      "size_ok": true,
+      "alpha_min": 0,
+      "alpha_max": 255,
+      "has_transparency": true
+    },
+    {
+      "path": "assets/bosses/part_bastion_shield_a.png",
+      "size": [
+        48,
+        48
+      ],
+      "mode": "RGBA",
+      "mode_ok": true,
+      "size_ok": true,
+      "alpha_min": 0,
+      "alpha_max": 255,
+      "has_transparency": true
+    },
+    {
+      "path": "assets/bosses/part_bastion_shield_b.png",
+      "size": [
+        48,
+        48
+      ],
+      "mode": "RGBA",
+      "mode_ok": true,
+      "size_ok": true,
+      "alpha_min": 0,
+      "alpha_max": 255,
+      "has_transparency": true
+    },
+    {
+      "path": "assets/bosses/part_prime_wing_l.png",
+      "size": [
+        48,
+        48
+      ],
+      "mode": "RGBA",
+      "mode_ok": true,
+      "size_ok": true,
+      "alpha_min": 0,
+      "alpha_max": 255,
+      "has_transparency": true
+    },
+    {
+      "path": "assets/bosses/part_prime_wing_r.png",
+      "size": [
+        48,
+        48
+      ],
+      "mode": "RGBA",
+      "mode_ok": true,
+      "size_ok": true,
+      "alpha_min": 0,
+      "alpha_max": 255,
+      "has_transparency": true
+    },
+    {
+      "path": "assets/bosses/part_prime_cannon.png",
+      "size": [
+        48,
+        48
+      ],
+      "mode": "RGBA",
+      "mode_ok": true,
+      "size_ok": true,
+      "alpha_min": 0,
+      "alpha_max": 255,
+      "has_transparency": true
+    },
+    {
+      "path": "assets/bosses/part_prime_core_shell.png",
+      "size": [
+        48,
+        48
+      ],
+      "mode": "RGBA",
+      "mode_ok": true,
+      "size_ok": true,
+      "alpha_min": 0,
+      "alpha_max": 255,
+      "has_transparency": true
+    },
+    {
+      "path": "assets/bosses/core_open.png",
+      "size": [
+        40,
+        40
+      ],
+      "mode": "RGBA",
+      "mode_ok": true,
+      "size_ok": true,
+      "alpha_min": 0,
+      "alpha_max": 255,
+      "has_transparency": true
+    },
+    {
+      "path": "assets/projectiles/prj_blaster.png",
+      "size": [
+        8,
+        16
+      ],
+      "mode": "RGBA",
+      "mode_ok": true,
+      "size_ok": true,
+      "alpha_min": 0,
+      "alpha_max": 255,
+      "has_transparency": true
+    },
+    {
+      "path": "assets/projectiles/prj_spread.png",
+      "size": [
+        8,
+        16
+      ],
+      "mode": "RGBA",
+      "mode_ok": true,
+      "size_ok": true,
+      "alpha_min": 0,
+      "alpha_max": 255,
+      "has_transparency": true
+    },
+    {
+      "path": "assets/projectiles/prj_laser.png",
+      "size": [
+        8,
+        16
+      ],
+      "mode": "RGBA",
+      "mode_ok": true,
+      "size_ok": true,
+      "alpha_min": 0,
+      "alpha_max": 255,
+      "has_transparency": true
+    },
+    {
+      "path": "assets/projectiles/prj_missile.png",
+      "size": [
+        16,
+        32
+      ],
+      "mode": "RGBA",
+      "mode_ok": true,
+      "size_ok": true,
+      "alpha_min": 0,
+      "alpha_max": 255,
+      "has_transparency": true
+    },
+    {
+      "path": "assets/projectiles/prj_plasma.png",
+      "size": [
+        16,
+        32
+      ],
+      "mode": "RGBA",
+      "mode_ok": true,
+      "size_ok": true,
+      "alpha_min": 0,
+      "alpha_max": 255,
+      "has_transparency": true
+    },
+    {
+      "path": "assets/projectiles/prj_rail.png",
+      "size": [
+        8,
+        16
+      ],
+      "mode": "RGBA",
+      "mode_ok": true,
+      "size_ok": true,
+      "alpha_min": 0,
+      "alpha_max": 255,
+      "has_transparency": true
+    },
+    {
+      "path": "assets/projectiles/prj_enemy_bolt.png",
+      "size": [
+        8,
+        8
+      ],
+      "mode": "RGBA",
+      "mode_ok": true,
+      "size_ok": true,
+      "alpha_min": 0,
+      "alpha_max": 255,
+      "has_transparency": true
+    },
+    {
+      "path": "assets/projectiles/prj_enemy_fan.png",
+      "size": [
+        8,
+        8
+      ],
+      "mode": "RGBA",
+      "mode_ok": true,
+      "size_ok": true,
+      "alpha_min": 0,
+      "alpha_max": 255,
+      "has_transparency": true
+    },
+    {
+      "path": "assets/projectiles/prj_enemy_sniper.png",
+      "size": [
+        8,
+        8
+      ],
+      "mode": "RGBA",
+      "mode_ok": true,
+      "size_ok": true,
+      "alpha_min": 0,
+      "alpha_max": 255,
+      "has_transparency": true
+    },
+    {
+      "path": "assets/projectiles/prj_bomb_drop.png",
+      "size": [
+        16,
+        16
+      ],
+      "mode": "RGBA",
+      "mode_ok": true,
+      "size_ok": true,
+      "alpha_min": 0,
+      "alpha_max": 255,
+      "has_transparency": true
+    },
+    {
+      "path": "assets/pickups/pck_heal.png",
+      "size": [
+        24,
+        24
+      ],
+      "mode": "RGBA",
+      "mode_ok": true,
+      "size_ok": true,
+      "alpha_min": 0,
+      "alpha_max": 255,
+      "has_transparency": true
+    },
+    {
+      "path": "assets/pickups/pck_armor.png",
+      "size": [
+        24,
+        24
+      ],
+      "mode": "RGBA",
+      "mode_ok": true,
+      "size_ok": true,
+      "alpha_min": 0,
+      "alpha_max": 255,
+      "has_transparency": true
+    },
+    {
+      "path": "assets/pickups/pck_invuln.png",
+      "size": [
+        24,
+        24
+      ],
+      "mode": "RGBA",
+      "mode_ok": true,
+      "size_ok": true,
+      "alpha_min": 0,
+      "alpha_max": 255,
+      "has_transparency": true
+    },
+    {
+      "path": "assets/pickups/pck_score.png",
+      "size": [
+        24,
+        24
+      ],
+      "mode": "RGBA",
+      "mode_ok": true,
+      "size_ok": true,
+      "alpha_min": 0,
+      "alpha_max": 255,
+      "has_transparency": true
+    },
+    {
+      "path": "assets/pickups/pck_multishot.png",
+      "size": [
+        24,
+        24
+      ],
+      "mode": "RGBA",
+      "mode_ok": true,
+      "size_ok": true,
+      "alpha_min": 0,
+      "alpha_max": 255,
+      "has_transparency": true
+    },
+    {
+      "path": "assets/pickups/pck_weapon_spread.png",
+      "size": [
+        24,
+        24
+      ],
+      "mode": "RGBA",
+      "mode_ok": true,
+      "size_ok": true,
+      "alpha_min": 0,
+      "alpha_max": 255,
+      "has_transparency": true
+    },
+    {
+      "path": "assets/pickups/pck_weapon_laser.png",
+      "size": [
+        24,
+        24
+      ],
+      "mode": "RGBA",
+      "mode_ok": true,
+      "size_ok": true,
+      "alpha_min": 0,
+      "alpha_max": 255,
+      "has_transparency": true
+    },
+    {
+      "path": "assets/pickups/pck_weapon_missile.png",
+      "size": [
+        24,
+        24
+      ],
+      "mode": "RGBA",
+      "mode_ok": true,
+      "size_ok": true,
+      "alpha_min": 0,
+      "alpha_max": 255,
+      "has_transparency": true
+    },
+    {
+      "path": "assets/bg/bg_debris_far.png",
+      "size": [
+        360,
+        640
+      ],
+      "mode": "RGBA",
+      "mode_ok": true,
+      "size_ok": true,
+      "alpha_min": 180,
+      "alpha_max": 255,
+      "has_transparency": true
+    },
+    {
+      "path": "assets/bg/bg_debris_mid.png",
+      "size": [
+        360,
+        640
+      ],
+      "mode": "RGBA",
+      "mode_ok": true,
+      "size_ok": true,
+      "alpha_min": 220,
+      "alpha_max": 255,
+      "has_transparency": true
+    },
+    {
+      "path": "assets/bg/bg_debris_near.png",
+      "size": [
+        360,
+        640
+      ],
+      "mode": "RGBA",
+      "mode_ok": true,
+      "size_ok": true,
+      "alpha_min": 180,
+      "alpha_max": 255,
+      "has_transparency": true
+    },
+    {
+      "path": "assets/bg/bg_patrol_far.png",
+      "size": [
+        360,
+        640
+      ],
+      "mode": "RGBA",
+      "mode_ok": true,
+      "size_ok": true,
+      "alpha_min": 180,
+      "alpha_max": 255,
+      "has_transparency": true
+    },
+    {
+      "path": "assets/bg/bg_patrol_mid.png",
+      "size": [
+        360,
+        640
+      ],
+      "mode": "RGBA",
+      "mode_ok": true,
+      "size_ok": true,
+      "alpha_min": 220,
+      "alpha_max": 255,
+      "has_transparency": true
+    },
+    {
+      "path": "assets/bg/bg_patrol_near.png",
+      "size": [
+        360,
+        640
+      ],
+      "mode": "RGBA",
+      "mode_ok": true,
+      "size_ok": true,
+      "alpha_min": 180,
+      "alpha_max": 255,
+      "has_transparency": true
+    },
+    {
+      "path": "assets/bg/bg_mines_far.png",
+      "size": [
+        360,
+        640
+      ],
+      "mode": "RGBA",
+      "mode_ok": true,
+      "size_ok": true,
+      "alpha_min": 180,
+      "alpha_max": 255,
+      "has_transparency": true
+    },
+    {
+      "path": "assets/bg/bg_mines_mid.png",
+      "size": [
+        360,
+        640
+      ],
+      "mode": "RGBA",
+      "mode_ok": true,
+      "size_ok": true,
+      "alpha_min": 220,
+      "alpha_max": 255,
+      "has_transparency": true
+    },
+    {
+      "path": "assets/bg/bg_mines_near.png",
+      "size": [
+        360,
+        640
+      ],
+      "mode": "RGBA",
+      "mode_ok": true,
+      "size_ok": true,
+      "alpha_min": 180,
+      "alpha_max": 255,
+      "has_transparency": true
+    },
+    {
+      "path": "assets/bg/bg_forge_far.png",
+      "size": [
+        360,
+        640
+      ],
+      "mode": "RGBA",
+      "mode_ok": true,
+      "size_ok": true,
+      "alpha_min": 180,
+      "alpha_max": 255,
+      "has_transparency": true
+    },
+    {
+      "path": "assets/bg/bg_forge_mid.png",
+      "size": [
+        360,
+        640
+      ],
+      "mode": "RGBA",
+      "mode_ok": true,
+      "size_ok": true,
+      "alpha_min": 220,
+      "alpha_max": 255,
+      "has_transparency": true
+    },
+    {
+      "path": "assets/bg/bg_forge_near.png",
+      "size": [
+        360,
+        640
+      ],
+      "mode": "RGBA",
+      "mode_ok": true,
+      "size_ok": true,
+      "alpha_min": 180,
+      "alpha_max": 255,
+      "has_transparency": true
+    },
+    {
+      "path": "assets/bg/bg_swarm_far.png",
+      "size": [
+        360,
+        640
+      ],
+      "mode": "RGBA",
+      "mode_ok": true,
+      "size_ok": true,
+      "alpha_min": 180,
+      "alpha_max": 255,
+      "has_transparency": true
+    },
+    {
+      "path": "assets/bg/bg_swarm_mid.png",
+      "size": [
+        360,
+        640
+      ],
+      "mode": "RGBA",
+      "mode_ok": true,
+      "size_ok": true,
+      "alpha_min": 220,
+      "alpha_max": 255,
+      "has_transparency": true
+    },
+    {
+      "path": "assets/bg/bg_swarm_near.png",
+      "size": [
+        360,
+        640
+      ],
+      "mode": "RGBA",
+      "mode_ok": true,
+      "size_ok": true,
+      "alpha_min": 180,
+      "alpha_max": 255,
+      "has_transparency": true
+    },
+    {
+      "path": "assets/bg/bg_mirror_far.png",
+      "size": [
+        360,
+        640
+      ],
+      "mode": "RGBA",
+      "mode_ok": true,
+      "size_ok": true,
+      "alpha_min": 180,
+      "alpha_max": 255,
+      "has_transparency": true
+    },
+    {
+      "path": "assets/bg/bg_mirror_mid.png",
+      "size": [
+        360,
+        640
+      ],
+      "mode": "RGBA",
+      "mode_ok": true,
+      "size_ok": true,
+      "alpha_min": 220,
+      "alpha_max": 255,
+      "has_transparency": true
+    },
+    {
+      "path": "assets/bg/bg_mirror_near.png",
+      "size": [
+        360,
+        640
+      ],
+      "mode": "RGBA",
+      "mode_ok": true,
+      "size_ok": true,
+      "alpha_min": 180,
+      "alpha_max": 255,
+      "has_transparency": true
+    },
+    {
+      "path": "assets/bg/bg_silence_far.png",
+      "size": [
+        360,
+        640
+      ],
+      "mode": "RGBA",
+      "mode_ok": true,
+      "size_ok": true,
+      "alpha_min": 180,
+      "alpha_max": 255,
+      "has_transparency": true
+    },
+    {
+      "path": "assets/bg/bg_silence_mid.png",
+      "size": [
+        360,
+        640
+      ],
+      "mode": "RGBA",
+      "mode_ok": true,
+      "size_ok": true,
+      "alpha_min": 220,
+      "alpha_max": 255,
+      "has_transparency": true
+    },
+    {
+      "path": "assets/bg/bg_silence_near.png",
+      "size": [
+        360,
+        640
+      ],
+      "mode": "RGBA",
+      "mode_ok": true,
+      "size_ok": true,
+      "alpha_min": 180,
+      "alpha_max": 255,
+      "has_transparency": true
+    },
+    {
+      "path": "assets/bg/bg_harvester_far.png",
+      "size": [
+        360,
+        640
+      ],
+      "mode": "RGBA",
+      "mode_ok": true,
+      "size_ok": true,
+      "alpha_min": 180,
+      "alpha_max": 255,
+      "has_transparency": true
+    },
+    {
+      "path": "assets/bg/bg_harvester_mid.png",
+      "size": [
+        360,
+        640
+      ],
+      "mode": "RGBA",
+      "mode_ok": true,
+      "size_ok": true,
+      "alpha_min": 220,
+      "alpha_max": 255,
+      "has_transparency": true
+    },
+    {
+      "path": "assets/bg/bg_harvester_near.png",
+      "size": [
+        360,
+        640
+      ],
+      "mode": "RGBA",
+      "mode_ok": true,
+      "size_ok": true,
+      "alpha_min": 180,
+      "alpha_max": 255,
+      "has_transparency": true
+    },
+    {
+      "path": "assets/bg/bg_gauntlet_far.png",
+      "size": [
+        360,
+        640
+      ],
+      "mode": "RGBA",
+      "mode_ok": true,
+      "size_ok": true,
+      "alpha_min": 180,
+      "alpha_max": 255,
+      "has_transparency": true
+    },
+    {
+      "path": "assets/bg/bg_gauntlet_mid.png",
+      "size": [
+        360,
+        640
+      ],
+      "mode": "RGBA",
+      "mode_ok": true,
+      "size_ok": true,
+      "alpha_min": 220,
+      "alpha_max": 255,
+      "has_transparency": true
+    },
+    {
+      "path": "assets/bg/bg_gauntlet_near.png",
+      "size": [
+        360,
+        640
+      ],
+      "mode": "RGBA",
+      "mode_ok": true,
+      "size_ok": true,
+      "alpha_min": 180,
+      "alpha_max": 255,
+      "has_transparency": true
+    },
+    {
+      "path": "assets/bg/bg_bastion_far.png",
+      "size": [
+        360,
+        640
+      ],
+      "mode": "RGBA",
+      "mode_ok": true,
+      "size_ok": true,
+      "alpha_min": 180,
+      "alpha_max": 255,
+      "has_transparency": true
+    },
+    {
+      "path": "assets/bg/bg_bastion_mid.png",
+      "size": [
+        360,
+        640
+      ],
+      "mode": "RGBA",
+      "mode_ok": true,
+      "size_ok": true,
+      "alpha_min": 220,
+      "alpha_max": 255,
+      "has_transparency": true
+    },
+    {
+      "path": "assets/bg/bg_bastion_near.png",
+      "size": [
+        360,
+        640
+      ],
+      "mode": "RGBA",
+      "mode_ok": true,
+      "size_ok": true,
+      "alpha_min": 180,
+      "alpha_max": 255,
+      "has_transparency": true
+    },
+    {
+      "path": "assets/bg/bg_descent_far.png",
+      "size": [
+        360,
+        640
+      ],
+      "mode": "RGBA",
+      "mode_ok": true,
+      "size_ok": true,
+      "alpha_min": 180,
+      "alpha_max": 255,
+      "has_transparency": true
+    },
+    {
+      "path": "assets/bg/bg_descent_mid.png",
+      "size": [
+        360,
+        640
+      ],
+      "mode": "RGBA",
+      "mode_ok": true,
+      "size_ok": true,
+      "alpha_min": 220,
+      "alpha_max": 255,
+      "has_transparency": true
+    },
+    {
+      "path": "assets/bg/bg_descent_near.png",
+      "size": [
+        360,
+        640
+      ],
+      "mode": "RGBA",
+      "mode_ok": true,
+      "size_ok": true,
+      "alpha_min": 180,
+      "alpha_max": 255,
+      "has_transparency": true
+    },
+    {
+      "path": "assets/bg/bg_heliostorm_far.png",
+      "size": [
+        360,
+        640
+      ],
+      "mode": "RGBA",
+      "mode_ok": true,
+      "size_ok": true,
+      "alpha_min": 180,
+      "alpha_max": 255,
+      "has_transparency": true
+    },
+    {
+      "path": "assets/bg/bg_heliostorm_mid.png",
+      "size": [
+        360,
+        640
+      ],
+      "mode": "RGBA",
+      "mode_ok": true,
+      "size_ok": true,
+      "alpha_min": 220,
+      "alpha_max": 255,
+      "has_transparency": true
+    },
+    {
+      "path": "assets/bg/bg_heliostorm_near.png",
+      "size": [
+        360,
+        640
+      ],
+      "mode": "RGBA",
+      "mode_ok": true,
+      "size_ok": true,
+      "alpha_min": 180,
+      "alpha_max": 255,
+      "has_transparency": true
+    },
+    {
+      "path": "assets/ui/button_9slice.png",
+      "size": [
+        200,
+        40
+      ],
+      "mode": "RGBA",
+      "mode_ok": true,
+      "size_ok": true,
+      "alpha_min": 0,
+      "alpha_max": 255,
+      "has_transparency": true
+    },
+    {
+      "path": "assets/ui/panel_9slice.png",
+      "size": [
+        320,
+        480
+      ],
+      "mode": "RGBA",
+      "mode_ok": true,
+      "size_ok": true,
+      "alpha_min": 0,
+      "alpha_max": 255,
+      "has_transparency": true
+    },
+    {
+      "path": "assets/ui/icon_wpn_blaster.png",
+      "size": [
+        32,
+        32
+      ],
+      "mode": "RGBA",
+      "mode_ok": true,
+      "size_ok": true,
+      "alpha_min": 0,
+      "alpha_max": 255,
+      "has_transparency": true
+    },
+    {
+      "path": "assets/ui/icon_wpn_spread.png",
+      "size": [
+        32,
+        32
+      ],
+      "mode": "RGBA",
+      "mode_ok": true,
+      "size_ok": true,
+      "alpha_min": 0,
+      "alpha_max": 255,
+      "has_transparency": true
+    },
+    {
+      "path": "assets/ui/icon_wpn_laser.png",
+      "size": [
+        32,
+        32
+      ],
+      "mode": "RGBA",
+      "mode_ok": true,
+      "size_ok": true,
+      "alpha_min": 0,
+      "alpha_max": 255,
+      "has_transparency": true
+    },
+    {
+      "path": "assets/ui/icon_wpn_missile.png",
+      "size": [
+        32,
+        32
+      ],
+      "mode": "RGBA",
+      "mode_ok": true,
+      "size_ok": true,
+      "alpha_min": 0,
+      "alpha_max": 255,
+      "has_transparency": true
+    },
+    {
+      "path": "assets/ui/icon_wpn_plasma.png",
+      "size": [
+        32,
+        32
+      ],
+      "mode": "RGBA",
+      "mode_ok": true,
+      "size_ok": true,
+      "alpha_min": 0,
+      "alpha_max": 255,
+      "has_transparency": true
+    },
+    {
+      "path": "assets/ui/icon_wpn_rail.png",
+      "size": [
+        32,
+        32
+      ],
+      "mode": "RGBA",
+      "mode_ok": true,
+      "size_ok": true,
+      "alpha_min": 0,
+      "alpha_max": 255,
+      "has_transparency": true
+    },
+    {
+      "path": "assets/ui/bar_hp_fill.png",
+      "size": [
+        120,
+        10
+      ],
+      "mode": "RGBA",
+      "mode_ok": true,
+      "size_ok": true,
+      "alpha_min": 255,
+      "alpha_max": 255,
+      "has_transparency": false
+    },
+    {
+      "path": "assets/ui/bar_armor_fill.png",
+      "size": [
+        120,
+        10
+      ],
+      "mode": "RGBA",
+      "mode_ok": true,
+      "size_ok": true,
+      "alpha_min": 255,
+      "alpha_max": 255,
+      "has_transparency": false
+    },
+    {
+      "path": "assets/ui/bar_bg.png",
+      "size": [
+        120,
+        10
+      ],
+      "mode": "RGBA",
+      "mode_ok": true,
+      "size_ok": true,
+      "alpha_min": 255,
+      "alpha_max": 255,
+      "has_transparency": false
+    },
+    {
+      "path": "assets/fx/muzzle.png",
+      "size": [
+        16,
+        16
+      ],
+      "mode": "RGBA",
+      "mode_ok": true,
+      "size_ok": true,
+      "alpha_min": 0,
+      "alpha_max": 255,
+      "has_transparency": true
+    },
+    {
+      "path": "assets/fx/explosion_small.png",
+      "size": [
+        192,
+        32
+      ],
+      "mode": "RGBA",
+      "mode_ok": true,
+      "size_ok": true,
+      "alpha_min": 0,
+      "alpha_max": 255,
+      "has_transparency": true
+    },
+    {
+      "path": "assets/fx/explosion_large.png",
+      "size": [
+        512,
+        64
+      ],
+      "mode": "RGBA",
+      "mode_ok": true,
+      "size_ok": true,
+      "alpha_min": 0,
+      "alpha_max": 255,
+      "has_transparency": true
+    }
+  ],
+  "count": 104
+}

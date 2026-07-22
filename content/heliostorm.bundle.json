@@ -2,8 +2,8 @@
   "format": "loreset/bundle-v1",
   "project": "heliostorm",
   "version": 1,
-  "generated_at": "2026-07-17T17:08:09+00:00",
-  "checksum": "sha256:d0ef56a563ef118cb71801032ef424f41f9d1ed9fc7cdc42255646ec9c30dd5c",
+  "generated_at": "2026-07-22T12:48:39+00:00",
+  "checksum": "sha256:0857adff7af3020f4d5b8129e4deb910dd67803650fb6d2873e25986d4d7ba41",
   "schemas": {
     "config": {
       "version": 1,
@@ -964,6 +964,66 @@
           "text": {
             "en": "Press Fire",
             "ru": "Нажмите Огонь"
+          }
+        }
+      },
+      {
+        "id": "9549e919-0626-5b3d-94dc-75a1a9878d5d",
+        "data": {
+          "code": "ui_settings",
+          "text": {
+            "en": "Settings",
+            "ru": "Настройки"
+          }
+        }
+      },
+      {
+        "id": "8d66cbd2-80a0-5e17-ab4a-fa18aefe901c",
+        "data": {
+          "code": "ui_language",
+          "text": {
+            "en": "Language",
+            "ru": "Язык"
+          }
+        }
+      },
+      {
+        "id": "b2d55875-c4a4-5507-afc7-d85a7f5518cd",
+        "data": {
+          "code": "ui_music",
+          "text": {
+            "en": "Music",
+            "ru": "Музыка"
+          }
+        }
+      },
+      {
+        "id": "28885a78-2099-5f4b-926b-9e0d5c2e2d41",
+        "data": {
+          "code": "ui_sound",
+          "text": {
+            "en": "Sound",
+            "ru": "Звук"
+          }
+        }
+      },
+      {
+        "id": "2644bb7b-9510-5e24-b716-adaa6575e4f4",
+        "data": {
+          "code": "ui_close",
+          "text": {
+            "en": "Close",
+            "ru": "Закрыть"
+          }
+        }
+      },
+      {
+        "id": "8eac85a7-3263-5fdb-bd07-20e4b4151071",
+        "data": {
+          "code": "ui_tagline",
+          "text": {
+            "en": "Kuiper Belt, 2287. Break the blockade.",
+            "ru": "Пояс Кайпера, 2287. Прорви блокаду."
           }
         }
       }
@@ -4343,6 +4403,30 @@
     "ui_strings.d8a5faaf-433e-5832-b976-1c3a080c5f77.text": {
       "en": "Press Fire",
       "ru": "Нажмите Огонь"
+    },
+    "ui_strings.9549e919-0626-5b3d-94dc-75a1a9878d5d.text": {
+      "en": "Settings",
+      "ru": "Настройки"
+    },
+    "ui_strings.8d66cbd2-80a0-5e17-ab4a-fa18aefe901c.text": {
+      "en": "Language",
+      "ru": "Язык"
+    },
+    "ui_strings.b2d55875-c4a4-5507-afc7-d85a7f5518cd.text": {
+      "en": "Music",
+      "ru": "Музыка"
+    },
+    "ui_strings.28885a78-2099-5f4b-926b-9e0d5c2e2d41.text": {
+      "en": "Sound",
+      "ru": "Звук"
+    },
+    "ui_strings.2644bb7b-9510-5e24-b716-adaa6575e4f4.text": {
+      "en": "Close",
+      "ru": "Закрыть"
+    },
+    "ui_strings.8eac85a7-3263-5fdb-bd07-20e4b4151071.text": {
+      "en": "Kuiper Belt, 2287. Break the blockade.",
+      "ru": "Пояс Кайпера, 2287. Прорви блокаду."
     },
     "projectiles.c3c07f86-40c2-5e15-a812-4e580cf4f976.title": {
       "en": "Blaster Bolt",

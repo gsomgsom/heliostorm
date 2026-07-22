@@ -413,6 +413,12 @@ UI = {
     "ui_weapon": ("Weapon", "Оружие"),
     "ui_boss": ("Boss", "Босс"),
     "ui_press_fire": ("Press Fire", "Нажмите Огонь"),
+    "ui_settings": ("Settings", "Настройки"),
+    "ui_language": ("Language", "Язык"),
+    "ui_music": ("Music", "Музыка"),
+    "ui_sound": ("Sound", "Звук"),
+    "ui_close": ("Close", "Закрыть"),
+    "ui_tagline": ("Kuiper Belt, 2287. Break the blockade.", "Пояс Кайпера, 2287. Прорви блокаду."),
 }
 for code, (en, ru) in UI.items():
     add("ui_strings", code, {"text": i18n(en, ru)})

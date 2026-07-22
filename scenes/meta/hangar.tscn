@@ -34,7 +34,7 @@ layout_mode = 2
 
 [node name="Title" type="Label" parent="Root/Header"]
 layout_mode = 2
-theme_override_font_sizes/font_size = 28
+theme_override_font_sizes/font_size = 42
 text = "Hangar"
 
 [node name="ScoreLabel" type="Label" parent="Root/Header"]
@@ -51,6 +51,7 @@ size_flags_vertical = 3
 
 [node name="Upgrades" type="ScrollContainer" parent="Root/Tabs"]
 layout_mode = 2
+horizontal_scroll_mode = 0
 
 [node name="List" type="VBoxContainer" parent="Root/Tabs/Upgrades"]
 layout_mode = 2
@@ -59,6 +60,7 @@ theme_override_constants/separation = 6
 
 [node name="Ammo" type="ScrollContainer" parent="Root/Tabs"]
 layout_mode = 2
+horizontal_scroll_mode = 0
 
 [node name="List" type="VBoxContainer" parent="Root/Tabs/Ammo"]
 layout_mode = 2

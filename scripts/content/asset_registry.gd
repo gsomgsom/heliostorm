@@ -1,9 +1,19 @@
 extends Node
 ## Resolves art/audio paths; falls back to runtime primitives.
 
+## Built once in _ready; also assignable to Control roots that sit under
+## CanvasLayer/Node2D (window theme does not propagate there reliably).
+var ui_theme: Theme
+
 
 func _ready() -> void:
 	_apply_ui_theme()
+
+
+## Apply the game theme to a Control subtree (e.g. HUD roots on game_level).
+func apply_theme(control: Control) -> void:
+	if control and ui_theme:
+		control.theme = ui_theme
 
 
 ## Window-wide theme: UI font + 9-slice button/panel from assets (TZ U1-U3).
@@ -14,7 +24,14 @@ func _apply_ui_theme() -> void:
 		font = load("res://assets/fonts/ui.ttf") as Font
 	if font:
 		theme.default_font = font
-		theme.default_font_size = 16
+		theme.default_font_size = 24
+	# 5 px breathing room around every Label's text.
+	var label_sb := StyleBoxEmpty.new()
+	label_sb.content_margin_left = 5
+	label_sb.content_margin_right = 5
+	label_sb.content_margin_top = 5
+	label_sb.content_margin_bottom = 5
+	theme.set_stylebox("normal", "Label", label_sb)
 	var btn_tex := load_texture("ui", "button_9slice")
 	if btn_tex:
 		var states := {
@@ -31,10 +48,11 @@ func _apply_ui_theme() -> void:
 			sb.texture_margin_right = 12
 			sb.texture_margin_top = 12
 			sb.texture_margin_bottom = 12
-			sb.content_margin_left = 16
-			sb.content_margin_right = 16
-			sb.content_margin_top = 6
-			sb.content_margin_bottom = 6
+			# 9-slice border art is 12 px; keep text ~5 px clear of it.
+			sb.content_margin_left = 21
+			sb.content_margin_right = 21
+			sb.content_margin_top = 11
+			sb.content_margin_bottom = 11
 			sb.modulate_color = states[state]
 			theme.set_stylebox(state, "Button", sb)
 	var panel_tex := load_texture("ui", "panel_9slice")
@@ -46,11 +64,12 @@ func _apply_ui_theme() -> void:
 			sbp.texture_margin_right = 24
 			sbp.texture_margin_top = 24
 			sbp.texture_margin_bottom = 24
-			sbp.content_margin_left = 12
-			sbp.content_margin_right = 12
-			sbp.content_margin_top = 12
-			sbp.content_margin_bottom = 12
+			sbp.content_margin_left = 17
+			sbp.content_margin_right = 17
+			sbp.content_margin_top = 17
+			sbp.content_margin_bottom = 17
 			theme.set_stylebox("panel", cls, sbp)
+	ui_theme = theme
 	get_window().theme = theme
 
 

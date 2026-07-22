@@ -1,0 +1,1419 @@
+{
+  "written": [
+    {
+      "out": "ships/player_spark.png",
+      "size": [
+        48,
+        48
+      ],
+      "corners_alpha": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "transparent_corners": true
+    },
+    {
+      "out": "ships/player_spark_thrust.png",
+      "size": [
+        96,
+        64
+      ],
+      "corners_alpha": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "transparent_corners": true
+    },
+    {
+      "out": "enemies/enm_drone.png",
+      "size": [
+        32,
+        32
+      ],
+      "corners_alpha": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "transparent_corners": true
+    },
+    {
+      "out": "enemies/enm_scout.png",
+      "size": [
+        32,
+        32
+      ],
+      "corners_alpha": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "transparent_corners": true
+    },
+    {
+      "out": "enemies/enm_bomber.png",
+      "size": [
+        40,
+        40
+      ],
+      "corners_alpha": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "transparent_corners": true
+    },
+    {
+      "out": "enemies/enm_bomb.png",
+      "size": [
+        24,
+        24
+      ],
+      "corners_alpha": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "transparent_corners": true
+    },
+    {
+      "out": "enemies/enm_rammer.png",
+      "size": [
+        40,
+        48
+      ],
+      "corners_alpha": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "transparent_corners": true
+    },
+    {
+      "out": "enemies/enm_turret.png",
+      "size": [
+        48,
+        48
+      ],
+      "corners_alpha": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "transparent_corners": true
+    },
+    {
+      "out": "enemies/enm_sniper.png",
+      "size": [
+        36,
+        36
+      ],
+      "corners_alpha": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "transparent_corners": true
+    },
+    {
+      "out": "enemies/enm_shielded.png",
+      "size": [
+        48,
+        48
+      ],
+      "corners_alpha": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "transparent_corners": true
+    },
+    {
+      "out": "enemies/enm_swarmling.png",
+      "size": [
+        20,
+        20
+      ],
+      "corners_alpha": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "transparent_corners": true
+    },
+    {
+      "out": "enemies/enm_elite.png",
+      "size": [
+        56,
+        56
+      ],
+      "corners_alpha": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "transparent_corners": true
+    },
+    {
+      "out": "bosses/boss_sentry.png",
+      "size": [
+        128,
+        128
+      ],
+      "corners_alpha": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "transparent_corners": true
+    },
+    {
+      "out": "bosses/boss_forge.png",
+      "size": [
+        128,
+        128
+      ],
+      "corners_alpha": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "transparent_corners": true
+    },
+    {
+      "out": "bosses/boss_mirror.png",
+      "size": [
+        128,
+        128
+      ],
+      "corners_alpha": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "transparent_corners": true
+    },
+    {
+      "out": "bosses/boss_harvester.png",
+      "size": [
+        128,
+        128
+      ],
+      "corners_alpha": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "transparent_corners": true
+    },
+    {
+      "out": "bosses/boss_bastion.png",
+      "size": [
+        128,
+        128
+      ],
+      "corners_alpha": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "transparent_corners": true
+    },
+    {
+      "out": "bosses/boss_helioprime.png",
+      "size": [
+        128,
+        128
+      ],
+      "corners_alpha": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "transparent_corners": true
+    },
+    {
+      "out": "bosses/part_sentry_gun_l.png",
+      "size": [
+        48,
+        48
+      ],
+      "corners_alpha": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "transparent_corners": true
+    },
+    {
+      "out": "bosses/part_sentry_gun_r.png",
+      "size": [
+        48,
+        48
+      ],
+      "corners_alpha": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "transparent_corners": true
+    },
+    {
+      "out": "bosses/part_forge_vent_a.png",
+      "size": [
+        48,
+        48
+      ],
+      "corners_alpha": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "transparent_corners": true
+    },
+    {
+      "out": "bosses/part_forge_vent_b.png",
+      "size": [
+        48,
+        48
+      ],
+      "corners_alpha": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "transparent_corners": true
+    },
+    {
+      "out": "bosses/part_forge_vent_c.png",
+      "size": [
+        48,
+        48
+      ],
+      "corners_alpha": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "transparent_corners": true
+    },
+    {
+      "out": "bosses/part_mirror_panel_l.png",
+      "size": [
+        48,
+        48
+      ],
+      "corners_alpha": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "transparent_corners": true
+    },
+    {
+      "out": "bosses/part_mirror_panel_r.png",
+      "size": [
+        48,
+        48
+      ],
+      "corners_alpha": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "transparent_corners": true
+    },
+    {
+      "out": "bosses/part_harvest_arm_l.png",
+      "size": [
+        48,
+        48
+      ],
+      "corners_alpha": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "transparent_corners": true
+    },
+    {
+      "out": "bosses/part_harvest_arm_r.png",
+      "size": [
+        48,
+        48
+      ],
+      "corners_alpha": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "transparent_corners": true
+    },
+    {
+      "out": "bosses/part_harvest_claw.png",
+      "size": [
+        48,
+        48
+      ],
+      "corners_alpha": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "transparent_corners": true
+    },
+    {
+      "out": "bosses/part_bastion_shield_a.png",
+      "size": [
+        48,
+        48
+      ],
+      "corners_alpha": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "transparent_corners": true
+    },
+    {
+      "out": "bosses/part_bastion_shield_b.png",
+      "size": [
+        48,
+        48
+      ],
+      "corners_alpha": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "transparent_corners": true
+    },
+    {
+      "out": "bosses/part_prime_wing_l.png",
+      "size": [
+        48,
+        48
+      ],
+      "corners_alpha": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "transparent_corners": true
+    },
+    {
+      "out": "bosses/part_prime_wing_r.png",
+      "size": [
+        48,
+        48
+      ],
+      "corners_alpha": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "transparent_corners": true
+    },
+    {
+      "out": "bosses/part_prime_cannon.png",
+      "size": [
+        48,
+        48
+      ],
+      "corners_alpha": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "transparent_corners": true
+    },
+    {
+      "out": "bosses/part_prime_core_shell.png",
+      "size": [
+        48,
+        48
+      ],
+      "corners_alpha": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "transparent_corners": true
+    },
+    {
+      "out": "bosses/core_open.png",
+      "size": [
+        40,
+        40
+      ],
+      "corners_alpha": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "transparent_corners": true
+    },
+    {
+      "out": "projectiles/prj_blaster.png",
+      "size": [
+        8,
+        16
+      ],
+      "corners_alpha": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "transparent_corners": true
+    },
+    {
+      "out": "projectiles/prj_spread.png",
+      "size": [
+        8,
+        16
+      ],
+      "corners_alpha": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "transparent_corners": true
+    },
+    {
+      "out": "projectiles/prj_laser.png",
+      "size": [
+        8,
+        16
+      ],
+      "corners_alpha": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "transparent_corners": true
+    },
+    {
+      "out": "projectiles/prj_missile.png",
+      "size": [
+        16,
+        32
+      ],
+      "corners_alpha": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "transparent_corners": true
+    },
+    {
+      "out": "projectiles/prj_plasma.png",
+      "size": [
+        16,
+        32
+      ],
+      "corners_alpha": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "transparent_corners": true
+    },
+    {
+      "out": "projectiles/prj_rail.png",
+      "size": [
+        8,
+        16
+      ],
+      "corners_alpha": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "transparent_corners": true
+    },
+    {
+      "out": "projectiles/prj_enemy_bolt.png",
+      "size": [
+        8,
+        8
+      ],
+      "corners_alpha": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "transparent_corners": true
+    },
+    {
+      "out": "projectiles/prj_enemy_fan.png",
+      "size": [
+        8,
+        8
+      ],
+      "corners_alpha": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "transparent_corners": true
+    },
+    {
+      "out": "projectiles/prj_enemy_sniper.png",
+      "size": [
+        8,
+        8
+      ],
+      "corners_alpha": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "transparent_corners": true
+    },
+    {
+      "out": "projectiles/prj_bomb_drop.png",
+      "size": [
+        16,
+        16
+      ],
+      "corners_alpha": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "transparent_corners": true
+    },
+    {
+      "out": "pickups/pck_heal.png",
+      "size": [
+        24,
+        24
+      ],
+      "corners_alpha": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "transparent_corners": true
+    },
+    {
+      "out": "pickups/pck_armor.png",
+      "size": [
+        24,
+        24
+      ],
+      "corners_alpha": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "transparent_corners": true
+    },
+    {
+      "out": "pickups/pck_invuln.png",
+      "size": [
+        24,
+        24
+      ],
+      "corners_alpha": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "transparent_corners": true
+    },
+    {
+      "out": "pickups/pck_score.png",
+      "size": [
+        24,
+        24
+      ],
+      "corners_alpha": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "transparent_corners": true
+    },
+    {
+      "out": "pickups/pck_multishot.png",
+      "size": [
+        24,
+        24
+      ],
+      "corners_alpha": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "transparent_corners": true
+    },
+    {
+      "out": "pickups/pck_weapon_spread.png",
+      "size": [
+        24,
+        24
+      ],
+      "corners_alpha": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "transparent_corners": true
+    },
+    {
+      "out": "pickups/pck_weapon_laser.png",
+      "size": [
+        24,
+        24
+      ],
+      "corners_alpha": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "transparent_corners": true
+    },
+    {
+      "out": "pickups/pck_weapon_missile.png",
+      "size": [
+        24,
+        24
+      ],
+      "corners_alpha": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "transparent_corners": true
+    },
+    {
+      "out": "ui/icon_wpn_blaster.png",
+      "size": [
+        32,
+        32
+      ],
+      "corners_alpha": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "transparent_corners": true
+    },
+    {
+      "out": "ui/icon_wpn_spread.png",
+      "size": [
+        32,
+        32
+      ],
+      "corners_alpha": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "transparent_corners": true
+    },
+    {
+      "out": "ui/icon_wpn_laser.png",
+      "size": [
+        32,
+        32
+      ],
+      "corners_alpha": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "transparent_corners": true
+    },
+    {
+      "out": "ui/icon_wpn_missile.png",
+      "size": [
+        32,
+        32
+      ],
+      "corners_alpha": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "transparent_corners": true
+    },
+    {
+      "out": "ui/icon_wpn_plasma.png",
+      "size": [
+        32,
+        32
+      ],
+      "corners_alpha": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "transparent_corners": true
+    },
+    {
+      "out": "ui/icon_wpn_rail.png",
+      "size": [
+        32,
+        32
+      ],
+      "corners_alpha": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "transparent_corners": true
+    },
+    {
+      "out": "fx/muzzle.png",
+      "size": [
+        16,
+        16
+      ],
+      "corners_alpha": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "transparent_corners": true
+    },
+    {
+      "out": "fx/player_shield.png",
+      "size": [
+        64,
+        64
+      ],
+      "corners_alpha": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "transparent_corners": true
+    },
+    {
+      "out": "ui/button_9slice.png",
+      "size": [
+        200,
+        40
+      ],
+      "corners_alpha": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "transparent_corners": true
+    },
+    {
+      "out": "ui/panel_9slice.png",
+      "size": [
+        320,
+        480
+      ],
+      "corners_alpha": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "transparent_corners": true
+    },
+    {
+      "out": "fx/explosion_small.png",
+      "size": [
+        192,
+        32
+      ],
+      "corners_alpha": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "transparent_corners": true
+    },
+    {
+      "out": "fx/explosion_large.png",
+      "size": [
+        512,
+        64
+      ],
+      "corners_alpha": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "transparent_corners": true
+    },
+    {
+      "out": "bg/bg_debris_far.png",
+      "size": [
+        360,
+        640
+      ],
+      "corners_alpha": [
+        255,
+        255,
+        255,
+        255
+      ],
+      "transparent_corners": false
+    },
+    {
+      "out": "bg/bg_patrol_far.png",
+      "size": [
+        360,
+        640
+      ],
+      "corners_alpha": [
+        255,
+        255,
+        255,
+        255
+      ],
+      "transparent_corners": false
+    },
+    {
+      "out": "bg/bg_mines_far.png",
+      "size": [
+        360,
+        640
+      ],
+      "corners_alpha": [
+        255,
+        255,
+        255,
+        255
+      ],
+      "transparent_corners": false
+    },
+    {
+      "out": "bg/bg_forge_far.png",
+      "size": [
+        360,
+        640
+      ],
+      "corners_alpha": [
+        255,
+        255,
+        255,
+        255
+      ],
+      "transparent_corners": false
+    },
+    {
+      "out": "bg/bg_swarm_far.png",
+      "size": [
+        360,
+        640
+      ],
+      "corners_alpha": [
+        255,
+        255,
+        255,
+        255
+      ],
+      "transparent_corners": false
+    },
+    {
+      "out": "bg/bg_mirror_far.png",
+      "size": [
+        360,
+        640
+      ],
+      "corners_alpha": [
+        255,
+        255,
+        255,
+        255
+      ],
+      "transparent_corners": false
+    },
+    {
+      "out": "bg/bg_silence_far.png",
+      "size": [
+        360,
+        640
+      ],
+      "corners_alpha": [
+        255,
+        255,
+        255,
+        255
+      ],
+      "transparent_corners": false
+    },
+    {
+      "out": "bg/bg_harvester_far.png",
+      "size": [
+        360,
+        640
+      ],
+      "corners_alpha": [
+        255,
+        255,
+        255,
+        255
+      ],
+      "transparent_corners": false
+    },
+    {
+      "out": "bg/bg_gauntlet_far.png",
+      "size": [
+        360,
+        640
+      ],
+      "corners_alpha": [
+        255,
+        255,
+        255,
+        255
+      ],
+      "transparent_corners": false
+    },
+    {
+      "out": "bg/bg_bastion_far.png",
+      "size": [
+        360,
+        640
+      ],
+      "corners_alpha": [
+        255,
+        255,
+        255,
+        255
+      ],
+      "transparent_corners": false
+    },
+    {
+      "out": "bg/bg_descent_far.png",
+      "size": [
+        360,
+        640
+      ],
+      "corners_alpha": [
+        255,
+        255,
+        255,
+        255
+      ],
+      "transparent_corners": false
+    },
+    {
+      "out": "bg/bg_heliostorm_far.png",
+      "size": [
+        360,
+        640
+      ],
+      "corners_alpha": [
+        255,
+        255,
+        255,
+        255
+      ],
+      "transparent_corners": false
+    },
+    {
+      "out": "bg/bg_debris_mid.png",
+      "size": [
+        360,
+        640
+      ],
+      "corners_alpha": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "transparent_corners": true
+    },
+    {
+      "out": "bg/bg_patrol_mid.png",
+      "size": [
+        360,
+        640
+      ],
+      "corners_alpha": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "transparent_corners": true
+    },
+    {
+      "out": "bg/bg_mines_mid.png",
+      "size": [
+        360,
+        640
+      ],
+      "corners_alpha": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "transparent_corners": true
+    },
+    {
+      "out": "bg/bg_forge_mid.png",
+      "size": [
+        360,
+        640
+      ],
+      "corners_alpha": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "transparent_corners": true
+    },
+    {
+      "out": "bg/bg_swarm_mid.png",
+      "size": [
+        360,
+        640
+      ],
+      "corners_alpha": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "transparent_corners": true
+    },
+    {
+      "out": "bg/bg_mirror_mid.png",
+      "size": [
+        360,
+        640
+      ],
+      "corners_alpha": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "transparent_corners": true
+    },
+    {
+      "out": "bg/bg_silence_mid.png",
+      "size": [
+        360,
+        640
+      ],
+      "corners_alpha": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "transparent_corners": true
+    },
+    {
+      "out": "bg/bg_harvester_mid.png",
+      "size": [
+        360,
+        640
+      ],
+      "corners_alpha": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "transparent_corners": true
+    },
+    {
+      "out": "bg/bg_gauntlet_mid.png",
+      "size": [
+        360,
+        640
+      ],
+      "corners_alpha": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "transparent_corners": true
+    },
+    {
+      "out": "bg/bg_bastion_mid.png",
+      "size": [
+        360,
+        640
+      ],
+      "corners_alpha": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "transparent_corners": true
+    },
+    {
+      "out": "bg/bg_descent_mid.png",
+      "size": [
+        360,
+        640
+      ],
+      "corners_alpha": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "transparent_corners": true
+    },
+    {
+      "out": "bg/bg_heliostorm_mid.png",
+      "size": [
+        360,
+        640
+      ],
+      "corners_alpha": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "transparent_corners": true
+    },
+    {
+      "out": "bg/bg_debris_near.png",
+      "size": [
+        360,
+        640
+      ],
+      "corners_alpha": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "transparent_corners": true
+    },
+    {
+      "out": "bg/bg_patrol_near.png",
+      "size": [
+        360,
+        640
+      ],
+      "corners_alpha": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "transparent_corners": true
+    },
+    {
+      "out": "bg/bg_mines_near.png",
+      "size": [
+        360,
+        640
+      ],
+      "corners_alpha": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "transparent_corners": true
+    },
+    {
+      "out": "bg/bg_forge_near.png",
+      "size": [
+        360,
+        640
+      ],
+      "corners_alpha": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "transparent_corners": true
+    },
+    {
+      "out": "bg/bg_swarm_near.png",
+      "size": [
+        360,
+        640
+      ],
+      "corners_alpha": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "transparent_corners": true
+    },
+    {
+      "out": "bg/bg_mirror_near.png",
+      "size": [
+        360,
+        640
+      ],
+      "corners_alpha": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "transparent_corners": true
+    },
+    {
+      "out": "bg/bg_silence_near.png",
+      "size": [
+        360,
+        640
+      ],
+      "corners_alpha": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "transparent_corners": true
+    },
+    {
+      "out": "bg/bg_harvester_near.png",
+      "size": [
+        360,
+        640
+      ],
+      "corners_alpha": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "transparent_corners": true
+    },
+    {
+      "out": "bg/bg_gauntlet_near.png",
+      "size": [
+        360,
+        640
+      ],
+      "corners_alpha": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "transparent_corners": true
+    },
+    {
+      "out": "bg/bg_bastion_near.png",
+      "size": [
+        360,
+        640
+      ],
+      "corners_alpha": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "transparent_corners": true
+    },
+    {
+      "out": "bg/bg_descent_near.png",
+      "size": [
+        360,
+        640
+      ],
+      "corners_alpha": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "transparent_corners": true
+    },
+    {
+      "out": "bg/bg_heliostorm_near.png",
+      "size": [
+        360,
+        640
+      ],
+      "corners_alpha": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "transparent_corners": true
+    }
+  ],
+  "fails": []
+}

@@ -31,7 +31,8 @@ func _apply_config_defaults() -> void:
 	var cfg := ContentDB.get_config()
 	if cfg.is_empty():
 		return
-	locale = str(cfg.get("locale_default", "ru"))
+	# Locale is owned by user Settings (system language, en fallback).
+	locale = Settings.locale
 	if not run_active:
 		reset_run()
 
@@ -210,7 +211,6 @@ func save_game() -> void:
 		"upgrade_levels": upgrade_levels,
 		"unlocked_weapons": unlocked_weapons,
 		"current_weapon": current_weapon,
-		"locale": locale,
 		"run_active": run_active,
 		"bundle_version": ContentDB.version,
 	}
@@ -236,7 +236,6 @@ func load_game() -> bool:
 	upgrade_levels = data.get("upgrade_levels", {})
 	unlocked_weapons = data.get("unlocked_weapons", {})
 	current_weapon = str(data.get("current_weapon", "wpn_blaster"))
-	locale = str(data.get("locale", locale))
 	run_active = bool(data.get("run_active", true))
 	return true
 
