@@ -14,7 +14,7 @@ config/name="Heliostorm"
 config/description="Vertical arcade space shooter driven by Loreset LSL bundle."
 run/main_scene="res://scenes/ui/main_menu.tscn"
 config/features=PackedStringArray("4.6", "Forward Plus")
-config/icon="res://assets/placeholders/icon.svg"
+config/icon="res://icon.png"
 
 [autoload]
 

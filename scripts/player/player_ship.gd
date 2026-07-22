@@ -57,6 +57,31 @@ func _build_visual() -> void:
 	# so the pivot pixel lands on the node origin.
 	var idle_tex := AssetRegistry.load_texture("ships", "player_spark")
 	var thrust_tex := AssetRegistry.load_texture("ships", "player_spark_thrust")
+	if thrust_tex != null:
+		# The hull in the thrust atlas is drawn slightly bigger/lower than the
+		# idle sprite, so swapping whole sprites makes the ship "jump".
+		# Instead the hull is always the idle sprite and only the exhaust
+		# flame (bottom 12 px of each 48x64 atlas frame) is drawn behind it.
+		var flame_region := AtlasTexture.new()
+		flame_region.atlas = thrust_tex
+		flame_region.region = Rect2(0, 52, 48, 12)
+		var flame := Sprite2D.new()
+		flame.name = "ThrustFlame"
+		flame.texture = flame_region
+		flame.centered = true
+		# Idle hull bottom edge sits at y=+20 in node coords (pivot 24,28).
+		flame.position = Vector2(0, 20 + 6)
+		flame.show_behind_parent = true
+		flame.visible = false  # switched on while moving
+		add_child(flame)
+		# 2-frame flame animation @ 12 FPS (TZ A2).
+		var timer := Timer.new()
+		timer.wait_time = 1.0 / 12.0
+		timer.autostart = true
+		timer.timeout.connect(func():
+			flame_region.region.position.x = 48.0 - flame_region.region.position.x
+		)
+		add_child(timer)
 	if idle_tex != null:
 		var idle := Sprite2D.new()
 		idle.name = "ShipIdle"
@@ -64,34 +89,9 @@ func _build_visual() -> void:
 		idle.centered = true
 		idle.offset = Vector2(24, 24) - Vector2(24, 28)  # 48x48, pivot (24, 28)
 		add_child(idle)
-	if thrust_tex != null:
-		# 2-frame thrust atlas (96x64 -> frame 48x64) @ 12 FPS (TZ A2).
-		var spr := Sprite2D.new()
-		spr.name = "ShipSprite"
-		spr.texture = thrust_tex
-		spr.hframes = 2
-		spr.frame = 0
-		spr.centered = true
-		spr.offset = Vector2(24, 32) - Vector2(24, 28)
-		spr.visible = idle_tex == null  # switched on while moving
-		add_child(spr)
-		var timer := Timer.new()
-		timer.wait_time = 1.0 / 12.0
-		timer.autostart = true
-		timer.timeout.connect(func(): spr.frame = (spr.frame + 1) % 2)
-		add_child(timer)
-	if idle_tex == null and thrust_tex == null:
+	else:
 		var body := AssetRegistry.attach_sprite_or_ship(self, "ships", "player_spark", Vector2(48, 48), Color.html("#7EC8FF"))
 		body.position = Vector2(24, 24) - Vector2(24, 28)
-
-
-func _update_ship_visual(moving: bool) -> void:
-	var idle := get_node_or_null("ShipIdle") as Sprite2D
-	var thrust := get_node_or_null("ShipSprite") as Sprite2D
-	if idle == null or thrust == null:
-		return
-	thrust.visible = moving
-	idle.visible = not moving
 	# TZ A3: shield aura, visible while invulnerable.
 	var shield_tex := AssetRegistry.load_texture("fx", "player_shield")
 	if shield_tex != null:
@@ -102,6 +102,12 @@ func _update_ship_visual(moving: bool) -> void:
 		shield.visible = false
 		shield.z_index = 5
 		add_child(shield)
+
+
+func _update_ship_visual(moving: bool) -> void:
+	var flame := get_node_or_null("ThrustFlame") as Sprite2D
+	if flame != null:
+		flame.visible = moving
 
 
 func _unhandled_input(event: InputEvent) -> void:
