@@ -12,6 +12,9 @@ var waves: WaveDirector
 var boss: Boss
 var phase: Phase = Phase.WAVES
 var _paused: bool = false
+var _hp_bar: TextureProgressBar
+var _armor_bar: TextureProgressBar
+var _weapon_icon: TextureRect
 
 
 func _ready() -> void:
@@ -38,6 +41,7 @@ func _ready() -> void:
 		get_tree().change_scene_to_file("res://scenes/ui/victory.tscn")
 		return
 	waves.start_level(level, playfield)
+	_build_hud_extras()
 	_refresh_hud()
 	_setup_ui_labels()
 	pause_layer.visible = false
@@ -64,6 +68,11 @@ func _fit_playfield() -> void:
 func _build_background() -> void:
 	var level := GameState.level_data()
 	var tag := str(level.get("bg_tag", "bg_debris"))
+	var cfg := ContentDB.get_config()
+	var pw := float(cfg.get("playfield_width", 360))
+	var ph := float(cfg.get("playfield_height", 640))
+
+	# Fallback base color under everything (also shows if far texture is missing).
 	var colors := {
 		"bg_debris": Color(0.05, 0.07, 0.12),
 		"bg_patrol": Color(0.06, 0.05, 0.14),
@@ -79,25 +88,48 @@ func _build_background() -> void:
 		"bg_heliostorm": Color(0.12, 0.08, 0.02),
 	}
 	var base: Color = colors.get(tag, Color(0.05, 0.06, 0.1))
-	var cfg := ContentDB.get_config()
-	var pw := float(cfg.get("playfield_width", 360))
-	var ph := float(cfg.get("playfield_height", 640))
 	# Polygon2D (not ColorRect/Control) — Control children can paint over Node2D bullets.
-	var far := Polygon2D.new()
-	far.polygon = PackedVector2Array([
+	var flat := Polygon2D.new()
+	flat.polygon = PackedVector2Array([
 		Vector2(0, 0), Vector2(pw, 0), Vector2(pw, ph), Vector2(0, ph)
 	])
-	far.color = base
-	far.z_index = -20
-	playfield.add_child(far)
-	# star field placeholders
-	for i in range(40):
+	flat.color = base
+	flat.z_index = -40
+	playfield.add_child(flat)
+
+	# Static far backdrop from assets/bg/{tag}_far.png (360x640, opaque).
+	var far_tex := AssetRegistry.load_texture("bg", "%s_far" % tag)
+	if far_tex != null:
+		var far := Sprite2D.new()
+		far.texture = far_tex
+		far.centered = false
+		far.z_index = -30
+		playfield.add_child(far)
+
+	# Scrolling parallax overlays: two wrapped copies each (mid slow, near fast).
+	for layer in [["mid", 26.0, -20], ["near", 64.0, -10]]:
+		var tex := AssetRegistry.load_texture("bg", "%s_%s" % [tag, str(layer[0])])
+		if tex == null:
+			continue
+		for k in range(2):
+			var spr := Sprite2D.new()
+			spr.texture = tex
+			spr.centered = false
+			spr.z_index = int(layer[2])
+			spr.position = Vector2(0, -ph * k)
+			spr.set_meta("speed", float(layer[1]))
+			spr.set_meta("wrap_h", ph)
+			spr.add_to_group("parallax_bg")
+			playfield.add_child(spr)
+
+	# Extra star specks for motion depth (kept from placeholder version).
+	for i in range(24):
 		var star := Polygon2D.new()
 		var s := randf_range(1.0, 2.5)
 		star.polygon = PackedVector2Array([Vector2(0, 0), Vector2(s, 0), Vector2(s, s), Vector2(0, s)])
-		star.color = Color(1, 1, 1, randf_range(0.2, 0.7))
+		star.color = Color(1, 1, 1, randf_range(0.2, 0.6))
 		star.position = Vector2(randf() * pw, randf() * ph)
-		star.z_index = -10
+		star.z_index = -25
 		star.set_meta("speed", randf_range(20, 70))
 		star.add_to_group("parallax_stars")
 		playfield.add_child(star)
@@ -109,12 +141,17 @@ func _process(delta: float) -> void:
 		return
 	if _paused or get_tree().paused:
 		return
+	var ph := float(ContentDB.get_config().get("playfield_height", 640))
 	for star in get_tree().get_nodes_in_group("parallax_stars"):
 		star.position.y += float(star.get_meta("speed", 40)) * delta
-		var ph := float(ContentDB.get_config().get("playfield_height", 640))
 		if star.position.y > ph:
 			star.position.y = -2
 			star.position.x = randf() * float(ContentDB.get_config().get("playfield_width", 360))
+	for layer in get_tree().get_nodes_in_group("parallax_bg"):
+		layer.position.y += float(layer.get_meta("speed", 30)) * delta
+		var wrap_h := float(layer.get_meta("wrap_h", ph))
+		if layer.position.y >= wrap_h:
+			layer.position.y -= wrap_h * 2.0
 
 
 func _toggle_pause() -> void:
@@ -157,6 +194,8 @@ func _level_cleared() -> void:
 	var level := GameState.level_data()
 	GameState.add_score(int(level.get("clear_bonus_score", 0)))
 	GameState.save_game()
+	# Let the boss death explosions play out before pausing for the end screen.
+	await get_tree().create_timer(1.1).timeout
 	_show_end()
 	end_layer.get_node("Root/Title").text = ContentDB.ui("ui_level_clear")
 	end_layer.get_node("Root/Subtitle").text = ContentDB.tr_field(level.get("title", {}))
@@ -209,17 +248,51 @@ func _restart() -> void:
 	get_tree().change_scene_to_file("res://scenes/meta/hangar.tscn")
 
 
+func _build_hud_extras() -> void:
+	# HP / armor bars (assets/ui/bar_*.png) + current weapon icon (assets/ui/icon_wpn_*.png).
+	var root := hud.get_node("Root")
+	var bg_tex := AssetRegistry.load_texture("ui", "bar_bg")
+	var hp_tex := AssetRegistry.load_texture("ui", "bar_hp_fill")
+	var armor_tex := AssetRegistry.load_texture("ui", "bar_armor_fill")
+	if bg_tex and hp_tex:
+		_hp_bar = TextureProgressBar.new()
+		_hp_bar.texture_under = bg_tex
+		_hp_bar.texture_progress = hp_tex
+		_hp_bar.position = Vector2(120, 63)
+		root.add_child(_hp_bar)
+	if bg_tex and armor_tex:
+		_armor_bar = TextureProgressBar.new()
+		_armor_bar.texture_under = bg_tex
+		_armor_bar.texture_progress = armor_tex
+		_armor_bar.position = Vector2(120, 87)
+		root.add_child(_armor_bar)
+	_weapon_icon = TextureRect.new()
+	_weapon_icon.position = Vector2(12, 130)
+	_weapon_icon.custom_minimum_size = Vector2(32, 32)
+	_weapon_icon.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+	root.add_child(_weapon_icon)
+
+
 func _refresh_hud() -> void:
 	var root := hud.get_node("Root")
 	root.get_node("ScoreLabel").text = "%s: %d" % [ContentDB.ui("ui_score"), GameState.score]
 	root.get_node("LivesLabel").text = "%s: %d" % [ContentDB.ui("ui_lives"), GameState.lives]
 	root.get_node("HpLabel").text = "%s: %d" % [ContentDB.ui("ui_hp"), player.hp if player else GameState.hp]
 	root.get_node("ArmorLabel").text = "%s: %d" % [ContentDB.ui("ui_armor"), player.armor if player else GameState.armor]
+	var cfg := ContentDB.get_config()
+	if _hp_bar:
+		_hp_bar.max_value = float(cfg.get("max_hp", 5))
+		_hp_bar.value = float(player.hp if player else GameState.hp)
+	if _armor_bar:
+		_armor_bar.max_value = float(cfg.get("max_armor", 5))
+		_armor_bar.value = float(player.armor if player else GameState.armor)
 	var wcode := GameState.current_weapon
 	var wtitle := ContentDB.t("weapons", wcode)
 	var am := GameState.get_ammo(wcode)
 	var ammo_s := "∞" if am < 0 else str(am)
 	root.get_node("WeaponLabel").text = "%s: %s [%s]" % [ContentDB.ui("ui_weapon"), wtitle, ammo_s]
+	if _weapon_icon:
+		_weapon_icon.texture = AssetRegistry.load_texture("ui", "icon_%s" % wcode)
 
 
 func _setup_ui_labels() -> void:

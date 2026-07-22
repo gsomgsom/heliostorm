@@ -95,5 +95,8 @@ func apply_damage(amount: float) -> bool:
 		alive = false
 		GameState.add_score(int(data.get("score_reward", 0)))
 		destroyed.emit(self)
+		var playfield := get_tree().get_first_node_in_group("playfield") as Node2D
+		if playfield:
+			AssetRegistry.spawn_explosion(playfield, playfield.to_local(global_position), false)
 		queue_free()
 	return true

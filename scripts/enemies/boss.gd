@@ -48,8 +48,9 @@ func setup(boss_data: Dictionary) -> void:
 	shape.radius = float(data.get("hitbox_radius", 28))
 	cs.shape = shape
 	core_node.add_child(cs)
-	var core_poly := AssetRegistry.make_rect_poly(core_node, Vector2(40, 40), body_col)
-	core_poly.name = "CoreVisual"
+	# Core visual: core_open.png sprite (TZ B7); rect only as fallback.
+	var core_vis := AssetRegistry.attach_sprite_or_rect(core_node, "bosses", "core_open", Vector2(40, 40), body_col)
+	core_vis.name = "CoreVisual"
 	add_child(core_node)
 	core_node.collision_layer = 32
 	core_node.collision_mask = 0
@@ -117,8 +118,25 @@ func apply_core_damage(amount: float) -> bool:
 	if core_hp <= 0:
 		GameState.add_score(int(data.get("score_reward", 0)))
 		defeated.emit()
+		_death_explosions()
 		queue_free()
 	return true
+
+
+func _death_explosions() -> void:
+	var playfield := get_tree().get_first_node_in_group("playfield") as Node2D
+	if playfield == null:
+		return
+	var center: Vector2 = playfield.to_local(global_position)
+	AssetRegistry.spawn_explosion(playfield, center, true, 1.6)
+	for i in range(5):
+		var off := Vector2(randf_range(-56, 56), randf_range(-48, 48))
+		var big := i % 2 == 0
+		var delay := 0.08 + i * 0.09
+		get_tree().create_timer(delay).timeout.connect(func():
+			if is_instance_valid(playfield):
+				AssetRegistry.spawn_explosion(playfield, center + off, big)
+		)
 
 
 func _refresh_core_bar() -> void:

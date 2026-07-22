@@ -157,25 +157,9 @@ func _die() -> void:
 	GameState.add_score(int(data.get("score_reward", 0)))
 	_try_drop()
 	killed.emit(self)
-	_spawn_death_burst()
+	var big := float(data.get("hp", 1)) >= 5.0 or int(data.get("visual_w", 32)) >= 48
+	AssetRegistry.spawn_explosion(get_parent(), position, big)
 	queue_free()
-
-
-func _spawn_death_burst() -> void:
-	var burst := Polygon2D.new()
-	burst.polygon = PackedVector2Array([
-		Vector2(0, -16), Vector2(14, 0), Vector2(0, 16), Vector2(-14, 0),
-	])
-	burst.color = Color(1, 0.85, 0.3, 0.95)
-	burst.z_index = 120
-	burst.position = position
-	var parent_node := get_parent()
-	if parent_node:
-		parent_node.add_child(burst)
-		var tw := parent_node.create_tween()
-		tw.tween_property(burst, "scale", Vector2(2.2, 2.2), 0.15)
-		tw.parallel().tween_property(burst, "modulate:a", 0.0, 0.15)
-		tw.tween_callback(burst.queue_free)
 
 
 func _try_drop() -> void:

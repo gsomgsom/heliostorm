@@ -35,11 +35,63 @@ func _ready() -> void:
 	var circle := CircleShape2D.new()
 	circle.radius = r
 	cs.shape = circle
-	AssetRegistry.attach_sprite_or_ship(self, "ships", "player_spark", Vector2(48, 48), Color.html("#7EC8FF"))
+	_build_visual()
 	_weapon_codes = GameState.WEAPON_ORDER.duplicate()
 	position = Vector2(_play_w * 0.5, _play_h * 0.82)
 	collision_layer = 1
 	collision_mask = 0
+
+
+func _build_visual() -> void:
+	# TZ A1/A2: pivot (24, 28). Sprite offset = frame_size/2 - pivot,
+	# so the pivot pixel lands on the node origin.
+	var idle_tex := AssetRegistry.load_texture("ships", "player_spark")
+	var thrust_tex := AssetRegistry.load_texture("ships", "player_spark_thrust")
+	if idle_tex != null:
+		var idle := Sprite2D.new()
+		idle.name = "ShipIdle"
+		idle.texture = idle_tex
+		idle.centered = true
+		idle.offset = Vector2(24, 24) - Vector2(24, 28)  # 48x48, pivot (24, 28)
+		add_child(idle)
+	if thrust_tex != null:
+		# 2-frame thrust atlas (96x64 -> frame 48x64) @ 12 FPS (TZ A2).
+		var spr := Sprite2D.new()
+		spr.name = "ShipSprite"
+		spr.texture = thrust_tex
+		spr.hframes = 2
+		spr.frame = 0
+		spr.centered = true
+		spr.offset = Vector2(24, 32) - Vector2(24, 28)
+		spr.visible = idle_tex == null  # switched on while moving
+		add_child(spr)
+		var timer := Timer.new()
+		timer.wait_time = 1.0 / 12.0
+		timer.autostart = true
+		timer.timeout.connect(func(): spr.frame = (spr.frame + 1) % 2)
+		add_child(timer)
+	if idle_tex == null and thrust_tex == null:
+		var body := AssetRegistry.attach_sprite_or_ship(self, "ships", "player_spark", Vector2(48, 48), Color.html("#7EC8FF"))
+		body.position = Vector2(24, 24) - Vector2(24, 28)
+
+
+func _update_ship_visual(moving: bool) -> void:
+	var idle := get_node_or_null("ShipIdle") as Sprite2D
+	var thrust := get_node_or_null("ShipSprite") as Sprite2D
+	if idle == null or thrust == null:
+		return
+	thrust.visible = moving
+	idle.visible = not moving
+	# TZ A3: shield aura, visible while invulnerable.
+	var shield_tex := AssetRegistry.load_texture("fx", "player_shield")
+	if shield_tex != null:
+		var shield := Sprite2D.new()
+		shield.name = "ShieldAura"
+		shield.texture = shield_tex
+		shield.centered = true
+		shield.visible = false
+		shield.z_index = 5
+		add_child(shield)
 
 
 func _unhandled_input(event: InputEvent) -> void:
@@ -74,18 +126,26 @@ func _physics_process(delta: float) -> void:
 		GameState.multishot_timer -= delta
 		if GameState.multishot_timer <= 0.0:
 			GameState.multishot_bonus = 0
+	var shield := get_node_or_null("ShieldAura") as Sprite2D
 	if invuln_timer > 0.0:
 		invuln_timer -= delta
 		modulate.a = 0.35 if fmod(invuln_timer * 10.0, 1.0) < 0.5 else 1.0
+		if shield:
+			shield.visible = true
+			shield.rotation += delta * 1.5
 	else:
 		modulate.a = 1.0
+		if shield:
+			shield.visible = false
 
 	var cfg := ContentDB.get_config()
 	var speed := float(cfg.get("player_move_speed", 220))
 	var pointer_held := not _pointers.is_empty()
 
+	var moving := false
 	if pointer_held:
 		var target := _clamp_playfield(_viewport_to_playfield(_primary_pointer_pos()))
+		moving = position.distance_to(target) > 2.0
 		position = position.move_toward(target, speed * delta)
 		velocity = Vector2.ZERO
 	else:
@@ -95,8 +155,10 @@ func _physics_process(delta: float) -> void:
 		)
 		if dir.length() > 1.0:
 			dir = dir.normalized()
+		moving = dir != Vector2.ZERO
 		velocity = dir * speed
 		move_and_slide()
+	_update_ship_visual(moving)
 	position.x = clampf(position.x, 16.0, _play_w - 16.0)
 	position.y = clampf(position.y, 24.0, _play_h - 16.0)
 
@@ -183,7 +245,23 @@ func _try_fire() -> void:
 				ang += lerp(-spread * 0.5, spread * 0.5, float(i) / float(pcount - 1))
 			var dir := Vector2.UP.rotated(deg_to_rad(ang))
 			_spawn_projectile(prj, dir, dmg, area_bonus)
+	_flash_muzzle()
 	stats_changed.emit()
+
+
+func _flash_muzzle() -> void:
+	var tex := AssetRegistry.load_texture("fx", "muzzle")
+	if tex == null:
+		return
+	var flash := Sprite2D.new()
+	flash.texture = tex
+	flash.position = Vector2(0, -30)
+	flash.z_index = 6
+	add_child(flash)
+	get_tree().create_timer(0.06).timeout.connect(func():
+		if is_instance_valid(flash):
+			flash.queue_free()
+	)
 
 
 func _spawn_projectile(data: Dictionary, dir: Vector2, dmg: float, area_bonus: float) -> void:
@@ -232,6 +310,7 @@ func grant_invuln(sec: float) -> void:
 
 
 func _on_death() -> void:
+	AssetRegistry.spawn_explosion(get_parent(), position, true)
 	GameState.lives -= 1
 	if GameState.lives > 0:
 		var cfg := ContentDB.get_config()
