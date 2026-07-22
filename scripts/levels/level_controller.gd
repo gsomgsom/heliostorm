@@ -40,6 +40,7 @@ func _ready() -> void:
 	if level.is_empty():
 		get_tree().change_scene_to_file("res://scenes/ui/victory.tscn")
 		return
+	AudioManager.play_music(str(level.get("music_tag", "stage_a")))
 	waves.start_level(level, playfield)
 	_build_hud_extras()
 	_refresh_hud()
@@ -173,6 +174,7 @@ func _on_waves_cleared() -> void:
 		_level_cleared()
 		return
 	phase = Phase.BOSS
+	AudioManager.play_music("boss")
 	boss = Boss.new()
 	playfield.add_child(boss)
 	boss.setup(ContentDB.get_item("bosses", boss_code))
@@ -191,6 +193,7 @@ func _level_cleared() -> void:
 	if phase == Phase.CLEARED:
 		return
 	phase = Phase.CLEARED
+	AudioManager.stop_music()
 	var level := GameState.level_data()
 	GameState.add_score(int(level.get("clear_bonus_score", 0)))
 	GameState.save_game()
@@ -215,6 +218,7 @@ func _to_hangar_after_clear() -> void:
 
 func _on_player_died() -> void:
 	phase = Phase.FAILED
+	AudioManager.stop_music()
 	_show_end()
 	var can_cont := GameState.score >= int(ContentDB.get_config().get("continue_cost", 5000)) \
 		and GameState.continues_used < int(ContentDB.get_config().get("max_continues", 3))

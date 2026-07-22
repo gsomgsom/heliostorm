@@ -60,6 +60,7 @@ func spawn_explosion(parent: Node, local_pos: Vector2, large: bool = false, scal
 	if parent == null or not is_instance_valid(parent):
 		return
 	var code := "explosion_large" if large else "explosion_small"
+	AudioManager.play_sfx(code)
 	var frames := 8 if large else 6
 	var fps := 12.0 if large else 16.0
 	var tex := load_texture("fx", code)
@@ -113,12 +114,8 @@ func audio_path(kind: String, code: String, ext: String = "ogg") -> String:
 	return "res://assets/audio/%s/%s.%s" % [kind, code, ext]
 
 
-func play_sfx(player: Node, code: String) -> void:
-	# Placeholder: no-op if asset missing; reserved for future WAV/OGG.
-	var path_wav := audio_path("sfx", code, "wav")
-	var path_ogg := audio_path("sfx", code, "ogg")
-	if ResourceLoader.exists(path_wav) or ResourceLoader.exists(path_ogg):
-		pass
+func play_sfx(_player: Node, code: String) -> void:
+	AudioManager.play_sfx(code)
 
 
 func make_rect_poly(parent: Node, size: Vector2, color: Color, centered: bool = true) -> Polygon2D:

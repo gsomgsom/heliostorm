@@ -21,6 +21,7 @@ config/icon="res://assets/placeholders/icon.svg"
 ContentDB="*res://scripts/content/content_db.gd"
 GameState="*res://scripts/meta/game_state.gd"
 AssetRegistry="*res://scripts/content/asset_registry.gd"
+AudioManager="*res://scripts/meta/audio_manager.gd"
 
 [display]
 
@@ -111,4 +112,6 @@ weapon_6={
 [rendering]
 
 textures/canvas_textures/default_texture_filter=0
+renderer/rendering_method="gl_compatibility"
+renderer/rendering_method.mobile="gl_compatibility"
 environment/defaults/default_clear_color=Color(0.04, 0.05, 0.09, 1)

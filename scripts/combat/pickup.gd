@@ -57,6 +57,7 @@ func _collect(player: Node) -> void:
 	if _collected:
 		return
 	_collected = true
+	AudioManager.play_sfx("pickup")
 	_apply(player)
 	_show_pickup_banner()
 	if player.has_signal("stats_changed"):

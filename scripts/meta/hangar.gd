@@ -10,6 +10,7 @@ extends Control
 
 
 func _ready() -> void:
+	AudioManager.play_music("menu")
 	tab_container.set_tab_title(0, ContentDB.ui("ui_shop_upgrades"))
 	tab_container.set_tab_title(1, ContentDB.ui("ui_shop_ammo"))
 	launch_btn.text = ContentDB.ui("ui_start_level")
@@ -97,12 +98,14 @@ func _rebuild_ammo() -> void:
 
 func _buy_upgrade(code: String) -> void:
 	if GameState.buy_upgrade(code):
+		AudioManager.play_sfx("shop_buy")
 		GameState.save_game()
 		_refresh()
 
 
 func _buy_ammo(code: String) -> void:
 	if GameState.buy_ammo(code):
+		AudioManager.play_sfx("shop_buy")
 		GameState.save_game()
 		_refresh()
 

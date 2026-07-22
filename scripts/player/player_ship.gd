@@ -4,6 +4,16 @@ class_name PlayerShip
 signal died
 signal stats_changed
 
+## TZ_sfx.md §4.1: plasma maps to the blaster sound, rail to the laser one.
+const SHOT_SFX := {
+	"wpn_blaster": "shot_blaster",
+	"wpn_spread": "shot_spread",
+	"wpn_laser": "shot_laser",
+	"wpn_missile": "shot_missile",
+	"wpn_plasma": "shot_blaster",
+	"wpn_rail": "shot_laser",
+}
+
 var max_hp: int = 5
 var hp: int = 5
 var armor: int = 0
@@ -245,6 +255,7 @@ func _try_fire() -> void:
 				ang += lerp(-spread * 0.5, spread * 0.5, float(i) / float(pcount - 1))
 			var dir := Vector2.UP.rotated(deg_to_rad(ang))
 			_spawn_projectile(prj, dir, dmg, area_bonus)
+	AudioManager.play_sfx(SHOT_SFX.get(wcode, "shot_blaster"))
 	_flash_muzzle()
 	stats_changed.emit()
 
@@ -284,6 +295,7 @@ func apply_damage(amount: float) -> void:
 	if dmg > 0:
 		hp -= dmg
 		GameState.hp = hp
+	AudioManager.play_sfx("hit_player")
 	invuln_timer = 0.6
 	stats_changed.emit()
 	if hp <= 0:

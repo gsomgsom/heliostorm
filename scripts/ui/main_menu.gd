@@ -4,6 +4,7 @@ var _wired: bool = false
 
 
 func _ready() -> void:
+	AudioManager.play_music("menu")
 	_refresh_labels()
 	if not _wired:
 		$VBox/NewGameButton.pressed.connect(_new_game)

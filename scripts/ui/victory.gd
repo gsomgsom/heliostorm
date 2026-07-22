@@ -2,6 +2,7 @@ extends Control
 
 
 func _ready() -> void:
+	AudioManager.play_music("victory")
 	$VBox/Title.text = ContentDB.ui("ui_victory")
 	$VBox/Score.text = "%s: %d" % [ContentDB.ui("ui_score"), GameState.score]
 	$VBox/MenuButton.text = ContentDB.ui("ui_new_game")
