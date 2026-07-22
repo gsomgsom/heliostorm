@@ -28,7 +28,17 @@ Smoke-тест (headless):
 godot --headless --path . --scene res://tools/smoke_test.tscn
 ```
 
-Импорт в Loreset: `POST /v1/projects/{id}/import` с телом бандла. После правок в CMS экспортируйте JSON обратно в `content/heliostorm.bundle.json` и перезапустите игру (или нажмите **Reload Bundle** в меню). Override: `user://heliostorm.bundle.json`.
+Импорт в Loreset: `POST /v1/projects/{id}/import` с телом бандла.
+
+## Обновление контента с CDN
+
+При старте игра сама проверяет свежесть бандла:
+
+1. Загружается лучшая локальная копия: самая новая валидная из скачанных (`user://bundles/bundle-v{N}.json`), иначе — встроенная `content/heliostorm.bundle.json`.
+2. В фоне скачивается `versions.json` с CDN (формат описан в [`doc/cdn-versions.md`](../doc/cdn-versions.md)). Если `latest` новее загруженной версии — бандл скачивается, сохраняется в `user://bundles/` и применяется на лету (меню обновится по сигналу `ContentDB.bundle_loaded`).
+3. Любая сетевая ошибка молча оставляет текущую версию.
+
+Адрес папки CDN задаётся в настройках проекта Godot: `loreset/cdn/base_url` (по умолчанию `https://s3-user-e622be-default-bucket.storage.clo.ru/heliostorm/`; игра запрашивает `<base_url>versions.json`). Публикация новой версии — кнопкой **Publish to CDN** в Loreset.
 
 ## Структура
 

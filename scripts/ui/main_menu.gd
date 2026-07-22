@@ -23,7 +23,8 @@ func _ready() -> void:
 		$VBox/ContinueButton.pressed.connect(_continue_game)
 		$VBox/SettingsButton.pressed.connect(_open_settings)
 		$VBox/QuitButton.pressed.connect(func(): get_tree().quit())
-		$VBox/ReloadBundleButton.pressed.connect(_reload_bundle)
+		# A fresher bundle may arrive from the CDN after the menu is shown.
+		ContentDB.bundle_loaded.connect(_on_bundle_loaded)
 		get_viewport().size_changed.connect(_fit_bg)
 		_wired = true
 	_glitch_loop()
@@ -38,7 +39,6 @@ func _refresh_labels() -> void:
 	$VBox/QuitButton.text = ContentDB.ui("ui_quit")
 	$VBox/ContinueButton.disabled = not GameState.has_save()
 	$VersionLabel.text = "bundle v%d · %s" % [ContentDB.version, ContentDB.project_code]
-	$VBox/ReloadBundleButton.text = "Reload Bundle"
 	if _ghost_a:
 		_ghost_a.text = $TitleBox/Title.text
 		_ghost_b.text = $TitleBox/Title.text
@@ -61,8 +61,7 @@ func _open_settings() -> void:
 	dlg.locale_changed.connect(_refresh_labels)
 
 
-func _reload_bundle() -> void:
-	ContentDB.reload()
+func _on_bundle_loaded(_version: int) -> void:
 	_refresh_labels()
 
 

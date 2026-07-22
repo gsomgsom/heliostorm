@@ -110,6 +110,10 @@ weapon_6={
 2d_physics/layer_5="pickup"
 2d_physics/layer_6="boss_part"
 
+[loreset]
+
+cdn/base_url="https://s3-user-e622be-default-bucket.storage.clo.ru/heliostorm/"
+
 [rendering]
 
 textures/canvas_textures/default_texture_filter=0
