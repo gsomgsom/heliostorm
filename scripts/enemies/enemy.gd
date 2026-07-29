@@ -82,7 +82,7 @@ func _physics_process(delta: float) -> void:
 	attack_cd -= delta
 	if attack_cd <= 0.0:
 		_attack()
-		attack_cd = float(data.get("attack_cooldown_sec", 1.5)) / maxf(0.5, difficulty * 0.5 + 0.5)
+		attack_cd = float(data.get("attack_cooldown_sec", 1.5)) / EntityUtil.difficulty_attack_rate(difficulty)
 
 	var cfg := ContentDB.get_config()
 	var h := float(cfg.get("playfield_height", 640))
@@ -131,7 +131,7 @@ func _spawn_enemy_proj(prj_data: Dictionary, dir: Vector2) -> void:
 	var p := Projectile.new()
 	get_parent().add_child(p)
 	p.position = position + Vector2(0, 16)
-	p.setup(prj_data, dir, false)
+	p.setup(prj_data, dir, false, -1.0, 0.0, EntityUtil.difficulty_proj_speed_mult(difficulty))
 
 
 func apply_damage(amount: float) -> bool:

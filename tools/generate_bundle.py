@@ -378,11 +378,11 @@ add(
         "starting_weapon_code": "wpn_blaster",
         "starting_ammo": {
             "wpn_blaster": -1,
-            "wpn_spread": 80,
-            "wpn_laser": 40,
-            "wpn_missile": 20,
-            "wpn_plasma": 50,
-            "wpn_rail": 15,
+            "wpn_spread": 60,
+            "wpn_laser": 30,
+            "wpn_missile": 15,
+            "wpn_plasma": 40,
+            "wpn_rail": 10,
         },
     },
 )
@@ -426,15 +426,16 @@ for code, (en, ru) in UI.items():
 # --- projectiles ---
 PROJECTILES = [
     # speed is playfield-local px/s (360x640); keep moderate so bolts are readable
-    ("prj_blaster", "Blaster Bolt", "Болт бластера", 260, 6, 1, 2.8, "straight", "#5CFFEF", 14, 28, False, 0),
-    ("prj_spread", "Spread Pellet", "Дробь", 240, 5, 1, 2.4, "straight", "#D27BFF", 12, 20, False, 0),
-    ("prj_laser", "Laser Beam", "Лазер", 320, 5, 3, 2.2, "straight", "#FF3D6E", 10, 36, False, 0),
-    ("prj_missile", "Missile", "Ракета", 180, 8, 4, 3.5, "homing_light", "#FFB347", 18, 36, False, 28),
-    ("prj_plasma", "Plasma Orb", "Плазма", 220, 9, 2, 2.8, "straight", "#5CFFB0", 20, 20, False, 18),
-    ("prj_rail", "Rail Spike", "Рельса", 380, 5, 6, 2.0, "straight", "#FFFFFF", 10, 40, False, 0),
-    ("prj_enemy_bolt", "Enemy Bolt", "Вражеский болт", 140, 6, 1, 4.0, "straight", "#FF4D4D", 14, 14, True, 0),
-    ("prj_enemy_fan", "Fan Bolt", "Веерный болт", 130, 6, 1, 4.0, "straight", "#FF8A3D", 14, 14, True, 0),
-    ("prj_enemy_sniper", "Sniper Bolt", "Снайперский болт", 200, 5, 2, 3.5, "straight", "#FFE14D", 12, 22, True, 0),
+    ("prj_blaster", "Blaster Bolt", "Болт бластера", 300, 6, 1, 2.8, "straight", "#5CFFEF", 14, 28, False, 0),
+    # Short lifetime = shotgun range (~150 px): devastating up close, useless far away.
+    ("prj_spread", "Spread Pellet", "Дробь", 280, 5, 1, 0.55, "straight", "#D27BFF", 12, 20, False, 0),
+    ("prj_laser", "Laser Beam", "Лазер", 430, 5, 3, 2.2, "straight", "#FF3D6E", 10, 36, False, 0),
+    ("prj_missile", "Missile", "Ракета", 170, 8, 4, 3.5, "homing_light", "#FFB347", 18, 36, False, 44),
+    ("prj_plasma", "Plasma Orb", "Плазма", 240, 9, 2, 2.8, "straight", "#5CFFB0", 20, 20, False, 30),
+    ("prj_rail", "Rail Spike", "Рельса", 460, 5, 6, 2.0, "straight", "#FFFFFF", 10, 40, False, 0),
+    ("prj_enemy_bolt", "Enemy Bolt", "Вражеский болт", 150, 6, 1, 4.0, "straight", "#FF4D4D", 14, 14, True, 0),
+    ("prj_enemy_fan", "Fan Bolt", "Веерный болт", 140, 6, 1, 4.0, "straight", "#FF8A3D", 14, 14, True, 0),
+    ("prj_enemy_sniper", "Sniper Bolt", "Снайперский болт", 230, 5, 2, 3.5, "straight", "#FFE14D", 12, 22, True, 0),
     ("prj_bomb_drop", "Bomb", "Бомба", 90, 8, 2, 5.0, "fall", "#F0F0F0", 20, 20, True, 32),
 ]
 for code, en, ru, spd, r, dmg, life, beh, col, w, h, enemy, expl in PROJECTILES:
@@ -457,19 +458,26 @@ for code, en, ru, spd, r, dmg, life, beh, col, w, h, enemy, expl in PROJECTILES:
     )
 
 # --- weapons ---
+# Distinct roles (base DPS if every projectile hits):
+#   blaster ~4.5 sustained baseline, infinite ammo
+#   spread  ~7.8 burst but only at point-blank range (short pellet lifetime)
+#   laser   ~8.3 fast precise single-target
+#   missile ~4.2 + big homing splash (crowd control)
+#   plasma  ~4.4 + frequent medium splash (sustained AoE)
+#   rail    ~9.3 huge alpha strike on a long cooldown
 WEAPONS = [
     ("wpn_blaster", "Blaster", "Бластер", "Reliable infinite starter weapon.", "Надёжное стартовое оружие с бесконечными патронами.",
-     "prj_blaster", 0.22, 1.0, 0, True, False, 1, 1, 0.0, 0.0, 1, "#7EC8FF"),
-    ("wpn_spread", "Spread Gun", "Дробь", "Wide cone of pellets.", "Широкий конус дроби.",
-     "prj_spread", 0.35, 1.0, 1, False, True, 3, 1, 28.0, 0.0, 1, "#B388FF"),
-    ("wpn_laser", "Pulse Laser", "Луч", "High damage piercing pulse.", "Мощный импульсный луч.",
-     "prj_laser", 0.45, 3.0, 1, False, True, 1, 1, 0.0, 0.0, 2, "#FF4D6D"),
-    ("wpn_missile", "Missile Pod", "Ракеты", "Slow missiles with blast radius.", "Медленные ракеты с радиусом взрыва.",
-     "prj_missile", 0.7, 4.0, 1, False, True, 1, 1, 0.0, 28.0, 3, "#FFB347"),
-    ("wpn_plasma", "Plasma Cannon", "Плазма", "Medium area plasma orbs.", "Плазменные сферы средней площади.",
-     "prj_plasma", 0.4, 2.0, 1, False, True, 1, 1, 0.0, 18.0, 4, "#5CFFB0"),
-    ("wpn_rail", "Railgun", "Рельса", "Devastating single spikes.", "Разрушительные рельсовые шипы.",
-     "prj_rail", 0.9, 6.0, 1, False, False, 1, 1, 0.0, 0.0, 6, "#E8F7FF"),
+     "prj_blaster", 0.22, 1.0, 0, True, False, 1, 1, 6.0, 0.0, 1, "#7EC8FF"),
+    ("wpn_spread", "Spread Gun", "Дробь", "Point-blank shotgun: brutal up close, harmless at range.", "Дробовик ближнего боя: сокрушителен в упор, бесполезен издали.",
+     "prj_spread", 0.45, 0.7, 1, False, True, 5, 1, 46.0, 0.0, 1, "#B388FF"),
+    ("wpn_laser", "Pulse Laser", "Луч", "Fast precise pulse for single targets.", "Быстрый точный импульс по одиночным целям.",
+     "prj_laser", 0.3, 2.5, 1, False, True, 1, 1, 4.0, 0.0, 2, "#FF4D6D"),
+    ("wpn_missile", "Missile Pod", "Ракеты", "Slow homing missiles with a big blast radius.", "Медленные самонаводящиеся ракеты с большим радиусом взрыва.",
+     "prj_missile", 1.2, 5.0, 1, False, True, 1, 1, 10.0, 44.0, 3, "#FFB347"),
+    ("wpn_plasma", "Plasma Cannon", "Плазма", "Rapid plasma orbs with splash damage.", "Частые плазменные сферы с уроном по площади.",
+     "prj_plasma", 0.5, 2.2, 1, False, True, 1, 1, 8.0, 30.0, 4, "#5CFFB0"),
+    ("wpn_rail", "Railgun", "Рельса", "Devastating alpha strike on a long cooldown.", "Разрушительный залп с долгой перезарядкой.",
+     "prj_rail", 1.4, 13.0, 1, False, False, 1, 1, 4.0, 0.0, 6, "#E8F7FF"),
 ]
 for row in WEAPONS:
     code, en, ru, den, dru, prj, cd, dmg, cost, inf, allow_inf, pc, sc, spr, area, unlock, col = row
@@ -495,13 +503,15 @@ for row in WEAPONS:
     )
 
 # --- weapon upgrades ---
+# Costs rise steeply so maxing even one weapon takes most of a campaign's score.
+# Score doubles as currency, so cheap upgrades snowball player power after level 1.
 UPGRADE_TYPES = [
-    ("fire_rate", "Fire Rate", "Скорострельность", "Reduce cooldown per level.", "Снижает перезарядку за уровень.", 0.12, 5, [400, 800, 1400, 2200, 3200]),
-    ("damage", "Damage", "Урон", "Increase damage per level.", "Увеличивает урон за уровень.", 0.15, 5, [500, 900, 1500, 2400, 3600]),
-    ("area", "Blast Area", "Площадь", "Increase explosion/area radius.", "Увеличивает радиус поражения.", 0.2, 4, [600, 1200, 2000, 3000]),
-    ("projectile_count", "Projectiles", "Снаряды", "Extra projectiles per shot.", "Доп. снаряды за выстрел.", 1.0, 3, [800, 1600, 2800]),
-    ("stream_count", "Streams", "Потоки", "Extra parallel firing streams.", "Доп. параллельные потоки.", 1.0, 3, [1000, 2000, 3500]),
-    ("infinite_ammo", "Infinite Ammo", "Беск. патроны", "Unlock infinite ammo for this weapon.", "Бесконечные патроны для оружия.", 1.0, 1, [5000]),
+    ("fire_rate", "Fire Rate", "Скорострельность", "Reduce cooldown per level.", "Снижает перезарядку за уровень.", 0.08, 5, [600, 1200, 2200, 3600, 5500]),
+    ("damage", "Damage", "Урон", "Increase damage per level.", "Увеличивает урон за уровень.", 0.12, 5, [700, 1400, 2500, 4200, 6500]),
+    ("area", "Blast Area", "Площадь", "Increase explosion/area radius.", "Увеличивает радиус поражения.", 0.15, 4, [800, 1600, 2800, 4500]),
+    ("projectile_count", "Projectiles", "Снаряды", "Extra projectiles per shot.", "Доп. снаряды за выстрел.", 1.0, 2, [2500, 6000]),
+    ("stream_count", "Streams", "Потоки", "Extra parallel firing streams.", "Доп. параллельные потоки.", 1.0, 2, [3000, 7000]),
+    ("infinite_ammo", "Infinite Ammo", "Беск. патроны", "Unlock infinite ammo for this weapon.", "Бесконечные патроны для оружия.", 1.0, 1, [12000]),
 ]
 
 for wcode, _, _, _, _, _, _, _, _, _, allow_inf, _, _, _, area, _, _ in WEAPONS:
@@ -531,7 +541,7 @@ PICKUPS = [
     ("pck_heal", "Repair Kit", "Ремкомплект", "heal", 2, 0, "", 0, "#3DFF7A", 60),
     ("pck_armor", "Armor Plate", "Бронепластина", "armor", 2, 0, "", 0, "#4DC4FF", 60),
     ("pck_invuln", "Phase Shield", "Фазовый щит", "invuln", 1, 4.0, "", 0, "#FFD700", 55),
-    ("pck_score", "Data Cache", "Кэш данных", "score", 500, 0, "", 0, "#FFE566", 50),
+    ("pck_score", "Data Cache", "Кэш данных", "score", 250, 0, "", 0, "#FFE566", 50),
     ("pck_multishot", "Overclock", "Разгон", "multishot", 2, 8.0, "", 0, "#FF8C42", 55),
     ("pck_weapon_spread", "Spread Pickup", "Дробь (пикап)", "weapon", 1, 0, "wpn_spread", 40, "#B388FF", 50),
     ("pck_weapon_laser", "Laser Pickup", "Луч (пикап)", "weapon", 1, 0, "wpn_laser", 25, "#FF4D6D", 50),
@@ -587,17 +597,20 @@ DEFAULT_DROPS = [
 ]
 
 # --- enemies ---
+# Early-game enemies stay light (rammer toned down: it dominated level 1);
+# late-game enemies get more base HP so the endgame keeps pressure even
+# against an upgraded ship.
 ENEMIES = [
-    ("enm_drone", "Drone", "Дрон", 1, 100, 70, 12, "shoot_straight", "prj_enemy_bolt", 1.8, 0, 32, 32, "#8AB4F8"),
-    ("enm_scout", "Scout", "Разведчик", 2, 150, 110, 12, "shoot_aim", "prj_enemy_bolt", 1.6, 0, 32, 32, "#80CBC4"),
+    ("enm_drone", "Drone", "Дрон", 1, 100, 70, 12, "shoot_straight", "prj_enemy_bolt", 2.0, 0, 32, 32, "#8AB4F8"),
+    ("enm_scout", "Scout", "Разведчик", 2, 150, 110, 12, "shoot_aim", "prj_enemy_bolt", 1.7, 0, 32, 32, "#80CBC4"),
     ("enm_bomber", "Bomber", "Бомбер", 3, 200, 55, 16, "drop_bomb", "prj_bomb_drop", 2.2, 0, 40, 40, "#B0BEC5"),
     ("enm_bomb", "Bomb", "Бомба", 1, 50, 120, 10, "none", "", 0, 0, 24, 24, "#CFD8DC"),
-    ("enm_rammer", "Rammer", "Таран", 4, 250, 120, 14, "ram", "", 0, 0, 40, 48, "#EF9A9A"),
-    ("enm_turret", "Turret", "Турель", 5, 300, 40, 18, "shoot_fan", "prj_enemy_fan", 1.4, 0, 48, 48, "#CE93D8"),
-    ("enm_sniper", "Sniper", "Снайпер", 3, 350, 50, 14, "shoot_sniper", "prj_enemy_sniper", 2.5, 0, 36, 36, "#FFF59D"),
-    ("enm_shielded", "Shielded", "Щитовой", 6, 400, 60, 18, "shoot_straight", "prj_enemy_bolt", 1.7, 3, 48, 48, "#90CAF9"),
+    ("enm_rammer", "Rammer", "Таран", 3, 250, 100, 14, "ram", "", 0, 0, 40, 48, "#EF9A9A"),
+    ("enm_turret", "Turret", "Турель", 6, 300, 40, 18, "shoot_fan", "prj_enemy_fan", 1.4, 0, 48, 48, "#CE93D8"),
+    ("enm_sniper", "Sniper", "Снайпер", 3, 350, 50, 14, "shoot_sniper", "prj_enemy_sniper", 2.4, 0, 36, 36, "#FFF59D"),
+    ("enm_shielded", "Shielded", "Щитовой", 7, 400, 60, 18, "shoot_straight", "prj_enemy_bolt", 1.7, 3, 48, 48, "#90CAF9"),
     ("enm_swarmling", "Swarmling", "Роевик", 1, 80, 130, 8, "none", "", 0, 0, 20, 20, "#A5D6A7"),
-    ("enm_elite", "Elite", "Элита", 10, 600, 75, 20, "shoot_fan", "prj_enemy_fan", 1.1, 2, 56, 56, "#F48FB1"),
+    ("enm_elite", "Elite", "Элита", 13, 600, 75, 20, "shoot_fan", "prj_enemy_fan", 1.0, 3, 56, 56, "#F48FB1"),
 ]
 for row in ENEMIES:
     code, en, ru, hp, score, spd, r, atk, prj, cd, arm, vw, vh, col = row
@@ -618,7 +631,7 @@ for row in ENEMIES:
             "visual_h": vh,
             "color_hex": col,
             "drop_table": DEFAULT_DROPS if code != "enm_bomb" else [],
-            "drop_chance": 0.18 if code != "enm_bomb" else 0.0,
+            "drop_chance": 0.12 if code != "enm_bomb" else 0.0,
         },
     )
 
@@ -802,43 +815,47 @@ wave("wave_mixed_heavy", "Mixed Heavy", "Тяжёлый микс", 26, [
 ])
 
 # --- levels ---
+# difficulty_mult now also scales bosses, their parts and enemy projectile
+# speed (see enemy.gd / boss.gd). Level 1 starts below 1.0 as a gentle intro
+# (no rammer wave there — it was the hardest spot of the whole campaign),
+# and the curve climbs to 2.9 at the finale.
 LEVELS = [
     (1, "lvl_01_debris", "Kuiper Debris", "Обломки Кайпера",
-     ["wave_intro_drones", "wave_scouts", "wave_mixed_light", "wave_rams", "wave_scouts"],
-     "", "bg_debris", "stage_a", 1.0, 1000),
+     ["wave_intro_drones", "wave_scouts", "wave_mixed_light", "wave_scouts"],
+     "", "bg_debris", "stage_a", 0.85, 800),
     (2, "lvl_02_patrol", "Eclipse Patrol", "Патруль Eclipse",
      ["wave_scouts", "wave_mixed_light", "wave_bombers", "wave_rams", "wave_turrets"],
-     "boss_sentry", "bg_patrol", "stage_a", 1.1, 2000),
+     "boss_sentry", "bg_patrol", "stage_a", 1.0, 1200),
     (3, "lvl_03_mines", "Mine Fields", "Минные поля",
      ["wave_mines", "wave_bombers", "wave_scouts", "wave_mixed_mid", "wave_mines", "wave_rams"],
-     "", "bg_mines", "stage_a", 1.15, 2500),
+     "", "bg_mines", "stage_a", 1.15, 1600),
     (4, "lvl_04_forge", "Asteroid Forge", "Кузня астероидов",
      ["wave_turrets", "wave_shielded", "wave_mixed_mid", "wave_bombers", "wave_elite_mix", "wave_turrets"],
-     "boss_forge", "bg_forge", "stage_a", 1.25, 3500),
+     "boss_forge", "bg_forge", "stage_a", 1.3, 2000),
     (5, "lvl_05_swarm", "The Swarm", "Рой",
      ["wave_swarm", "wave_scouts", "wave_swarm", "wave_mixed_mid", "wave_rams", "wave_swarm", "wave_elite_mix"],
-     "", "bg_swarm", "stage_b", 1.3, 4000),
+     "", "bg_swarm", "stage_b", 1.45, 2400),
     (6, "lvl_06_mirror", "Mirror Dock", "Зеркальный док",
      ["wave_snipers", "wave_shielded", "wave_mixed_mid", "wave_turrets", "wave_snipers", "wave_elite_mix", "wave_pressure"],
-     "boss_mirror", "bg_mirror", "stage_b", 1.4, 5000),
+     "boss_mirror", "bg_mirror", "stage_b", 1.6, 2800),
     (7, "lvl_07_silence", "Silent Corridor", "Тихий коридор",
      ["wave_snipers", "wave_scouts", "wave_snipers", "wave_rams", "wave_mixed_heavy", "wave_snipers", "wave_elite_mix"],
-     "", "bg_silence", "stage_b", 1.45, 5500),
+     "", "bg_silence", "stage_b", 1.75, 3200),
     (8, "lvl_08_harvester", "Harvester", "Жнец",
      ["wave_gauntlet_a", "wave_mines", "wave_shielded", "wave_swarm", "wave_mixed_heavy", "wave_elite_mix", "wave_pressure", "wave_gauntlet_b"],
-     "boss_harvester", "bg_harvester", "stage_b", 1.55, 7000),
+     "boss_harvester", "bg_harvester", "stage_b", 1.95, 3800),
     (9, "lvl_09_gauntlet", "The Gauntlet", "Перчатка",
      ["wave_gauntlet_a", "wave_gauntlet_b", "wave_pressure", "wave_snipers", "wave_swarm", "wave_elite_mix", "wave_mixed_heavy", "wave_gauntlet_a"],
-     "", "bg_gauntlet", "stage_c", 1.6, 7500),
+     "", "bg_gauntlet", "stage_c", 2.15, 4200),
     (10, "lvl_10_bastion", "Bastion", "Бастион",
      ["wave_shielded", "wave_turrets", "wave_mixed_heavy", "wave_elite_mix", "wave_pressure", "wave_gauntlet_b", "wave_snipers", "wave_finale_mix"],
-     "boss_bastion", "bg_bastion", "stage_c", 1.7, 9000),
+     "boss_bastion", "bg_bastion", "stage_c", 2.35, 4800),
     (11, "lvl_11_descent", "Descent", "Спуск к вратам",
      ["wave_pressure", "wave_finale_mix", "wave_gauntlet_a", "wave_gauntlet_b", "wave_swarm", "wave_elite_mix", "wave_mixed_heavy", "wave_pressure"],
-     "", "bg_descent", "stage_c", 1.8, 10000),
+     "", "bg_descent", "stage_c", 2.6, 5500),
     (12, "lvl_12_heliostorm", "Heliostorm", "Гелиошторм",
      ["wave_finale_mix", "wave_pressure", "wave_gauntlet_b", "wave_elite_mix", "wave_snipers", "wave_shielded", "wave_swarm", "wave_finale_mix"],
-     "boss_helioprime", "bg_heliostorm", "stage_c", 2.0, 15000),
+     "boss_helioprime", "bg_heliostorm", "stage_c", 2.9, 8000),
 ]
 for order, code, en, ru, waves, boss, bg, music, diff, bonus in LEVELS:
     add(
@@ -893,7 +910,9 @@ def main():
     bundle = {
         "format": "loreset/bundle-v1",
         "project": "heliostorm",
-        "version": 1,
+        # Must stay above the version published on the CDN (8 as of the balance
+        # rework), otherwise ContentDB downloads the older CDN bundle over it.
+        "version": 9,
         "generated_at": datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%S+00:00"),
         "checksum": checksum,
         **payload,

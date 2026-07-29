@@ -1,9 +1,9 @@
 {
   "format": "loreset/bundle-v1",
   "project": "heliostorm",
-  "version": 1,
-  "generated_at": "2026-07-22T12:48:39+00:00",
-  "checksum": "sha256:0857adff7af3020f4d5b8129e4deb910dd67803650fb6d2873e25986d4d7ba41",
+  "version": 9,
+  "generated_at": "2026-07-28T13:25:22+00:00",
+  "checksum": "sha256:2f392805de2d08cbda3967ce4dcafc4267bc712f4db67ca0a680ae14c2015bca",
   "schemas": {
     "config": {
       "version": 1,
@@ -717,11 +717,11 @@
           "starting_weapon_code": "wpn_blaster",
           "starting_ammo": {
             "wpn_blaster": -1,
-            "wpn_spread": 80,
-            "wpn_laser": 40,
-            "wpn_missile": 20,
-            "wpn_plasma": 50,
-            "wpn_rail": 15
+            "wpn_spread": 60,
+            "wpn_laser": 30,
+            "wpn_missile": 15,
+            "wpn_plasma": 40,
+            "wpn_rail": 10
           }
         }
       }
@@ -1037,7 +1037,7 @@
             "en": "Blaster Bolt",
             "ru": "Болт бластера"
           },
-          "speed": 260.0,
+          "speed": 300.0,
           "hitbox_radius": 6.0,
           "damage": 1.0,
           "lifetime_sec": 2.8,
@@ -1057,10 +1057,10 @@
             "en": "Spread Pellet",
             "ru": "Дробь"
           },
-          "speed": 240.0,
+          "speed": 280.0,
           "hitbox_radius": 5.0,
           "damage": 1.0,
-          "lifetime_sec": 2.4,
+          "lifetime_sec": 0.55,
           "behavior": "straight",
           "color_hex": "#D27BFF",
           "visual_w": 12,
@@ -1077,7 +1077,7 @@
             "en": "Laser Beam",
             "ru": "Лазер"
           },
-          "speed": 320.0,
+          "speed": 430.0,
           "hitbox_radius": 5.0,
           "damage": 3.0,
           "lifetime_sec": 2.2,
@@ -1097,7 +1097,7 @@
             "en": "Missile",
             "ru": "Ракета"
           },
-          "speed": 180.0,
+          "speed": 170.0,
           "hitbox_radius": 8.0,
           "damage": 4.0,
           "lifetime_sec": 3.5,
@@ -1106,7 +1106,7 @@
           "visual_w": 18,
           "visual_h": 36,
           "is_enemy": false,
-          "explode_radius": 28.0
+          "explode_radius": 44.0
         }
       },
       {
@@ -1117,7 +1117,7 @@
             "en": "Plasma Orb",
             "ru": "Плазма"
           },
-          "speed": 220.0,
+          "speed": 240.0,
           "hitbox_radius": 9.0,
           "damage": 2.0,
           "lifetime_sec": 2.8,
@@ -1126,7 +1126,7 @@
           "visual_w": 20,
           "visual_h": 20,
           "is_enemy": false,
-          "explode_radius": 18.0
+          "explode_radius": 30.0
         }
       },
       {
@@ -1137,7 +1137,7 @@
             "en": "Rail Spike",
             "ru": "Рельса"
           },
-          "speed": 380.0,
+          "speed": 460.0,
           "hitbox_radius": 5.0,
           "damage": 6.0,
           "lifetime_sec": 2.0,
@@ -1157,7 +1157,7 @@
             "en": "Enemy Bolt",
             "ru": "Вражеский болт"
           },
-          "speed": 140.0,
+          "speed": 150.0,
           "hitbox_radius": 6.0,
           "damage": 1.0,
           "lifetime_sec": 4.0,
@@ -1177,7 +1177,7 @@
             "en": "Fan Bolt",
             "ru": "Веерный болт"
           },
-          "speed": 130.0,
+          "speed": 140.0,
           "hitbox_radius": 6.0,
           "damage": 1.0,
           "lifetime_sec": 4.0,
@@ -1197,7 +1197,7 @@
             "en": "Sniper Bolt",
             "ru": "Снайперский болт"
           },
-          "speed": 200.0,
+          "speed": 230.0,
           "hitbox_radius": 5.0,
           "damage": 2.0,
           "lifetime_sec": 3.5,
@@ -1251,7 +1251,7 @@
           "allows_infinite_ammo": false,
           "base_projectile_count": 1,
           "base_stream_count": 1,
-          "spread_deg": 0.0,
+          "spread_deg": 6.0,
           "area_radius": 0.0,
           "unlock_level": 1,
           "color_hex": "#7EC8FF"
@@ -1266,18 +1266,18 @@
             "ru": "Дробь"
           },
           "description": {
-            "en": "Wide cone of pellets.",
-            "ru": "Широкий конус дроби."
+            "en": "Point-blank shotgun: brutal up close, harmless at range.",
+            "ru": "Дробовик ближнего боя: сокрушителен в упор, бесполезен издали."
           },
           "projectile_code": "prj_spread",
-          "cooldown_sec": 0.35,
-          "base_damage": 1.0,
+          "cooldown_sec": 0.45,
+          "base_damage": 0.7,
           "ammo_cost_per_shot": 1,
           "infinite_ammo": false,
           "allows_infinite_ammo": true,
-          "base_projectile_count": 3,
+          "base_projectile_count": 5,
           "base_stream_count": 1,
-          "spread_deg": 28.0,
+          "spread_deg": 46.0,
           "area_radius": 0.0,
           "unlock_level": 1,
           "color_hex": "#B388FF"
@@ -1292,18 +1292,18 @@
             "ru": "Луч"
           },
           "description": {
-            "en": "High damage piercing pulse.",
-            "ru": "Мощный импульсный луч."
+            "en": "Fast precise pulse for single targets.",
+            "ru": "Быстрый точный импульс по одиночным целям."
           },
           "projectile_code": "prj_laser",
-          "cooldown_sec": 0.45,
-          "base_damage": 3.0,
+          "cooldown_sec": 0.3,
+          "base_damage": 2.5,
           "ammo_cost_per_shot": 1,
           "infinite_ammo": false,
           "allows_infinite_ammo": true,
           "base_projectile_count": 1,
           "base_stream_count": 1,
-          "spread_deg": 0.0,
+          "spread_deg": 4.0,
           "area_radius": 0.0,
           "unlock_level": 2,
           "color_hex": "#FF4D6D"
@@ -1318,19 +1318,19 @@
             "ru": "Ракеты"
           },
           "description": {
-            "en": "Slow missiles with blast radius.",
-            "ru": "Медленные ракеты с радиусом взрыва."
+            "en": "Slow homing missiles with a big blast radius.",
+            "ru": "Медленные самонаводящиеся ракеты с большим радиусом взрыва."
           },
           "projectile_code": "prj_missile",
-          "cooldown_sec": 0.7,
-          "base_damage": 4.0,
+          "cooldown_sec": 1.2,
+          "base_damage": 5.0,
           "ammo_cost_per_shot": 1,
           "infinite_ammo": false,
           "allows_infinite_ammo": true,
           "base_projectile_count": 1,
           "base_stream_count": 1,
-          "spread_deg": 0.0,
-          "area_radius": 28.0,
+          "spread_deg": 10.0,
+          "area_radius": 44.0,
           "unlock_level": 3,
           "color_hex": "#FFB347"
         }
@@ -1344,19 +1344,19 @@
             "ru": "Плазма"
           },
           "description": {
-            "en": "Medium area plasma orbs.",
-            "ru": "Плазменные сферы средней площади."
+            "en": "Rapid plasma orbs with splash damage.",
+            "ru": "Частые плазменные сферы с уроном по площади."
           },
           "projectile_code": "prj_plasma",
-          "cooldown_sec": 0.4,
-          "base_damage": 2.0,
+          "cooldown_sec": 0.5,
+          "base_damage": 2.2,
           "ammo_cost_per_shot": 1,
           "infinite_ammo": false,
           "allows_infinite_ammo": true,
           "base_projectile_count": 1,
           "base_stream_count": 1,
-          "spread_deg": 0.0,
-          "area_radius": 18.0,
+          "spread_deg": 8.0,
+          "area_radius": 30.0,
           "unlock_level": 4,
           "color_hex": "#5CFFB0"
         }
@@ -1370,18 +1370,18 @@
             "ru": "Рельса"
           },
           "description": {
-            "en": "Devastating single spikes.",
-            "ru": "Разрушительные рельсовые шипы."
+            "en": "Devastating alpha strike on a long cooldown.",
+            "ru": "Разрушительный залп с долгой перезарядкой."
           },
           "projectile_code": "prj_rail",
-          "cooldown_sec": 0.9,
-          "base_damage": 6.0,
+          "cooldown_sec": 1.4,
+          "base_damage": 13.0,
           "ammo_cost_per_shot": 1,
           "infinite_ammo": false,
           "allows_infinite_ammo": false,
           "base_projectile_count": 1,
           "base_stream_count": 1,
-          "spread_deg": 0.0,
+          "spread_deg": 4.0,
           "area_radius": 0.0,
           "unlock_level": 6,
           "color_hex": "#E8F7FF"
@@ -1400,13 +1400,13 @@
           "weapon_code": "wpn_blaster",
           "upgrade_type": "fire_rate",
           "max_level": 5,
-          "value_per_level": 0.12,
+          "value_per_level": 0.08,
           "costs": [
-            400,
-            800,
-            1400,
+            600,
+            1200,
             2200,
-            3200
+            3600,
+            5500
           ],
           "description": {
             "en": "Reduce cooldown per level.",
@@ -1425,13 +1425,13 @@
           "weapon_code": "wpn_blaster",
           "upgrade_type": "damage",
           "max_level": 5,
-          "value_per_level": 0.15,
+          "value_per_level": 0.12,
           "costs": [
-            500,
-            900,
-            1500,
-            2400,
-            3600
+            700,
+            1400,
+            2500,
+            4200,
+            6500
           ],
           "description": {
             "en": "Increase damage per level.",
@@ -1449,12 +1449,11 @@
           },
           "weapon_code": "wpn_blaster",
           "upgrade_type": "projectile_count",
-          "max_level": 3,
+          "max_level": 2,
           "value_per_level": 1.0,
           "costs": [
-            800,
-            1600,
-            2800
+            2500,
+            6000
           ],
           "description": {
             "en": "Extra projectiles per shot.",
@@ -1472,12 +1471,11 @@
           },
           "weapon_code": "wpn_blaster",
           "upgrade_type": "stream_count",
-          "max_level": 3,
+          "max_level": 2,
           "value_per_level": 1.0,
           "costs": [
-            1000,
-            2000,
-            3500
+            3000,
+            7000
           ],
           "description": {
             "en": "Extra parallel firing streams.",
@@ -1496,13 +1494,13 @@
           "weapon_code": "wpn_spread",
           "upgrade_type": "fire_rate",
           "max_level": 5,
-          "value_per_level": 0.12,
+          "value_per_level": 0.08,
           "costs": [
-            400,
-            800,
-            1400,
+            600,
+            1200,
             2200,
-            3200
+            3600,
+            5500
           ],
           "description": {
             "en": "Reduce cooldown per level.",
@@ -1521,13 +1519,13 @@
           "weapon_code": "wpn_spread",
           "upgrade_type": "damage",
           "max_level": 5,
-          "value_per_level": 0.15,
+          "value_per_level": 0.12,
           "costs": [
-            500,
-            900,
-            1500,
-            2400,
-            3600
+            700,
+            1400,
+            2500,
+            4200,
+            6500
           ],
           "description": {
             "en": "Increase damage per level.",
@@ -1546,12 +1544,12 @@
           "weapon_code": "wpn_spread",
           "upgrade_type": "area",
           "max_level": 4,
-          "value_per_level": 0.2,
+          "value_per_level": 0.15,
           "costs": [
-            600,
-            1200,
-            2000,
-            3000
+            800,
+            1600,
+            2800,
+            4500
           ],
           "description": {
             "en": "Increase explosion/area radius.",
@@ -1569,12 +1567,11 @@
           },
           "weapon_code": "wpn_spread",
           "upgrade_type": "projectile_count",
-          "max_level": 3,
+          "max_level": 2,
           "value_per_level": 1.0,
           "costs": [
-            800,
-            1600,
-            2800
+            2500,
+            6000
           ],
           "description": {
             "en": "Extra projectiles per shot.",
@@ -1592,12 +1589,11 @@
           },
           "weapon_code": "wpn_spread",
           "upgrade_type": "stream_count",
-          "max_level": 3,
+          "max_level": 2,
           "value_per_level": 1.0,
           "costs": [
-            1000,
-            2000,
-            3500
+            3000,
+            7000
           ],
           "description": {
             "en": "Extra parallel firing streams.",
@@ -1618,7 +1614,7 @@
           "max_level": 1,
           "value_per_level": 1.0,
           "costs": [
-            5000
+            12000
           ],
           "description": {
             "en": "Unlock infinite ammo for this weapon.",
@@ -1637,13 +1633,13 @@
           "weapon_code": "wpn_laser",
           "upgrade_type": "fire_rate",
           "max_level": 5,
-          "value_per_level": 0.12,
+          "value_per_level": 0.08,
           "costs": [
-            400,
-            800,
-            1400,
+            600,
+            1200,
             2200,
-            3200
+            3600,
+            5500
           ],
           "description": {
             "en": "Reduce cooldown per level.",
@@ -1662,13 +1658,13 @@
           "weapon_code": "wpn_laser",
           "upgrade_type": "damage",
           "max_level": 5,
-          "value_per_level": 0.15,
+          "value_per_level": 0.12,
           "costs": [
-            500,
-            900,
-            1500,
-            2400,
-            3600
+            700,
+            1400,
+            2500,
+            4200,
+            6500
           ],
           "description": {
             "en": "Increase damage per level.",
@@ -1686,12 +1682,11 @@
           },
           "weapon_code": "wpn_laser",
           "upgrade_type": "projectile_count",
-          "max_level": 3,
+          "max_level": 2,
           "value_per_level": 1.0,
           "costs": [
-            800,
-            1600,
-            2800
+            2500,
+            6000
           ],
           "description": {
             "en": "Extra projectiles per shot.",
@@ -1709,12 +1704,11 @@
           },
           "weapon_code": "wpn_laser",
           "upgrade_type": "stream_count",
-          "max_level": 3,
+          "max_level": 2,
           "value_per_level": 1.0,
           "costs": [
-            1000,
-            2000,
-            3500
+            3000,
+            7000
           ],
           "description": {
             "en": "Extra parallel firing streams.",
@@ -1735,7 +1729,7 @@
           "max_level": 1,
           "value_per_level": 1.0,
           "costs": [
-            5000
+            12000
           ],
           "description": {
             "en": "Unlock infinite ammo for this weapon.",
@@ -1754,13 +1748,13 @@
           "weapon_code": "wpn_missile",
           "upgrade_type": "fire_rate",
           "max_level": 5,
-          "value_per_level": 0.12,
+          "value_per_level": 0.08,
           "costs": [
-            400,
-            800,
-            1400,
+            600,
+            1200,
             2200,
-            3200
+            3600,
+            5500
           ],
           "description": {
             "en": "Reduce cooldown per level.",
@@ -1779,13 +1773,13 @@
           "weapon_code": "wpn_missile",
           "upgrade_type": "damage",
           "max_level": 5,
-          "value_per_level": 0.15,
+          "value_per_level": 0.12,
           "costs": [
-            500,
-            900,
-            1500,
-            2400,
-            3600
+            700,
+            1400,
+            2500,
+            4200,
+            6500
           ],
           "description": {
             "en": "Increase damage per level.",
@@ -1804,12 +1798,12 @@
           "weapon_code": "wpn_missile",
           "upgrade_type": "area",
           "max_level": 4,
-          "value_per_level": 0.2,
+          "value_per_level": 0.15,
           "costs": [
-            600,
-            1200,
-            2000,
-            3000
+            800,
+            1600,
+            2800,
+            4500
           ],
           "description": {
             "en": "Increase explosion/area radius.",
@@ -1827,12 +1821,11 @@
           },
           "weapon_code": "wpn_missile",
           "upgrade_type": "projectile_count",
-          "max_level": 3,
+          "max_level": 2,
           "value_per_level": 1.0,
           "costs": [
-            800,
-            1600,
-            2800
+            2500,
+            6000
           ],
           "description": {
             "en": "Extra projectiles per shot.",
@@ -1850,12 +1843,11 @@
           },
           "weapon_code": "wpn_missile",
           "upgrade_type": "stream_count",
-          "max_level": 3,
+          "max_level": 2,
           "value_per_level": 1.0,
           "costs": [
-            1000,
-            2000,
-            3500
+            3000,
+            7000
           ],
           "description": {
             "en": "Extra parallel firing streams.",
@@ -1876,7 +1868,7 @@
           "max_level": 1,
           "value_per_level": 1.0,
           "costs": [
-            5000
+            12000
           ],
           "description": {
             "en": "Unlock infinite ammo for this weapon.",
@@ -1895,13 +1887,13 @@
           "weapon_code": "wpn_plasma",
           "upgrade_type": "fire_rate",
           "max_level": 5,
-          "value_per_level": 0.12,
+          "value_per_level": 0.08,
           "costs": [
-            400,
-            800,
-            1400,
+            600,
+            1200,
             2200,
-            3200
+            3600,
+            5500
           ],
           "description": {
             "en": "Reduce cooldown per level.",
@@ -1920,13 +1912,13 @@
           "weapon_code": "wpn_plasma",
           "upgrade_type": "damage",
           "max_level": 5,
-          "value_per_level": 0.15,
+          "value_per_level": 0.12,
           "costs": [
-            500,
-            900,
-            1500,
-            2400,
-            3600
+            700,
+            1400,
+            2500,
+            4200,
+            6500
           ],
           "description": {
             "en": "Increase damage per level.",
@@ -1945,12 +1937,12 @@
           "weapon_code": "wpn_plasma",
           "upgrade_type": "area",
           "max_level": 4,
-          "value_per_level": 0.2,
+          "value_per_level": 0.15,
           "costs": [
-            600,
-            1200,
-            2000,
-            3000
+            800,
+            1600,
+            2800,
+            4500
           ],
           "description": {
             "en": "Increase explosion/area radius.",
@@ -1968,12 +1960,11 @@
           },
           "weapon_code": "wpn_plasma",
           "upgrade_type": "projectile_count",
-          "max_level": 3,
+          "max_level": 2,
           "value_per_level": 1.0,
           "costs": [
-            800,
-            1600,
-            2800
+            2500,
+            6000
           ],
           "description": {
             "en": "Extra projectiles per shot.",
@@ -1991,12 +1982,11 @@
           },
           "weapon_code": "wpn_plasma",
           "upgrade_type": "stream_count",
-          "max_level": 3,
+          "max_level": 2,
           "value_per_level": 1.0,
           "costs": [
-            1000,
-            2000,
-            3500
+            3000,
+            7000
           ],
           "description": {
             "en": "Extra parallel firing streams.",
@@ -2017,7 +2007,7 @@
           "max_level": 1,
           "value_per_level": 1.0,
           "costs": [
-            5000
+            12000
           ],
           "description": {
             "en": "Unlock infinite ammo for this weapon.",
@@ -2036,13 +2026,13 @@
           "weapon_code": "wpn_rail",
           "upgrade_type": "fire_rate",
           "max_level": 5,
-          "value_per_level": 0.12,
+          "value_per_level": 0.08,
           "costs": [
-            400,
-            800,
-            1400,
+            600,
+            1200,
             2200,
-            3200
+            3600,
+            5500
           ],
           "description": {
             "en": "Reduce cooldown per level.",
@@ -2061,13 +2051,13 @@
           "weapon_code": "wpn_rail",
           "upgrade_type": "damage",
           "max_level": 5,
-          "value_per_level": 0.15,
+          "value_per_level": 0.12,
           "costs": [
-            500,
-            900,
-            1500,
-            2400,
-            3600
+            700,
+            1400,
+            2500,
+            4200,
+            6500
           ],
           "description": {
             "en": "Increase damage per level.",
@@ -2085,12 +2075,11 @@
           },
           "weapon_code": "wpn_rail",
           "upgrade_type": "projectile_count",
-          "max_level": 3,
+          "max_level": 2,
           "value_per_level": 1.0,
           "costs": [
-            800,
-            1600,
-            2800
+            2500,
+            6000
           ],
           "description": {
             "en": "Extra projectiles per shot.",
@@ -2108,12 +2097,11 @@
           },
           "weapon_code": "wpn_rail",
           "upgrade_type": "stream_count",
-          "max_level": 3,
+          "max_level": 2,
           "value_per_level": 1.0,
           "costs": [
-            1000,
-            2000,
-            3500
+            3000,
+            7000
           ],
           "description": {
             "en": "Extra parallel firing streams.",
@@ -2183,7 +2171,7 @@
             "ru": "Кэш данных"
           },
           "effect_type": "score",
-          "amount": 500.0,
+          "amount": 250.0,
           "duration_sec": 0.0,
           "weapon_code": "",
           "ammo_grant": 0,
@@ -2352,7 +2340,7 @@
           "hitbox_radius": 12.0,
           "attack_pattern": "shoot_straight",
           "projectile_code": "prj_enemy_bolt",
-          "attack_cooldown_sec": 1.8,
+          "attack_cooldown_sec": 2.0,
           "armor_hp": 0,
           "visual_w": 32,
           "visual_h": 32,
@@ -2391,7 +2379,7 @@
               "weight": 2
             }
           ],
-          "drop_chance": 0.18
+          "drop_chance": 0.12
         }
       },
       {
@@ -2408,7 +2396,7 @@
           "hitbox_radius": 12.0,
           "attack_pattern": "shoot_aim",
           "projectile_code": "prj_enemy_bolt",
-          "attack_cooldown_sec": 1.6,
+          "attack_cooldown_sec": 1.7,
           "armor_hp": 0,
           "visual_w": 32,
           "visual_h": 32,
@@ -2447,7 +2435,7 @@
               "weight": 2
             }
           ],
-          "drop_chance": 0.18
+          "drop_chance": 0.12
         }
       },
       {
@@ -2503,7 +2491,7 @@
               "weight": 2
             }
           ],
-          "drop_chance": 0.18
+          "drop_chance": 0.12
         }
       },
       {
@@ -2537,9 +2525,9 @@
             "en": "Rammer",
             "ru": "Таран"
           },
-          "hp": 4,
+          "hp": 3,
           "score_reward": 250,
-          "move_speed": 120.0,
+          "move_speed": 100.0,
           "hitbox_radius": 14.0,
           "attack_pattern": "ram",
           "projectile_code": "",
@@ -2582,7 +2570,7 @@
               "weight": 2
             }
           ],
-          "drop_chance": 0.18
+          "drop_chance": 0.12
         }
       },
       {
@@ -2593,7 +2581,7 @@
             "en": "Turret",
             "ru": "Турель"
           },
-          "hp": 5,
+          "hp": 6,
           "score_reward": 300,
           "move_speed": 40.0,
           "hitbox_radius": 18.0,
@@ -2638,7 +2626,7 @@
               "weight": 2
             }
           ],
-          "drop_chance": 0.18
+          "drop_chance": 0.12
         }
       },
       {
@@ -2655,7 +2643,7 @@
           "hitbox_radius": 14.0,
           "attack_pattern": "shoot_sniper",
           "projectile_code": "prj_enemy_sniper",
-          "attack_cooldown_sec": 2.5,
+          "attack_cooldown_sec": 2.4,
           "armor_hp": 0,
           "visual_w": 36,
           "visual_h": 36,
@@ -2694,7 +2682,7 @@
               "weight": 2
             }
           ],
-          "drop_chance": 0.18
+          "drop_chance": 0.12
         }
       },
       {
@@ -2705,7 +2693,7 @@
             "en": "Shielded",
             "ru": "Щитовой"
           },
-          "hp": 6,
+          "hp": 7,
           "score_reward": 400,
           "move_speed": 60.0,
           "hitbox_radius": 18.0,
@@ -2750,7 +2738,7 @@
               "weight": 2
             }
           ],
-          "drop_chance": 0.18
+          "drop_chance": 0.12
         }
       },
       {
@@ -2806,7 +2794,7 @@
               "weight": 2
             }
           ],
-          "drop_chance": 0.18
+          "drop_chance": 0.12
         }
       },
       {
@@ -2817,14 +2805,14 @@
             "en": "Elite",
             "ru": "Элита"
           },
-          "hp": 10,
+          "hp": 13,
           "score_reward": 600,
           "move_speed": 75.0,
           "hitbox_radius": 20.0,
           "attack_pattern": "shoot_fan",
           "projectile_code": "prj_enemy_fan",
-          "attack_cooldown_sec": 1.1,
-          "armor_hp": 2,
+          "attack_cooldown_sec": 1.0,
+          "armor_hp": 3,
           "visual_w": 56,
           "visual_h": 56,
           "color_hex": "#F48FB1",
@@ -2862,7 +2850,7 @@
               "weight": 2
             }
           ],
-          "drop_chance": 0.18
+          "drop_chance": 0.12
         }
       }
     ],
@@ -3883,14 +3871,13 @@
             "wave_intro_drones",
             "wave_scouts",
             "wave_mixed_light",
-            "wave_rams",
             "wave_scouts"
           ],
           "boss_code": "",
           "bg_tag": "bg_debris",
           "music_tag": "stage_a",
-          "difficulty_mult": 1.0,
-          "clear_bonus_score": 1000
+          "difficulty_mult": 0.85,
+          "clear_bonus_score": 800
         }
       },
       {
@@ -3912,8 +3899,8 @@
           "boss_code": "boss_sentry",
           "bg_tag": "bg_patrol",
           "music_tag": "stage_a",
-          "difficulty_mult": 1.1,
-          "clear_bonus_score": 2000
+          "difficulty_mult": 1.0,
+          "clear_bonus_score": 1200
         }
       },
       {
@@ -3937,7 +3924,7 @@
           "bg_tag": "bg_mines",
           "music_tag": "stage_a",
           "difficulty_mult": 1.15,
-          "clear_bonus_score": 2500
+          "clear_bonus_score": 1600
         }
       },
       {
@@ -3960,8 +3947,8 @@
           "boss_code": "boss_forge",
           "bg_tag": "bg_forge",
           "music_tag": "stage_a",
-          "difficulty_mult": 1.25,
-          "clear_bonus_score": 3500
+          "difficulty_mult": 1.3,
+          "clear_bonus_score": 2000
         }
       },
       {
@@ -3985,8 +3972,8 @@
           "boss_code": "",
           "bg_tag": "bg_swarm",
           "music_tag": "stage_b",
-          "difficulty_mult": 1.3,
-          "clear_bonus_score": 4000
+          "difficulty_mult": 1.45,
+          "clear_bonus_score": 2400
         }
       },
       {
@@ -4010,8 +3997,8 @@
           "boss_code": "boss_mirror",
           "bg_tag": "bg_mirror",
           "music_tag": "stage_b",
-          "difficulty_mult": 1.4,
-          "clear_bonus_score": 5000
+          "difficulty_mult": 1.6,
+          "clear_bonus_score": 2800
         }
       },
       {
@@ -4035,8 +4022,8 @@
           "boss_code": "",
           "bg_tag": "bg_silence",
           "music_tag": "stage_b",
-          "difficulty_mult": 1.45,
-          "clear_bonus_score": 5500
+          "difficulty_mult": 1.75,
+          "clear_bonus_score": 3200
         }
       },
       {
@@ -4061,8 +4048,8 @@
           "boss_code": "boss_harvester",
           "bg_tag": "bg_harvester",
           "music_tag": "stage_b",
-          "difficulty_mult": 1.55,
-          "clear_bonus_score": 7000
+          "difficulty_mult": 1.95,
+          "clear_bonus_score": 3800
         }
       },
       {
@@ -4087,8 +4074,8 @@
           "boss_code": "",
           "bg_tag": "bg_gauntlet",
           "music_tag": "stage_c",
-          "difficulty_mult": 1.6,
-          "clear_bonus_score": 7500
+          "difficulty_mult": 2.15,
+          "clear_bonus_score": 4200
         }
       },
       {
@@ -4113,8 +4100,8 @@
           "boss_code": "boss_bastion",
           "bg_tag": "bg_bastion",
           "music_tag": "stage_c",
-          "difficulty_mult": 1.7,
-          "clear_bonus_score": 9000
+          "difficulty_mult": 2.35,
+          "clear_bonus_score": 4800
         }
       },
       {
@@ -4139,8 +4126,8 @@
           "boss_code": "",
           "bg_tag": "bg_descent",
           "music_tag": "stage_c",
-          "difficulty_mult": 1.8,
-          "clear_bonus_score": 10000
+          "difficulty_mult": 2.6,
+          "clear_bonus_score": 5500
         }
       },
       {
@@ -4165,8 +4152,8 @@
           "boss_code": "boss_helioprime",
           "bg_tag": "bg_heliostorm",
           "music_tag": "stage_c",
-          "difficulty_mult": 2.0,
-          "clear_bonus_score": 15000
+          "difficulty_mult": 2.9,
+          "clear_bonus_score": 8000
         }
       }
     ],
@@ -4481,40 +4468,40 @@
       "ru": "Дробь"
     },
     "weapons.d8e9a3e9-044e-576a-b2f0-0b08a0379843.description": {
-      "en": "Wide cone of pellets.",
-      "ru": "Широкий конус дроби."
+      "en": "Point-blank shotgun: brutal up close, harmless at range.",
+      "ru": "Дробовик ближнего боя: сокрушителен в упор, бесполезен издали."
     },
     "weapons.eb1b3fc0-22f2-5a99-b8c7-ee08c1f6b518.title": {
       "en": "Pulse Laser",
       "ru": "Луч"
     },
     "weapons.eb1b3fc0-22f2-5a99-b8c7-ee08c1f6b518.description": {
-      "en": "High damage piercing pulse.",
-      "ru": "Мощный импульсный луч."
+      "en": "Fast precise pulse for single targets.",
+      "ru": "Быстрый точный импульс по одиночным целям."
     },
     "weapons.7c50d741-50e9-5bfe-a5f0-a93ffa66b1a3.title": {
       "en": "Missile Pod",
       "ru": "Ракеты"
     },
     "weapons.7c50d741-50e9-5bfe-a5f0-a93ffa66b1a3.description": {
-      "en": "Slow missiles with blast radius.",
-      "ru": "Медленные ракеты с радиусом взрыва."
+      "en": "Slow homing missiles with a big blast radius.",
+      "ru": "Медленные самонаводящиеся ракеты с большим радиусом взрыва."
     },
     "weapons.fa1bb70f-16a0-5eed-b79c-1eb7f0bb9f20.title": {
       "en": "Plasma Cannon",
       "ru": "Плазма"
     },
     "weapons.fa1bb70f-16a0-5eed-b79c-1eb7f0bb9f20.description": {
-      "en": "Medium area plasma orbs.",
-      "ru": "Плазменные сферы средней площади."
+      "en": "Rapid plasma orbs with splash damage.",
+      "ru": "Частые плазменные сферы с уроном по площади."
     },
     "weapons.f6544c28-be5a-50d8-ac38-8decf4f2a538.title": {
       "en": "Railgun",
       "ru": "Рельса"
     },
     "weapons.f6544c28-be5a-50d8-ac38-8decf4f2a538.description": {
-      "en": "Devastating single spikes.",
-      "ru": "Разрушительные рельсовые шипы."
+      "en": "Devastating alpha strike on a long cooldown.",
+      "ru": "Разрушительный залп с долгой перезарядкой."
     },
     "weapon_upgrades.763fd19f-3904-56c1-9730-a08651a4c970.title": {
       "en": "Fire Rate",

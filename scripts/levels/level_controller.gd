@@ -182,7 +182,7 @@ func _on_waves_cleared() -> void:
 	AudioManager.play_music("boss")
 	boss = Boss.new()
 	playfield.add_child(boss)
-	boss.setup(ContentDB.get_item("bosses", boss_code))
+	boss.setup(ContentDB.get_item("bosses", boss_code), float(level.get("difficulty_mult", 1.0)))
 	boss.defeated.connect(_level_cleared)
 	hud.get_node("Root/WaveLabel").text = ContentDB.ui("ui_boss")
 

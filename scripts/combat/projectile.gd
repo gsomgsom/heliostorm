@@ -13,18 +13,20 @@ var _spent: bool = false
 var _trail: Line2D
 
 
-func setup(data: Dictionary, dir: Vector2, p_from_player: bool, damage_override: float = -1.0, area_bonus: float = 0.0) -> void:
+func setup(data: Dictionary, dir: Vector2, p_from_player: bool, damage_override: float = -1.0, area_bonus: float = 0.0, speed_mult: float = 1.0) -> void:
 	from_player = p_from_player
 	behavior = str(data.get("behavior", "straight"))
 	# Speeds are playfield-local px/s (field is 360x640). Cap for readability.
-	var speed := clampf(float(data.get("speed", 280.0)), 80.0, 420.0)
+	var speed := clampf(float(data.get("speed", 280.0)) * speed_mult, 80.0, 480.0)
 	if from_player:
-		speed = minf(speed, 320.0)
+		speed = minf(speed, 480.0)
 	else:
-		speed = minf(speed, 200.0)
+		# Enemy bullets stay dodgeable; speed_mult carries the level difficulty.
+		speed = minf(speed, 320.0)
 	velocity = dir.normalized() * speed
 	damage = damage_override if damage_override >= 0.0 else float(data.get("damage", 1.0))
-	lifetime = maxf(float(data.get("lifetime_sec", 2.5)), 2.0)
+	# Short lifetimes are allowed: range-limited weapons (shotgun pellets) rely on them.
+	lifetime = maxf(float(data.get("lifetime_sec", 2.5)), 0.3)
 	explode_radius = float(data.get("explode_radius", 0.0)) * (1.0 + area_bonus)
 	hit_radius = maxf(float(data.get("hitbox_radius", 4.0)), 6.0)
 	EntityUtil.ensure_circle_collision(self, hit_radius)

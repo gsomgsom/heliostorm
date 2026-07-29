@@ -11,14 +11,16 @@ var required_parts: int = 0
 var intro_left: float = 0.0
 var attack_cd: float = 0.0
 var core_node: Area2D
+var difficulty: float = 1.0
 var _bob_t: float = 0.0
 var _base_pos: Vector2
 var _core_bar: HealthBar
 
 
-func setup(boss_data: Dictionary) -> void:
+func setup(boss_data: Dictionary, diff_mult: float = 1.0) -> void:
 	data = boss_data
-	max_core_hp = float(data.get("core_hp", 40))
+	difficulty = diff_mult
+	max_core_hp = float(data.get("core_hp", 40)) * difficulty
 	core_hp = max_core_hp
 	intro_left = float(data.get("intro_duration_sec", 2.0))
 	_base_pos = Vector2(
@@ -36,7 +38,7 @@ func setup(boss_data: Dictionary) -> void:
 			continue
 		var part := BossPart.new()
 		add_child(part)
-		part.setup(pdata)
+		part.setup(pdata, difficulty)
 		part.destroyed.connect(_on_part_destroyed)
 		parts_alive += 1
 		if bool(pdata.get("required_for_core", true)):
@@ -79,7 +81,7 @@ func _process(delta: float) -> void:
 	attack_cd -= delta
 	if attack_cd <= 0.0 and _core_vulnerable():
 		_core_attack()
-		attack_cd = float(data.get("core_attack_cooldown_sec", 1.0))
+		attack_cd = float(data.get("core_attack_cooldown_sec", 1.0)) / EntityUtil.difficulty_attack_rate(difficulty)
 
 	if core_node and is_instance_valid(core_node):
 		var vis := core_node.get_node_or_null("CoreVisual")
@@ -172,4 +174,4 @@ func _spawn(prj_data: Dictionary, dir: Vector2) -> void:
 	var parent_node: Node = playfield if playfield else get_parent()
 	parent_node.add_child(p)
 	p.global_position = global_position + Vector2(0, 40)
-	p.setup(prj_data, dir, false)
+	p.setup(prj_data, dir, false, -1.0, 0.0, EntityUtil.difficulty_proj_speed_mult(difficulty))

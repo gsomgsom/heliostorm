@@ -8,14 +8,19 @@ const DEFAULT_PATH := "res://content/heliostorm.bundle.json"
 const DOWNLOAD_DIR := "user://bundles"
 
 
-## Picks the freshest usable bundle: the newest valid downloaded version,
-## falling back to the bundle shipped with the game.
+## Picks the freshest usable bundle by version: the newest valid downloaded
+## one, unless the bundle shipped with the game is newer (e.g. after an app
+## update that carries fresher content than an old cached download).
 static func load_best_bundle() -> Dictionary:
+	var shipped := load_bundle(DEFAULT_PATH)
+	var shipped_version := int(shipped.get("version", 0))
 	for version in downloaded_versions():
+		if version <= shipped_version:
+			break
 		var bundle := load_bundle(downloaded_path(version))
 		if not bundle.is_empty():
 			return bundle
-	return load_bundle(DEFAULT_PATH)
+	return shipped
 
 
 static func load_bundle(path: String) -> Dictionary:
